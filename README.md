@@ -16,7 +16,7 @@ spring.datasource.password=1234
 ## 後端設定
 1. 先確定有安裝Java和gradle
 ```
-java -v
+java -version
 gradle -v
 ```
 
