@@ -18,6 +18,7 @@ spring.datasource.password=1234
 ```
 java -version
 gradle -v
+  安裝版本 8.2.1
 ```
 
 2. 到backend資料夾，執行cmd
