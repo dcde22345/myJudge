@@ -44,7 +44,6 @@ public class HomeworkBO {
      * The list of test case answers for the homework.
      */
     private List<String> testCaseAnswer;
-// FOLI HERE
     /**
      * The raw content of the public test case file.
      * This field is used for parsing input/output pairs.

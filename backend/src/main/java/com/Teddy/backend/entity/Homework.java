@@ -78,7 +78,6 @@ public class Homework {
      */
     @OneToMany(mappedBy = "homework", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
     private List<StyleCheckResult> styleCheckResult;
-// FOLI HERE
     /**
      * This represents the public test case file content.
      */

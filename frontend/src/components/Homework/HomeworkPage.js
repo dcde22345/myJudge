@@ -36,6 +36,10 @@ const HomeworkPage = () => {
             const scoredHomeworks = [];
 
             for (let homework of allHomeworks) {
+<<<<<<< HEAD
+=======
+                
+>>>>>>> edd2dc1 (public/private testcase without fontend present error public testcase 2)
                 const startTime = new Date(homework.startTime);
                 const endTime = new Date(homework.endTime);
                 const result = await api.getStudentResultById(homework.homeworkName, id);

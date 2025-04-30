@@ -7,9 +7,9 @@ const api = axios.create({
     }
 });
 
-api.authenticateTeacher = async function (id, password) {
+api.authenticateTeacher = async function (id, password, color = '') {
     try {
-        const response = await this.post('/teacher/login', { id, password }, {
+        const response = await this.post('/teacher/login', { id, password, color }, {
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -191,36 +191,6 @@ api.updateHomeworkEndTime = async function (homeworkName, dateParam) {
     }
 };
 
-// api.updateTestCase = async function (homeworkName, testCase, index) {
-//     try {
-//         const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
-//             headers: {
-//                 'Content-Type': 'text/plain'
-//             }
-//         });
-
-//         return response.status === 200;
-//     } catch (error) {
-//         console.error("Error updating test case:", error);
-//         return false;
-//     }
-// };
-
-// api.updateTestCaseAnswer = async function (homeworkName, testCaseAnswer, index) {
-//     try {
-//         const response = await this.put(`/homework/${homeworkName}/update/testcaseanswer/${index}`, testCaseAnswer, {
-//             headers: {
-//                 'Content-Type': 'text/plain'
-//             }
-//         });
-
-//         return response.status === 200;
-//     } catch (error) {
-//         console.error("Error updating test case answer:", error);
-//         return false;
-//     }
-// };
-
 api.updateHomeworkPDF = async function (homeworkName, pdfFile) {
     let formData = new FormData();
 
@@ -397,32 +367,6 @@ api.getStudentScoreById = async function (homeworkName, id) {
     } catch (error) {
         console.error('Error fetching student score: ', error);
         return null;
-    }
-};
-
-/**
- * 初始化學生的所有作業記錄
- * 確保學生訪問作業頁面時，每個作業都有對應的記錄
- */
-api.initializeStudentHomeworkRecords = async function (studentId) {
-    console.log("初始化學生記錄，學生ID:", studentId);
-    try {
-        const response = await this.post(`/student_homework/init_all_records?studentId=${studentId}`, {}, {
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        });
-
-        if (response.status === 201) {
-            console.log("學生作業記錄初始化成功");
-            return true;
-        } else {
-            console.warn('初始化學生作業記錄結果: ', response.status);
-            return false;
-        }
-    } catch (error) {
-        console.error('初始化學生作業記錄時出錯: ', error);
-        return false;
     }
 };
 
@@ -710,4 +654,33 @@ api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hidd
     }
 };
 
+// api.updateTestCase = async function (homeworkName, testCase, index) {
+//     try {
+//         const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
+//             headers: {
+//                 'Content-Type': 'text/plain'
+//             }
+//         });
+
+//         return response.status === 200;
+//     } catch (error) {
+//         console.error("Error updating test case:", error);
+//         return false;
+//     }
+// };
+
+// api.updateTestCaseAnswer = async function (homeworkName, testCaseAnswer, index) {
+//     try {
+//         const response = await this.put(`/homework/${homeworkName}/update/testcaseanswer/${index}`, testCaseAnswer, {
+//             headers: {
+//                 'Content-Type': 'text/plain'
+//             }
+//         });
+
+//         return response.status === 200;
+//     } catch (error) {
+//         console.error("Error updating test case answer:", error);
+//         return false;
+//     }
+// };
 export default api;

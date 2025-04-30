@@ -45,8 +45,6 @@ public class JavaCodeExecutor {
                 Process runProcess = runProcessBuilder.start();
 
                 try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(runProcess.getOutputStream(), StandardCharsets.UTF_8))) {
-                    System.out.println("input =");
-                    System.out.println(input);
                     writer.write(input + "\n");
                     writer.flush();
                 }
@@ -55,12 +53,6 @@ public class JavaCodeExecutor {
 
                 if (runExitCode == 0) {
                     String actualOutput = new String(runProcess.getInputStream().readAllBytes()).trim();
-
-                    System.out.println("UserOutput");
-                    System.out.println(actualOutput);
-
-                    System.out.println("Answer");
-                    System.out.println(expectedOutput);
                     
                     if (actualOutput.equals(expectedOutput)) {
                         totalScore += scorePerCase;

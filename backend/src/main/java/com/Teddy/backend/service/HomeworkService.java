@@ -43,7 +43,6 @@ public class HomeworkService {
         entity.setContest(null);
         entity.setHomework(!bo.isContestOrNot());
 
-        // FOLI HERE
         entity.setPublicTestCaseFile(bo.getPublicTestCaseFile());
         entity.setHiddenTestCaseFile(bo.getHiddenTestCaseFile());
 

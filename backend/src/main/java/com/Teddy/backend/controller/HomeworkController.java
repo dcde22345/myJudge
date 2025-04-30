@@ -30,55 +30,6 @@ public class HomeworkController {
     @Autowired
     private HomeworkService homeworkService;
 
-    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Void> addHomework(
-            @RequestPart("pdfFile") MultipartFile pdfFile,
-            @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
-            @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile,
-            @RequestPart("homework") String homeworkJSON) {
-
-        ObjectMapper objectMapper = new ObjectMapper();
-        HomeworkBO homeworkBo;
-        try {
-            homeworkBo = objectMapper.readValue(homeworkJSON, HomeworkBO.class);
-            // 加載完成後輸出 BO 物件關鍵信息
-        } catch (JsonProcessingException e) {
-            System.err.println("JSON 反序列化失敗：" + e.getMessage());
-            e.printStackTrace();
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
-
-        try {
-            // Set PDF file
-            byte[] pdfBytes = pdfFile.getBytes();
-            homeworkBo.setPDF(pdfBytes);
-
-            // Process public test case file if provided
-            if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
-                String content = new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8);
-                homeworkBo.setPublicTestCaseFile(content);
-            }
-
-            // Process hidden test case file if provided
-            if (hiddenTestCaseFile != null && !hiddenTestCaseFile.isEmpty()) {
-                String content = new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8);
-                homeworkBo.setHiddenTestCaseFile(content);
-            }
-
-            boolean result = homeworkService.add(homeworkBo);
-            
-            if (!result) {
-                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-            }
-            System.out.println("作業新增成功！");
-            return new ResponseEntity<>(HttpStatus.CREATED);
-        } catch (Exception e) {
-            System.err.println("處理作業時發生異常: " + e.getMessage());
-            e.printStackTrace();
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-
     @PostMapping(value = "/{homeworkName}/uploadTestCases", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> uploadTestCases(
             @PathVariable String homeworkName,
