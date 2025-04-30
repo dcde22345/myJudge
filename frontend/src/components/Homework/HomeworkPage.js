@@ -65,6 +65,10 @@ const HomeworkPage = () => {
                 }
             }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> fd0b098 (0430-merge feature/testcase and feature/frontend_update)
             setCurrentHomeworks(ongoingHomeworks);
             setLateHomeworks(overdueHomeworks);
             setScores(scoredHomeworks); // This is now the list of homeworks with result content

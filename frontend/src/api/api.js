@@ -7,9 +7,9 @@ const api = axios.create({
     }
 });
 
-api.authenticateTeacher = async function (id, password, color = '') {
+api.authenticateTeacher = async function (id, password) {
     try {
-        const response = await this.post('/teacher/login', { id, password, color }, {
+        const response = await this.post('/teacher/login', { id, password}, {
             headers: {
                 'Content-Type': 'application/json'
             }
