@@ -43,22 +43,26 @@ public class HomeworkService {
         entity.setContest(null);
         entity.setHomework(!bo.isContestOrNot());
 
+        // FOLI HERE
+        entity.setPublicTestCaseFile(bo.getPublicTestCaseFile());
+        entity.setHiddenTestCaseFile(bo.getHiddenTestCaseFile());
+
         // Save the entity first to ensure we have a valid reference for test cases
         homeworkDao.save(entity);
 
         // Process test case files if they exist
-        if (bo.getPublicTestCaseFileContent() != null && !bo.getPublicTestCaseFileContent().isEmpty()) {
-            processTestCaseFile(bo.getHomeworkName(), bo.getPublicTestCaseFileContent(), true);
+        if (bo.getPublicTestCaseFile() != null && !bo.getPublicTestCaseFile().isEmpty()) {
+            processTestCaseFile(bo.getHomeworkName(), bo.getPublicTestCaseFile(), true);
         }
 
-        if (bo.getHiddenTestCaseFileContent() != null && !bo.getHiddenTestCaseFileContent().isEmpty()) {
-            processTestCaseFile(bo.getHomeworkName(), bo.getHiddenTestCaseFileContent(), false);
+        if (bo.getHiddenTestCaseFile() != null && !bo.getHiddenTestCaseFile().isEmpty()) {
+            processTestCaseFile(bo.getHomeworkName(), bo.getHiddenTestCaseFile(), false);
         }
 
         // Process traditional test cases if files aren't provided
         if (!testCaseDao.existsByHomework(entity) && 
-            (bo.getPublicTestCaseFileContent() == null || bo.getPublicTestCaseFileContent().isEmpty()) &&
-            (bo.getHiddenTestCaseFileContent() == null || bo.getHiddenTestCaseFileContent().isEmpty())) {
+            (bo.getPublicTestCaseFile() == null || bo.getPublicTestCaseFile().isEmpty()) &&
+            (bo.getHiddenTestCaseFile() == null || bo.getHiddenTestCaseFile().isEmpty())) {
             List<TestCase> testCases = new ArrayList<>();
             for (int i = 0; i < bo.getTestCase().size(); i++) {
                 if(bo.getTestCase().get(i)!="" && bo.getTestCaseAnswer().get(i)!="") {

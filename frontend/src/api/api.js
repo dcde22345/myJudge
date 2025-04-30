@@ -400,6 +400,32 @@ api.getStudentScoreById = async function (homeworkName, id) {
     }
 };
 
+/**
+ * 初始化學生的所有作業記錄
+ * 確保學生訪問作業頁面時，每個作業都有對應的記錄
+ */
+api.initializeStudentHomeworkRecords = async function (studentId) {
+    console.log("初始化學生記錄，學生ID:", studentId);
+    try {
+        const response = await this.post(`/student_homework/init_all_records?studentId=${studentId}`, {}, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+
+        if (response.status === 201) {
+            console.log("學生作業記錄初始化成功");
+            return true;
+        } else {
+            console.warn('初始化學生作業記錄結果: ', response.status);
+            return false;
+        }
+    } catch (error) {
+        console.error('初始化學生作業記錄時出錯: ', error);
+        return false;
+    }
+};
+
 api.getStudentResultById = async function (homeworkName, id) {
     console.log(homeworkName, id);
     try {

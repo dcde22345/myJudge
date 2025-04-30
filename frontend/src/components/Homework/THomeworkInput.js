@@ -88,20 +88,38 @@ const THomeworkInput = () => {
         const allTestCaseAnswers = testCases.map(tc => tc.testCaseAnswer);
 
         let formData = new FormData();
+        
+        // 添加 PDF 檔案
         formData.append("pdfFile", pdfFile);
         formData.append("homework", JSON.stringify({
             homeworkName,
             startTime,
             endTime,
+<<<<<<< HEAD
             testCase: allTestCases,
             testCaseAnswer: allTestCaseAnswers,
             average: 0.0, // assuming this is a static value
             pdfUrl: "", // assuming this is a static value
+=======
+            // 保持欄位名稱與後端 HomeworkBO 類一致
+            publicTestCaseFile: null,  // 這裡設置 null，實際內容會從 MultipartFile 中獲取
+            hiddenTestCaseFile: null,  // 這裡設置 null，實際內容會從 MultipartFile 中獲取
+            testCase: [],
+            testCaseAnswer: [],
+            average: 0.0,
+            pdfUrl: "",
+>>>>>>> 23d1970 (public/private testcase without fontend present error public testcase)
             pdf: null,
             contestOrNot: false
         }));
 
         try {
+<<<<<<< HEAD
+=======
+            // 發送 POST 請求到後端
+            console.log("正在發送請求到 /homework/add");
+            console.log("FormData 內容:", Object.fromEntries(formData.entries()));
+>>>>>>> 23d1970 (public/private testcase without fontend present error public testcase)
             const response = await api.post("/homework/add", formData, {
                 headers: {
                     "Content-Type": "multipart/form-data"
@@ -116,7 +134,15 @@ const THomeworkInput = () => {
                 console.error('File upload failed: ', response);
             }
         } catch (error) {
+<<<<<<< HEAD
             console.error('File upload failed: ', error);
+=======
+            // 處理異常
+            console.error('作業上傳失敗: ', error);
+            console.error('錯誤詳情:', error.response ? error.response.data : '無詳細錯誤信息');
+            console.error('錯誤狀態:', error.response ? error.response.status : '無狀態碼');
+            alert(`作業上傳失敗，錯誤: ${error.message}。請重試。`);
+>>>>>>> 23d1970 (public/private testcase without fontend present error public testcase)
         }
     };
 

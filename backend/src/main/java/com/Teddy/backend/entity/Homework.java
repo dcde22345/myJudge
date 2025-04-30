@@ -70,7 +70,7 @@ public class Homework {
     /**
      * This represents a one-to-many association with the StyleCheck entity.
      */
-    @OneToMany(mappedBy = "homework", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
+    @OneToMany(mappedBy = "homework", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
     private List<StyleCheck> styleChecks;
 
     /**
@@ -78,4 +78,18 @@ public class Homework {
      */
     @OneToMany(mappedBy = "homework", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
     private List<StyleCheckResult> styleCheckResult;
+// FOLI HERE
+    /**
+     * This represents the public test case file content.
+     */
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
+    private String publicTestCaseFile;
+
+    /**
+     * This represents the hidden test case file content.
+     */
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
+    private String hiddenTestCaseFile;
 }
