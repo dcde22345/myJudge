@@ -6,7 +6,7 @@ import NavbarLogo from '../Navbar/NavbarLogo';
 import HomeworkContainer from '../Homework/HomeworkContainer';
 import MyCalendar from '../Calendar/MyCalendar';
 import './Dashboard.css';
-import api from '../../api/api';
+import api from '../../services/api';
 
 const Dashboard = () => {
     const { id } = useContext(AuthContext);
