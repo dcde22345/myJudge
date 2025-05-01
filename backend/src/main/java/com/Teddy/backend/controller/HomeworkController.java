@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.MediaType;
@@ -28,32 +29,33 @@ import java.util.Date;
 public class HomeworkController {
     @Autowired
     private HomeworkService homeworkService;
-
-    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Void> addHomework(
-            @RequestPart("pdfFile") MultipartFile pdfFile,
-            @RequestPart("homework") String homeworkJSON) {
-
-        System.out.println("Add Homework");
-        System.out.println(homeworkJSON);
-
-        ObjectMapper objectMapper = new ObjectMapper();
-        HomeworkBO homeworkBo;
-        try {
-            homeworkBo = objectMapper.readValue(homeworkJSON, HomeworkBO.class);
-        } catch (JsonProcessingException e) {
-            e.printStackTrace();
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        }
+    
+    @PostMapping(value = "/{homeworkName}/uploadTestCases", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> uploadTestCases(
+            @PathVariable String homeworkName,
+            @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
+            @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile) {
 
         try {
-            byte[] pdfBytes = pdfFile.getBytes();
-            homeworkBo.setPDF(pdfBytes);
+            boolean success = true;
+            
+            // Process public test case file if provided
+            if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
+                String content = new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8);
+                success = homeworkService.processTestCaseFile(homeworkName, content, true);
+            }
 
-            if (homeworkService.add(homeworkBo) == false) {
+            // Process hidden test case file if provided
+            if (success && hiddenTestCaseFile != null && !hiddenTestCaseFile.isEmpty()) {
+                String content = new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8);
+                success = homeworkService.processTestCaseFile(homeworkName, content, false);
+            }
+
+            if (success) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
-            return new ResponseEntity<>(HttpStatus.CREATED);
         } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

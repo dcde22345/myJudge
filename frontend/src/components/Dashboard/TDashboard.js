@@ -5,7 +5,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import './TDashboard.css';
-import api from '../../api/api';
+import api from '../../services/api';
 import MyCalendar from '../Calendar/MyCalendar';
 
 

@@ -46,6 +46,14 @@ public interface TestCaseDao extends CrudRepository<TestCase, Long> {
     List<TestCase> findByHomeworkHomeworkName(String homeworkName);
 
     /**
+     * This method finds all TestCases associated with a specific Homework entity.
+     *
+     * @param homework the Homework entity associated with the TestCases to find
+     * @return a List of TestCases associated with the specified homework
+     */
+    List<TestCase> findByHomework(Homework homework);
+
+    /**
      * This method finds a TestCase by its content, its answer, and its associated homework's name.
      *
      * @param currentTestCase the content of the TestCase to find

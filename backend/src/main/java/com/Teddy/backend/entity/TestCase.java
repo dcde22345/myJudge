@@ -50,6 +50,12 @@ public class TestCase {
     private String testCaseAnswer;
 
     /**
+     * Flag to indicate if this test case is public or hidden.
+     * true = public, false = hidden
+     */
+    private boolean isPublic;
+
+    /**
      * This represents a many-to-one association with the Homework entity.
      */
     @ManyToOne

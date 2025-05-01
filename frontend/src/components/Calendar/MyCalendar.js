@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css'; // Default styling
 import './MyCalendar.css'; // Your custom styles
-import api from '../../api/api'; // Assumed import path
+import api from '../../services/api'; // Assumed import path
 import { RoleContext } from '../Auth/RoleContext';
 import { useNavigate } from 'react-router-dom';
 

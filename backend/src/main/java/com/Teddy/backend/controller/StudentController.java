@@ -16,7 +16,7 @@ public class StudentController {
 
     @PostMapping("/add")
     public ResponseEntity<Void> addStudent(@RequestBody StudentBO studentBo) {
-
+        System.out.println("正在add" );
         if(studentService.add(studentBo)==false)
         {
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);

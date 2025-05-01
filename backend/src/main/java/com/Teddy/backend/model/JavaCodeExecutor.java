@@ -39,6 +39,7 @@ public class JavaCodeExecutor {
             for (TestCase testCase : testCases) {
                 String input = testCase.getTestCase();
                 String expectedOutput = testCase.getTestCaseAnswer();
+                boolean isPublic = testCase.isPublic();
 
                 ProcessBuilder runProcessBuilder = new ProcessBuilder("java", "-cp", Paths.get(PROJECT_PATH, "src", "main", "resources").toString(), "Main");
                 Process runProcess = runProcessBuilder.start();
@@ -52,19 +53,20 @@ public class JavaCodeExecutor {
 
                 if (runExitCode == 0) {
                     String actualOutput = new String(runProcess.getInputStream().readAllBytes()).trim();
-
-                    System.out.println("UserOutput");
-                    System.out.println(actualOutput);
-
-                    System.out.println("Answer");
-                    System.out.println(expectedOutput);
-
+                    
                     if (actualOutput.equals(expectedOutput)) {
                         totalScore += scorePerCase;
-                        results.add(scorePerCase);
-                        resultOutput.append("Test case ").append(testCaseNumber).append(", AC\n");
+                        results.set(testCaseNumber - 1, scorePerCase);
+                        resultOutput.append("Test case ").append(testCaseNumber).append(" (").append("), AC\n");
                     } else {
+                        results.set(testCaseNumber - 1, 0.0);
                         resultOutput.append("Test case ").append(testCaseNumber).append(", WA\n");
+                        // For public test cases, provide more details
+                        if (isPublic) {
+                            resultOutput.append("輸入: ").append(input).append("\n");
+                            resultOutput.append("期望輸出: ").append(expectedOutput).append("\n");
+                            resultOutput.append("實際輸出: ").append(actualOutput).append("\n\n");
+                        }
                     }
                 } else {
                     return "運行時錯誤：" + new String(runProcess.getErrorStream().readAllBytes());

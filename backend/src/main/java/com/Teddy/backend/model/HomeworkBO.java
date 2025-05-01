@@ -44,6 +44,17 @@ public class HomeworkBO {
      * The list of test case answers for the homework.
      */
     private List<String> testCaseAnswer;
+    /**
+     * The raw content of the public test case file.
+     * This field is used for parsing input/output pairs.
+     */
+    private String publicTestCaseFile;
+
+    /**
+     * The raw content of the hidden test case file.
+     * This field is used for parsing input/output pairs.
+     */
+    private String hiddenTestCaseFile;
 
     /**
      * The start time of the homework.
@@ -69,4 +80,20 @@ public class HomeworkBO {
      * Boolean flag indicating whether the homework is a part of a contest.
      */
     private boolean contestOrNot;
+
+    /**
+     * 設置公開測試案例文件內容
+     * @param content 公開測試案例文件的文本內容
+     */
+    public void setPublicTestCaseFile(String content) {
+        this.publicTestCaseFile = content;
+    }
+
+    /**
+     * 設置隱藏測試案例文件內容
+     * @param content 隱藏測試案例文件的文本內容
+     */
+    public void setHiddenTestCaseFile(String content) {
+        this.hiddenTestCaseFile = content;
+    }
 }
