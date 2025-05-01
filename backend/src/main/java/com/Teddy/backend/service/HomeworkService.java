@@ -16,6 +16,7 @@ import java.util.Date;
 import java.util.Optional;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 @Service
 public class HomeworkService {
@@ -42,7 +43,22 @@ public class HomeworkService {
         entity.setContest(null);
         entity.setHomework(!bo.isContestOrNot());
 
-        if (!testCaseDao.existsByHomework(entity)) {
+        // Save the entity first to ensure we have a valid reference for test cases
+        homeworkDao.save(entity);
+
+        // Process test case files if they exist
+        if (bo.getPublicTestCaseFileContent() != null && !bo.getPublicTestCaseFileContent().isEmpty()) {
+            processTestCaseFile(bo.getHomeworkName(), bo.getPublicTestCaseFileContent(), true);
+        }
+
+        if (bo.getHiddenTestCaseFileContent() != null && !bo.getHiddenTestCaseFileContent().isEmpty()) {
+            processTestCaseFile(bo.getHomeworkName(), bo.getHiddenTestCaseFileContent(), false);
+        }
+
+        // Process traditional test cases if files aren't provided
+        if (!testCaseDao.existsByHomework(entity) && 
+            (bo.getPublicTestCaseFileContent() == null || bo.getPublicTestCaseFileContent().isEmpty()) &&
+            (bo.getHiddenTestCaseFileContent() == null || bo.getHiddenTestCaseFileContent().isEmpty())) {
             List<TestCase> testCases = new ArrayList<>();
             for (int i = 0; i < bo.getTestCase().size(); i++) {
                 if(bo.getTestCase().get(i)!="" && bo.getTestCaseAnswer().get(i)!="") {
@@ -51,17 +67,87 @@ public class HomeworkService {
                     testCase.setTestCaseAnswer(bo.getTestCaseAnswer().get(i));
                     testCase.setHomework(entity);
                     testCase.setTestCaseIndex(i);
+                    testCase.setPublic(true); // Default to public for backward compatibility
                     testCases.add(testCase);
                 }
             }
             entity.setTestCases(testCases);
+            homeworkDao.save(entity);
         }
-        homeworkDao.save(entity);
-
 
         return true;
     }
 
+    /**
+     * Process a test case file where alternating lines are input and output
+     * @param homeworkName The name of the homework
+     * @param fileContent The content of the test case file
+     * @param isPublic Whether these test cases are public or hidden
+     * @return true if processing succeeded, false otherwise
+     */
+    public boolean processTestCaseFile(String homeworkName, String fileContent, boolean isPublic) {
+        System.out.println("[Service] processTestCaseFile: homeworkName=" + homeworkName + ", isPublic=" + isPublic);
+        Optional<Homework> homeworkOpt = homeworkDao.findByHomeworkName(homeworkName);
+        if (!homeworkOpt.isPresent()) {
+            return false;
+        }
+        
+        Homework homework = homeworkOpt.get();
+        
+        try {
+            Scanner scanner = new Scanner(fileContent);
+            List<TestCase> testCases = new ArrayList<>();
+            int testCaseIndex = 0;
+            
+            // Find the highest existing index to append new test cases
+            List<TestCase> existingTestCases = testCaseDao.findByHomework(homework);
+            if (!existingTestCases.isEmpty()) {
+                testCaseIndex = existingTestCases.stream()
+                    .mapToInt(TestCase::getTestCaseIndex)
+                    .max()
+                    .orElse(-1) + 1;
+            }
+            
+            // Process the file with alternating lines of input and output
+            while (scanner.hasNextLine()) {
+                String inputLine = scanner.nextLine();
+                
+                // Skip if the line is empty
+                if (inputLine.trim().isEmpty()) {
+                    continue;
+                }
+                
+                // If we have an input line but no output line, break
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
+                
+                String outputLine = scanner.nextLine();
+                
+                // Create a new test case
+                TestCase testCase = new TestCase();
+                testCase.setTestCase(inputLine);
+                testCase.setTestCaseAnswer(outputLine);
+                testCase.setHomework(homework);
+                testCase.setTestCaseIndex(testCaseIndex++);
+                testCase.setPublic(isPublic);
+                
+                testCases.add(testCase);
+            }
+            
+            // Save all the test cases
+            if (!testCases.isEmpty()) {
+                System.out.println("[DAO] saveAll testCases: " + testCases.size());
+                testCaseDao.saveAll(testCases);
+                System.out.println("saveAll 完成");
+            }
+            
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 
     public List<HomeworkBO> getAll() {
         List<Homework> homeworks = homeworkDao.findAll();

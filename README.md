@@ -14,18 +14,16 @@ spring.datasource.password=1234
 
 
 ## 後端設定
-1. 先確定有安裝Java和gradle(安裝版本 8.2.1)
+1. 先確定有安裝Java和gradle
 ```
 java -version
 gradle -v
-
 ```
 
 2. 到backend資料夾，執行cmd
 ```
 gradle bootRun
 ```
-2. 安裝Intelli
 
 ## 如何登入後端(透過localhost:8080)
 1. 找到設定檔 backend\src\main\resources\application.properties 

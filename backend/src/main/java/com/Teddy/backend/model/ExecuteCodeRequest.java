@@ -36,4 +36,8 @@ public class ExecuteCodeRequest {
      * The source code to be executed.
      */
     private String sourceCode;
+
+    private String language;
+
+    public String getLanguage() { return language; }
 }

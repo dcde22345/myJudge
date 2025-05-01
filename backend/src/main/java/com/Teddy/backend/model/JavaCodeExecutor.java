@@ -39,11 +39,14 @@ public class JavaCodeExecutor {
             for (TestCase testCase : testCases) {
                 String input = testCase.getTestCase();
                 String expectedOutput = testCase.getTestCaseAnswer();
+                boolean isPublic = testCase.isPublic();
 
                 ProcessBuilder runProcessBuilder = new ProcessBuilder("java", "-cp", Paths.get(PROJECT_PATH, "src", "main", "resources").toString(), "Main");
                 Process runProcess = runProcessBuilder.start();
 
                 try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(runProcess.getOutputStream(), StandardCharsets.UTF_8))) {
+                    System.out.println("input =");
+                    System.out.println(input);
                     writer.write(input + "\n");
                     writer.flush();
                 }
@@ -58,13 +61,20 @@ public class JavaCodeExecutor {
 
                     System.out.println("Answer");
                     System.out.println(expectedOutput);
-
+                    
                     if (actualOutput.equals(expectedOutput)) {
                         totalScore += scorePerCase;
-                        results.add(scorePerCase);
-                        resultOutput.append("Test case ").append(testCaseNumber).append(", AC\n");
+                        results.set(testCaseNumber - 1, scorePerCase);
+                        resultOutput.append("Test case ").append(testCaseNumber).append(" (").append("), AC\n");
                     } else {
+                        results.set(testCaseNumber - 1, 0.0);
                         resultOutput.append("Test case ").append(testCaseNumber).append(", WA\n");
+                        // For public test cases, provide more details
+                        if (isPublic) {
+                            resultOutput.append("輸入: ").append(input).append("\n");
+                            resultOutput.append("期望輸出: ").append(expectedOutput).append("\n");
+                            resultOutput.append("實際輸出: ").append(actualOutput).append("\n\n");
+                        }
                     }
                 } else {
                     return "運行時錯誤：" + new String(runProcess.getErrorStream().readAllBytes());

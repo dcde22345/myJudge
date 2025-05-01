@@ -24,9 +24,10 @@ public class StudentService {
     private BCryptPasswordEncoder bCryptPasswordEncoder;
 
     public boolean add(StudentBO bo) {
-        if (validContributor.isStudentValidId(bo.getId()) == false) {
-            return false;
-        }
+        //if (validContributor.isStudentValidId(bo.getId()) == false) {
+        //    return false;
+        //}
+        System.out.println("正在add service" );
         Student entity = new Student();
         entity.setId(bo.getId());
         entity.setName("同學");

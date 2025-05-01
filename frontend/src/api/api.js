@@ -7,9 +7,9 @@ const api = axios.create({
     }
 });
 
-api.authenticateTeacher = async function (id, password, color = '') {
+api.authenticateTeacher = async function (id, password) {
     try {
-        const response = await this.post('/teacher/login', { id, password, color }, {
+        const response = await this.post('/teacher/login', { id, password }, {
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -191,35 +191,35 @@ api.updateHomeworkEndTime = async function (homeworkName, dateParam) {
     }
 };
 
-api.updateTestCase = async function (homeworkName, testCase, index) {
-    try {
-        const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
-            headers: {
-                'Content-Type': 'text/plain'
-            }
-        });
+// api.updateTestCase = async function (homeworkName, testCase, index) {
+//     try {
+//         const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
+//             headers: {
+//                 'Content-Type': 'text/plain'
+//             }
+//         });
 
-        return response.status === 200;
-    } catch (error) {
-        console.error("Error updating test case:", error);
-        return false;
-    }
-};
+//         return response.status === 200;
+//     } catch (error) {
+//         console.error("Error updating test case:", error);
+//         return false;
+//     }
+// };
 
-api.updateTestCaseAnswer = async function (homeworkName, testCaseAnswer, index) {
-    try {
-        const response = await this.put(`/homework/${homeworkName}/update/testcaseanswer/${index}`, testCaseAnswer, {
-            headers: {
-                'Content-Type': 'text/plain'
-            }
-        });
+// api.updateTestCaseAnswer = async function (homeworkName, testCaseAnswer, index) {
+//     try {
+//         const response = await this.put(`/homework/${homeworkName}/update/testcaseanswer/${index}`, testCaseAnswer, {
+//             headers: {
+//                 'Content-Type': 'text/plain'
+//             }
+//         });
 
-        return response.status === 200;
-    } catch (error) {
-        console.error("Error updating test case answer:", error);
-        return false;
-    }
-};
+//         return response.status === 200;
+//     } catch (error) {
+//         console.error("Error updating test case answer:", error);
+//         return false;
+//     }
+// };
 
 api.updateHomeworkPDF = async function (homeworkName, pdfFile) {
     let formData = new FormData();
@@ -478,12 +478,13 @@ api.getStudentSourceCodeById = async function (homeworkName, id) {
 };
 
 
-api.executeCode = async function (id, homeworkName, sourceCode) {
+api.executeCode = async function (id, homeworkName, sourceCode, language) {
     try {
         const response = await this.post('/code/execute', {
             id,
             homeworkName,
-            sourceCode
+            sourceCode,
+            language
         }, {
             headers: {
                 'Content-Type': 'application/json'
@@ -652,5 +653,35 @@ api.getLeaderBoardContest = async function(contestName) {
       return null;
     }
   };
+
+api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hiddenTestCaseFile) {
+    let formData = new FormData();
+    
+    if (publicTestCaseFile) {
+        formData.append('publicTestCaseFile', publicTestCaseFile);
+    }
+    
+    if (hiddenTestCaseFile) {
+        formData.append('hiddenTestCaseFile', hiddenTestCaseFile);
+    }
+    
+    try {
+        const response = await this.post(`/homework/${homeworkName}/uploadTestCases`, formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            }
+        });
+
+        if (response.status === 200) {
+            return true;
+        } else {
+            console.error('Error uploading test case files: ', response);
+            return false;
+        }
+    } catch (error) {
+        console.error('Error uploading test case files: ', error);
+        return false;
+    }
+};
 
 export default api;

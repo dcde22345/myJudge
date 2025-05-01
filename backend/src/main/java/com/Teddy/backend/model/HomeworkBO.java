@@ -46,6 +46,18 @@ public class HomeworkBO {
     private List<String> testCaseAnswer;
 
     /**
+     * The raw content of the public test case file.
+     * This field is used for parsing input/output pairs.
+     */
+    private String publicTestCaseFileContent;
+
+    /**
+     * The raw content of the hidden test case file.
+     * This field is used for parsing input/output pairs.
+     */
+    private String hiddenTestCaseFileContent;
+
+    /**
      * The start time of the homework.
      */
     private Date startTime;

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.MediaType;
@@ -32,6 +33,8 @@ public class HomeworkController {
     @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> addHomework(
             @RequestPart("pdfFile") MultipartFile pdfFile,
+            @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
+            @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile,
             @RequestPart("homework") String homeworkJSON) {
 
         System.out.println("Add Homework");
@@ -47,13 +50,58 @@ public class HomeworkController {
         }
 
         try {
+            // Set PDF file
             byte[] pdfBytes = pdfFile.getBytes();
             homeworkBo.setPDF(pdfBytes);
+
+            // Process public test case file if provided
+            if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
+                String content = new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8);
+                homeworkBo.setPublicTestCaseFileContent(content);
+            }
+
+            // Process hidden test case file if provided
+            if (hiddenTestCaseFile != null && !hiddenTestCaseFile.isEmpty()) {
+                String content = new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8);
+                homeworkBo.setHiddenTestCaseFileContent(content);
+            }
 
             if (homeworkService.add(homeworkBo) == false) {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
             return new ResponseEntity<>(HttpStatus.CREATED);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PostMapping(value = "/{homeworkName}/uploadTestCases", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> uploadTestCases(
+            @PathVariable String homeworkName,
+            @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
+            @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile) {
+
+        try {
+            boolean success = true;
+            
+            // Process public test case file if provided
+            if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
+                String content = new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8);
+                success = homeworkService.processTestCaseFile(homeworkName, content, true);
+            }
+
+            // Process hidden test case file if provided
+            if (success && hiddenTestCaseFile != null && !hiddenTestCaseFile.isEmpty()) {
+                String content = new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8);
+                success = homeworkService.processTestCaseFile(homeworkName, content, false);
+            }
+
+            if (success) {
+                return new ResponseEntity<>(HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
         } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
