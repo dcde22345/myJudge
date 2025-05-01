@@ -4,7 +4,7 @@ import { Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
-import './TDashboard.css';
+import '../../../styles/components/Dashboard_TDashboard.css';
 import api from '../../services/api';
 import MyCalendar from '../Calendar/MyCalendar';
 

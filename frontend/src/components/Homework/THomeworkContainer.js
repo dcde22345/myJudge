@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import styles from './THomeworkContainer.module.css';
+import styles from '../../styles/components/Homework_THomeworkContainer.module.css';
 import PropTypes from 'prop-types';
 
 // A reusable homework container component with a title, due date, and navigation button

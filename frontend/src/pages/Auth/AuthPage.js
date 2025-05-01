@@ -1,9 +1,9 @@
 import React, { useState, useContext } from 'react';
 import { Container, Row, Col, Form, Button, NavLink } from 'react-bootstrap';
-import './AuthPage.css';
+import '../../styles/pages/Auth_AuthPage.css';
 import { useNavigate } from 'react-router-dom';
-import logoImage from '../../images/logo.png';
-import schoolLogoImage from '../../images/school_logo.jpg'
+import logoImage from "../../images/logo.png";
+import schoolLogoImage from "../../images/school_logo.jpg"
 import Image from 'react-bootstrap/Image';
 import { AuthContext } from '../../components/Auth/AuthContext';
 import { RoleContext } from '../../components/Auth/RoleContext';

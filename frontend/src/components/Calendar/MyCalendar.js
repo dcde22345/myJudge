@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css'; // Default styling
-import './MyCalendar.css'; // Your custom styles
-import api from '../../services/api'; // Assumed import path
+import '../../styles/components/Calendar_MyCalendar.css'; // Your custom styles
+import api from '../../services/api'; // Changed import path
 import { RoleContext } from '../Auth/RoleContext';
 import { useNavigate } from 'react-router-dom';
 

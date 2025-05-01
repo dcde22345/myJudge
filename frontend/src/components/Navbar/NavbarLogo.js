@@ -1,7 +1,7 @@
 import React from 'react';
 import { Row, Col, Image } from 'react-bootstrap';
 import logoImage from '../../images/logo.png';
-import './NavbarLogo.css';
+import '../../styles/components/Navbar_NavbarLogo.css';
 
 const NavbarLogo = () => {
     return (

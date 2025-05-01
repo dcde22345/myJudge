@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { RoleContext } from '../../components/Auth/RoleContext';
-import "./DayEvents.css";
+import '../../styles/pages/Calendar_DayEvents.css';
 
 const DayEvents = () => {
     const location = useLocation();

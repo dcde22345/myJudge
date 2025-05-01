@@ -5,7 +5,7 @@ import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import HomeworkContainer from '../Homework/HomeworkContainer';
 import MyCalendar from '../Calendar/MyCalendar';
-import './Dashboard.css';
+import '../../../styles/components/Dashboard_Dashboard.css';
 import api from '../../services/api';
 
 const Dashboard = () => {

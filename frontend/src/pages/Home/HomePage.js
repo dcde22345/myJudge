@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import Image from 'react-bootstrap/Image';
-import './HomePage.css';
+import '../../styles/pages/Home_HomePage.css';
 import { Link, useNavigate } from 'react-router-dom';
 import logoImage from '../../images/logo.png';
-import schoolLogoImage from '../../images/school_logo.jpg'
+import schoolLogoImage from '../../images/school_logo.jpg';
 import { RoleContext } from '../../components/Auth/RoleContext';
 
 const HomePage = () => {

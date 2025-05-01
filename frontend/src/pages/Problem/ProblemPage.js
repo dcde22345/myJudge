@@ -2,7 +2,7 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../../components/Auth/AuthContext';
 import { Container, Row, Col, Button, FormControl, Form } from 'react-bootstrap';
-import './ProblemPage.css'
+import '../../styles/pages/Problem_ProblemPage.css'
 import Navbar from '../../components/Navbar/Navbar';
 import NavbarLogo from '../../components/Navbar/NavbarLogo';
 import { Spinner } from 'react-bootstrap';

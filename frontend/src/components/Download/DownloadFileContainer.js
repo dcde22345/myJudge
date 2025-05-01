@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
-import styles from './DownloadFileContainer.module.css';
+import styles from '../../styles/components/Download_DownloadFileContainer.module.css';
 import api from '../../services/api';
 
 
