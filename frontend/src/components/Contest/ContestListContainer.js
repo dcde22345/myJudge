@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import styles from './ContestListContainer.module.css';
+import styles from '../../styles/components/Contest_ContestListContainer_ContestListContainer.module.css';
 
 
 const ContestListContainer = ({ homeworkTitle, result, score, scoreTotal, isAnsOrNot }) => {

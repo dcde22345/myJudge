@@ -2,10 +2,10 @@ import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../Auth/AuthContext';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
-// import NavbarLogo from '../Navbar/NavbarLogo';
-import AltNavbar from '../Navbar/alt/AltNavbar';
-import './TDashboard.css';
-import api from '../../api/api';
+import Navbar from '../Navbar/Navbar';
+import NavbarLogo from '../Navbar/NavbarLogo';
+import '../../../styles/components/Dashboard_TDashboard.css';
+import api from '../../services/api';
 import MyCalendar from '../Calendar/MyCalendar';
 
 

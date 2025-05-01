@@ -1,6 +1,5 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
-import './ContestContainer.module.css';
 import { Link, useNavigate } from 'react-router-dom';
 
 const ContestContainer = ({ contestTitle, status, score, contestTotalScore, dueDate, btnStatus }) => {

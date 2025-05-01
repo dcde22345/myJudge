@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
-import styles from './TCourseListContainer.module.css';
+import styles from '../../styles/components/Course_TCourseListContainer_TCourseListContainer.module.css';
 import { useNavigate } from 'react-router-dom';
 
 

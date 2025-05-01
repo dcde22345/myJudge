@@ -5,8 +5,8 @@ import { Container, Row, Col } from 'react-bootstrap';
 import AltNavbar from '../Navbar/alt/AltNavbar';
 import HomeworkContainer from '../Homework/HomeworkContainer';
 import MyCalendar from '../Calendar/MyCalendar';
-import './Dashboard.css';
-import api from '../../api/api';
+import '../../../styles/components/Dashboard_Dashboard.css';
+import api from '../../services/api';
 
 const Dashboard = () => {
     const { id } = useContext(AuthContext);

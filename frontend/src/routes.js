@@ -1,34 +1,41 @@
 import React from 'react';
 import { Route } from 'react-router-dom';
-import AuthPage from './components/Auth/AuthPage';
-import HomePage from './components/Home/HomePage';
-import Dashboard from './components/Dashboard/Dashboard';
-import TDashboard from './components/Dashboard/TDashboard';
-import HomeworkPage from './components/Homework/HomeworkPage';
-import THomeworkPage from './components/Homework/THomeworkPage';
-import THomeworkDetail from './components/Homework/THomeworkDetail';
-import THomeworkInput from './components/Homework/THomeworkInput';
-import ProblemPage from './components/Problem/ProblemPage';
-import ResultPage from './components/Result/ResultPage';
+import AuthPage from './pages/Auth/AuthPage';
+import HomePage from './pages/Home/HomePage';
+import Dashboard from './pages/Dashboard/Dashboard';
+import TDashboard from './pages/Dashboard/TDashboard';
+import HomeworkPage from './pages/Homework/HomeworkPage';
+import THomeworkPage from './pages/Homework/THomeworkPage';
+import THomeworkDetail from './pages/Homework/THomeworkDetail';
+import THomeworkInput from './pages/Homework/THomeworkInput';
+import ProblemPage from './pages/Problem/ProblemPage';
+import ResultPage from './pages/Result/ResultPage';
 
-import CoursePage from './components/Course/CoursePage';
-import TCoursePage from './components/Course/TCoursePage';
-import TCourseInput from './components/Course/TCourseInput';
-import TCourseList from './components/Course/TCourseList';
-import TCourseModify from './components/Course/TCourseModify';
-import TCourseContestList from './components/Course/TCourseContestList';
-import TCourseCourseList from './components/Course/TCourseCourseList';
+import CoursePage from './pages/Course/CoursePage';
+import TCoursePage from './pages/Course/TCoursePage';
+import TCourseInput from './pages/Course/TCourseInput';
+import TCourseList from './pages/Course/TCourseList';
+import TCourseModify from './pages/Course/TCourseModify';
+import TCourseContestList from './pages/Course/TCourseContestList';
+import TCourseCourseList from './pages/Course/TCourseCourseList';
 
-import FunctionPage from './components/Function/FunctionPage';
-import TFunctionPage from './components/Function/TFunctionPage';
+import ContestPage from './pages/Contest/ContestPage';
+import ContestListPage from './pages/Contest/ContestListPage';
+import ContestResultPage from './pages/Contest/ContestResultPage';
+import TContestPage from './pages/TContest/TContestPage';
+import TContestInput from './pages/TContest/TContestInput';
 
-import SettingPage from './components/Setting/SettingPage';
-import TSettingPage from './components/Setting/TSettingPage';
+
+import SettingPage from './pages/Setting/SettingPage';
+import TSettingPage from './pages/Setting/TSettingPage';
 
 import ProtectedRoute from './components/Auth/ProtectedRoute';
-import StyleCheckResultPage from './components/Result/StyleCheckResultPage';
-import LeaderBoardHomework from './components/LeaderBoard/LeaderBoardHomework';
-import DayEvents from './components/Calendar/DayEvents';
+import TStyleChecker from './pages/TStyleChecker/TStyleChecker';
+import TStyleInput from './pages/TStyleChecker/TStyleInput';
+import StyleCheckResultPage from './pages/Result/StyleCheckReultPage_StyleCheckResultPage';
+import LeaderBoardHomework from './pages/LeaderBoard/LeaderBoardHomework';
+import LeaderBoardContest from './pages/LeaderBoard/LeaderBoardContest';
+import DayEvents from './pages/Calendar/DayEvents';
 
 export const routes = (
     <>
@@ -79,6 +86,7 @@ export const routes = (
             <Route path="courselist" element={<TCourseCourseList />} />
             <Route path="modify" element={<TCourseModify />} />
             <Route path="contestlist" element={<TCourseContestList />} />
+            <Route path="add-course-student" element={<TCoursePage />} />
         </Route>
 
         <Route path="/leaderBoardHomework" element={<ProtectedRoute />}>

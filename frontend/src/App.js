@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes } from 'react-router-dom';
-import './App.css';
+import './styles/global/App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { AuthProvider } from './components/Auth/AuthContext';
 import { RoleProvider } from './components/Auth/RoleContext';
