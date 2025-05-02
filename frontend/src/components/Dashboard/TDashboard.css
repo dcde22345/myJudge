@@ -7,11 +7,6 @@
     align-items: center;
 }
 
-.navigation-container {
-    margin-bottom: 2rem;
-    width: 100%;
-}
-
 .welcome-container {
     margin-bottom: 1rem;
 }
@@ -31,4 +26,14 @@
 
 .row-1{
     margin-bottom: 30px;
+}
+
+/* 按鈕的字型格式設定 */
+.row-1 .btn {
+    font-family: Arial, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+    width: 130px;
 }

@@ -2,8 +2,8 @@ import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../Auth/AuthContext';
 import { Container, Row, Col } from 'react-bootstrap';
 import './HomeworkPage.css';
-import Navbar from '../Navbar/Navbar';
-import NavbarLogo from '../Navbar/NavbarLogo';
+// import NavbarLogo from '../Navbar/NavbarLogo';
+import AltNavbar from '../Navbar/alt/AltNavbar';
 import HomeworkContainer from '../Homework/HomeworkContainer';
 import ScoreContainer from '../Score/ScoreContainer';
 import api from '../../api/api';
@@ -36,9 +36,16 @@ const HomeworkPage = () => {
             const scoredHomeworks = [];
 
             for (let homework of allHomeworks) {
-                
                 const startTime = new Date(homework.startTime);
                 const endTime = new Date(homework.endTime);
+
+                 // 檢查日期有效性
+                 if (isNaN(startTime.getTime()) || isNaN(endTime.getTime())) {
+                    console.log("作業日期無效:", homework.homeworkName);
+                    continue;
+
+                }
+
                 const result = await api.getStudentResultById(homework.homeworkName, id);
 
                 if (startTime <= now && now <= endTime) {
@@ -73,16 +80,9 @@ const HomeworkPage = () => {
 
     return (
         <Container className="homework-page-container">
+            <AltNavbar />
             <Row>
-                <NavbarLogo />
-            </Row>
-            <Row className="navigation-row">
-                <Col className="navigation-container">
-                    <Navbar />
-                </Col>
-            </Row>
-            <Row>
-                <Col className="section-container">
+            <Col className="section-container">
                     <h2>當期作業</h2>
                     <div className="section-content">
                         <div className="homework-wrapper">

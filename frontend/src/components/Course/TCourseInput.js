@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import styles from './TCourseInput.module.css';
 import { useNavigate } from 'react-router-dom';
@@ -35,12 +34,6 @@ const TCourseInput = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
             <Row>
                 <Form className={styles.sectionContainer}>
                     <Form.Group className="mb-3" controlId="formLectureName" as={Row}>

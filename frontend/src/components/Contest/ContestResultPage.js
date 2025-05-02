@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../Auth/AuthContext';
 import { Container, Row, Col, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import styles from './ContestResultPage.module.css';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -81,11 +80,6 @@ const ContestResultPage = () => {
         <Container className={styles.contestResultContainer}>
             <Row >
                 <NavbarLogo />
-            </Row>
-            <Row className={`${styles.navigationRow}`} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
             </Row>
             <Row className={`${styles.rowWidth70em} `}>
                 <Col lg={4} className="text-start mx-5">

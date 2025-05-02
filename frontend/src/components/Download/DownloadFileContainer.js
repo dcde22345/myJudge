@@ -38,19 +38,14 @@ const DownloadFileContainer = ({ fileTitle, fileSize }) => {
                         </Col>
                     </Row>
                 </Col>
-
-                <Col className={`text-center ${styles.colBtnGo} d-flex justify-content-end p-0`}>
-                    <Button className={`btn-go ${styles.btnGo}`} variant="primary" onClick={() => downloadPDF(fileTitle)}>
-                        Download
-                    </Button>
-
-                </Col>
-            </Row >
-        </Container >
+            </Row>
+            <div className={styles.colBtnGo}>
+                <Button className={styles.btnGo} variant="primary" onClick={() => downloadPDF(fileTitle)}>
+                    Download
+                </Button>
+            </div>
+        </Container>
     );
 };
-
-
-
 
 export default DownloadFileContainer;

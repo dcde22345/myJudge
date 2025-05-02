@@ -1,57 +1,131 @@
+/* 確保整個文檔沒有白色邊緣 */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
 .homepage-container {
+    font-family: 'Orbitron', sans-serif;
     height: 100vh;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    background: #e0f7fa;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 調整 Bootstrap 容器和行列 */
+.container, .container-fluid {
+    max-width: 1200px; /* 限制最大寬度 */
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+.row {
+    width: 100%;
+    margin: 0;
+    justify-content: center;
+}
+
+.col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 15px;
 }
 
 .logo-container_home {
     text-align: center;
-    font-size: 2rem;
+    font-size: 1.5rem; /* 減小字體 */
     font-weight: bold;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem; /* 減小間距 */
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.logo-container_home img {
+    max-width: 150px; /* 限制logo尺寸 */
+    height: auto;
 }
 
 .x-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 70px;
+    font-size: 50px; /* 減小字體 */
     font-weight: bold;
 }
 
 .title-container_home {
     text-align: center;
-    font-size: 3rem;
+    font-size: 2.5rem; /* 減小字體 */
     font-weight: bold;
-    margin-bottom: 5rem;
+    margin-bottom: 3rem; /* 減小間距 */
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 .title-container_home h1 {
-    font-size: 70px;
+    font-size: 70px; /* 增加字體大小 */
+    margin: 0;
+    text-align: center;
+    font-weight: bold;
 }
 
 .button-container {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 1rem;
+    width: 100%;
 }
 
 .role-button {
-    font-size: 1.5rem;
+    font-size: 1.2rem; /* 減小字體 */
 }
 
 .large-button {
-    font-size: 1.5rem; /* 放大字体 */
-    padding: 10px 20px; /* 调整内边距以放大按钮 */
+    font-size: 1.2rem; /* 減小字體 */
+    padding: 8px 16px; /* 減小內邊距 */
+    width: 180px; /* 設置固定寬度 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .button-icon {
-    width: 30px; /* 增大图片宽度 */
-    height: 30px; /* 增大图片高度 */
-    margin-right: 10px; /* 调整图片与文字之间的间距 */
+    width: 24px; /* 減小圖標尺寸 */
+    height: 24px; /* 減小圖標尺寸 */
+    margin-right: 8px; /* 減小間距 */
+}
+
+/* 提示文字容器 */
+.prompt-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    width: 100%;
+    text-align: center;
+}
+
+/* 提示文字樣式 */
+.prompt-container p {
+    margin: 0;
+    padding: 4px 0;
+    font-size: 1.2rem;
+    color: black;
+    display: block;
+    width: 100%;
+    font-family: 'Exo 2', sans-serif;
 }

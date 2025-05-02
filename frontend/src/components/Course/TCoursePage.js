@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
-import NavbarLogo from '../Navbar/NavbarLogo';
+// import NavbarLogo from '../Navbar/NavbarLogo';
+import AltNavbar from '../Navbar/alt/AltNavbar';
 import styles from './TCoursePage.module.css';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,15 +10,7 @@ const TCoursePage = () => {
     const navigate = useNavigate();
     return (
         <Container className={styles.courseContainer}>
-            <Row >
-                <NavbarLogo />
-            </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
+            <AltNavbar />
             <Row>
                 <Col>
                     <Row>

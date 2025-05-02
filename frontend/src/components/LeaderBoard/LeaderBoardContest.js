@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Table } from 'react-bootstrap';
 import './LeaderBoardContest.css';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import api from '../../api/api';
 import { useLocation } from 'react-router-dom';
@@ -40,11 +39,6 @@ const LeaderBoardContest = () => {
       <Container className="leaderboardhomework-page-container">
           <Row>
               <NavbarLogo />
-          </Row>
-          <Row className="navigation-row">
-              <Col className="navigation-container">
-                  <Navbar />
-              </Col>
           </Row>
           <Row className="leaderboard-row">
               <Col>

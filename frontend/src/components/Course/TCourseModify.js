@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import styles from './TCourseModify.module.css';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -154,12 +153,6 @@ const TCourseModify = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
             <Row>
                 <Col className={styles.sectionContainer}>
                     <h2>{homeWork}</h2>

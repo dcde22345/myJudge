@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { AuthContext } from '../Auth/AuthContext';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import styles from './ContestListPage.module.css';
 import ContestListContainer from './ContestListContainer';
@@ -58,11 +57,6 @@ const ContestListPage = () => {
         <Container className={`${styles.contestListPage}`}>
             <Row >
                 <NavbarLogo />
-            </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
             </Row>
             <Row className={`${styles.rowWidth70em} mt-2 mb-3`}>
                 <Col lg={4} className="text-center">

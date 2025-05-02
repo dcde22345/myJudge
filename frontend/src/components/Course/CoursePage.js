@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
-import NavbarLogo from '../Navbar/NavbarLogo';
+// import NavbarLogo from '../Navbar/NavbarLogo';
+import AltNavbar from '../Navbar/alt/AltNavbar';
 import styles from './CoursePage.module.css';
 import DownloadFileContainer from '../Download/DownloadFileContainer';
 import api from '../../api/api';
@@ -20,15 +20,7 @@ const CoursePage = () => {
 
     return (
         <Container className={styles.courseContainer}>
-            <Row >
-                <NavbarLogo />
-            </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
+            <AltNavbar />
             <Row className={`${styles.rowWidth70em} `}>
                 <Col lg={4} className="text-center">
                     <h2>講義</h2>

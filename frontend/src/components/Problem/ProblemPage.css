@@ -40,8 +40,19 @@
     font-size: 30px;
 }
 
-
-
+/* 移除 row-70em */
 .row-70em {
-    width: 70em;
+    width: 100%;
+    max-width: 1140px; /* Bootstrap container-lg 預設值 */
+    margin: 2 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* 新增可適應的 code 區塊 */
+.formControl-code {
+    min-height: 200px;
+    height: auto;
+    max-height: 60vh;
+    resize: vertical;
 }

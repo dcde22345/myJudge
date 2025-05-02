@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import styles from './THomeworkDetail.module.css';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import { useLocation } from 'react-router-dom';
 import api from '../../api/api';
@@ -62,11 +61,6 @@ const THomeworkDetail = () => {
         <Container className={styles.thomeworkPageContainer}>
             <Row>
                 <NavbarLogo />
-            </Row>
-            <Row className="navigation-row">
-                <Col className="navigation-container">
-                    <Navbar />
-                </Col>
             </Row>
             <Row>
                 <Col className={styles.sectionContainer}>

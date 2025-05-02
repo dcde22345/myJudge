@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import styles from './TCourseContestList.module.css';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -90,12 +89,6 @@ const TCourseContestList = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
             <Row>
                 <Col className={` ${styles.sectionContainer} d-flex justify-content-start align-items-start`}>
                     <h2>{contestTitle}</h2>

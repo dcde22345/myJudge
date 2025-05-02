@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
 import NavbarLogo from '../Navbar/NavbarLogo';
 import styles from './TContestPage.module.css';
 import { useNavigate } from 'react-router-dom';
@@ -57,11 +56,6 @@ const TContestPage = () => {
         <Container className={styles.contestContainer}>
             <Row >
                 <NavbarLogo />
-            </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
             </Row>
             <Row className={styles.sectionContainer}>
                 <Col lg={7} className="text-center">

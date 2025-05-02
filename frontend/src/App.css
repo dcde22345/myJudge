@@ -2,6 +2,11 @@
   text-align: center;
 }
 
+/* 除了 HomePage 和 AuthPage 外，其他頁面使用白色背景 */
+body:not(.homepage-body):not(.auth-body) {
+  background-color: white;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;

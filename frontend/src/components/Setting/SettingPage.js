@@ -1,8 +1,8 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../Auth/AuthContext';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../Navbar/Navbar';
-import NavbarLogo from '../Navbar/NavbarLogo';
+// import NavbarLogo from '../Navbar/NavbarLogo';
+import AltNavbar from '../Navbar/alt/AltNavbar';
 import styles from './SettingPage.module.css';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/api';
@@ -26,14 +26,7 @@ const SettingPage = () => {
 
     return (
         <Container className={styles.settingPageContainer}>
-            <Row>
-                <NavbarLogo />
-            </Row>
-            <Row className={styles.navigationRow}>
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
+            <AltNavbar />
 
             <Row className={styles.rowWidth40em}>
                 <Col className="text-start">
