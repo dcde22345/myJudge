@@ -57,7 +57,7 @@ public class JavaCodeExecutor {
                     if (actualOutput.equals(expectedOutput)) {
                         totalScore += scorePerCase;
                         results.set(testCaseNumber - 1, scorePerCase);
-                        resultOutput.append("Test case ").append(testCaseNumber).append(" (").append("), AC\n");
+                        resultOutput.append("Test case ").append(testCaseNumber).append(": AC\n");
                     } else {
                         results.set(testCaseNumber - 1, 0.0);
                         resultOutput.append("Test case ").append(testCaseNumber).append(", WA\n");

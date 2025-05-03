@@ -59,11 +59,6 @@ const ContestListPage = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
             <Row className={`${styles.rowWidth70em} mt-2 mb-3`}>
                 <Col lg={4} className="text-center">
                     <h2>{contestTitle}</h2>

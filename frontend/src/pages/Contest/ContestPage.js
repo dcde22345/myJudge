@@ -78,11 +78,6 @@ const ContestPage = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
             <Row className={`${styles.rowWidth70em} mt-5`}>
                 <Col lg={4} className={`${styles.sectionContainer} `}>
                     <h2>未來的Contest</h2>

@@ -4,8 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import styles from '../../styles/pages/Homework_THomeworkPage_THomeworkPage.module.css';
-import Navbar from '../../components/Navbar/Navbar';
-import NavbarLogo from '../../components/Navbar/NavbarLogo';
+import AltNavbar from '../../components/Navbar/AltNavbar';
 import THomeworkContainer from '../../components/Homework/THomeworkContainer';
 import api from '../../services/api';
 
@@ -35,14 +34,7 @@ const THomeworkPage = () => {
 
     return (
         <Container className={styles.thomeworkPageContainer}>
-            <Row>
-                <NavbarLogo />
-            </Row>
-            <Row className="navigation-row">
-                <Col className="navigation-container">
-                    <Navbar />
-                </Col>
-            </Row>
+            <AltNavbar />
             <Row>
                 <Col className={styles.sectionContainer}>
                     <h2>上傳新作業</h2>

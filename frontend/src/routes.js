@@ -25,9 +25,10 @@ import ContestResultPage from './pages/Contest/ContestResultPage';
 import TContestPage from './pages/TContest/TContestPage';
 import TContestInput from './pages/TContest/TContestInput';
 
-
 import SettingPage from './pages/Setting/SettingPage';
 import TSettingPage from './pages/Setting/TSettingPage';
+import FunctionPage  from './pages/Function/FunctionPage';
+import TFunctionPage from './pages/Function/TFunctionPage';
 
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import TStyleChecker from './pages/TStyleChecker/TStyleChecker';
@@ -64,6 +65,12 @@ export const routes = (
         <Route path="/style-check-result" element={<ProtectedRoute />}>
             <Route index element={<StyleCheckResultPage />} />
         </Route>
+        <Route path="/function" element={<ProtectedRoute />}>
+            <Route index element={<FunctionPage />} />
+        </Route>
+        <Route path="/tfunction" element={<ProtectedRoute />}>
+            <Route index element={<TFunctionPage />} />
+        </Route>
         <Route path="/setting" element={<ProtectedRoute />}>
             <Route index element={<SettingPage />} />
         </Route>
@@ -82,32 +89,9 @@ export const routes = (
             <Route path="contestlist" element={<TCourseContestList />} />
             <Route path="add-course-student" element={<TCoursePage />} />
         </Route>
-        <Route path="/contest" element={<ProtectedRoute />}>
-            <Route index element={<ContestPage />} />
-        </Route>
-        <Route path="/tcontest" element={<ProtectedRoute />} >
-            <Route index element={<TContestPage />} />
-            <Route path="input" element={<TContestInput />} />
-        </Route>
-
-        <Route path="/tstyle-checker" element={<ProtectedRoute />}>
-            <Route index element={<TStyleChecker />} />
-            <Route path="input" element={<TStyleInput />} />
-        </Route>
-
-        <Route path="/contestList/:param" element={<ProtectedRoute />}>
-            <Route index element={<ContestListPage />} />
-        </Route>
-        <Route path="/contestResult/:param" element={<ProtectedRoute />}>
-            <Route index element={<ContestResultPage />} />
-        </Route>
 
         <Route path="/leaderBoardHomework" element={<ProtectedRoute />}>
             <Route index element={<LeaderBoardHomework />} />
-        </Route>
-
-        <Route path="/leaderBoardContest" element={<ProtectedRoute />}>
-            <Route index element={<LeaderBoardContest />} />
         </Route>
 
         <Route path="/events" element={<ProtectedRoute />}>

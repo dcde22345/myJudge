@@ -58,11 +58,6 @@ const TContestPage = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
             <Row className={styles.sectionContainer}>
                 <Col lg={7} className="text-center">
                     <h2>競賽名稱</h2>

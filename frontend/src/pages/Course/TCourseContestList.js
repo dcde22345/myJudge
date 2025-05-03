@@ -90,12 +90,6 @@ const TCourseContestList = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
             <Row>
                 <Col className={` ${styles.sectionContainer} d-flex justify-content-start align-items-start`}>
                     <h2>{contestTitle}</h2>

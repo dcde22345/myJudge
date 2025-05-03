@@ -82,11 +82,6 @@ const ContestResultPage = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow}`} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
             <Row className={`${styles.rowWidth70em} `}>
                 <Col lg={4} className="text-start mx-5">
                     <h2>{homeworkName}</h2>

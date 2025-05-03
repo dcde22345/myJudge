@@ -41,11 +41,6 @@ const LeaderBoardContest = () => {
           <Row>
               <NavbarLogo />
           </Row>
-          <Row className="navigation-row">
-              <Col className="navigation-container">
-                  <Navbar />
-              </Col>
-          </Row>
           <Row className="leaderboard-row">
               <Col>
                   <Table striped bordered hover>

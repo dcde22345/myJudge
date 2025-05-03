@@ -63,11 +63,6 @@ const THomeworkDetail = () => {
             <Row>
                 <NavbarLogo />
             </Row>
-            <Row className="navigation-row">
-                <Col className="navigation-container">
-                    <Navbar />
-                </Col>
-            </Row>
             <Row>
                 <Col className={styles.sectionContainer}>
                     <h2>{homeworkTitle}</h2>

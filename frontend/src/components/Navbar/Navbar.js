@@ -44,14 +44,6 @@ const Navbar = () => {
                     HW
                 </NavLink>
             </Nav.Item>
-            <Nav.Item className={isActive(prefix + 'contest')}>
-                <NavLink
-                    to={prefix + "contest"}
-                    className="nav-link"
-                >
-                    Contest
-                </NavLink>
-            </Nav.Item>
             <Nav.Item className={isActive(prefix + 'course')}>
                 <NavLink
                     to={prefix + "course"}

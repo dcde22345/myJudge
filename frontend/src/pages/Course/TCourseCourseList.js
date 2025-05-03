@@ -24,12 +24,6 @@ const TCourseCourseList = () => {
             <Row >
                 <NavbarLogo />
             </Row>
-            <Row className={`${styles.navigationRow} `} >
-                <Col className={styles.navigationContainer}>
-                    <Navbar />
-                </Col>
-            </Row>
-
             <Row className={`${styles.rowWidth70em} `}>
                 <Col lg={4} className="text-center">
                     <h2>講義</h2>

@@ -20,7 +20,9 @@ const ProblemPage = () => {
 
     // State for the loading indicator
     const [loading, setLoading] = useState(false);
-
+    // State for the language type
+    const [language, setLanguage] = useState('java'); // <- default language
+    
     const [studentScore, setStudentScore] = useState(0);
 
     // Function to call when the user submits their code
@@ -68,56 +70,70 @@ const ProblemPage = () => {
     }, [homeworkTitle, id]);
 
     return (
-        <Container className="problem-page-container">
+        <Container fluid className="problem-page-container">
+        <Row>
+            <NavbarLogo />
+        </Row>
+        <Row>
+            <Col>
+            <Navbar />
+            </Col>
+        </Row>
+
+        {/* 新增容器包住主要內容，讓它有 max-width 且置中 */}
+        <Container className="row-70em">
             <Row>
-                <NavbarLogo />
+            <Col><h1>{homeworkTitle}</h1></Col>
+            <Col><h1>{studentScore}/100</h1></Col>
             </Row>
-            <Row className="navigation-row">
-                <Col className="navigation-container">
-                    <Navbar />
-                </Col>
+
+                <Row className="row-70em mt-5">
+                <Col><h4>語言 / Language:</h4></Col>
             </Row>
+
             <Row className="row-70em">
-                <Col>
-                    <h1>{homeworkTitle}</h1>
-                </Col>
-                <Col>
-                    <h1>{studentScore}/100</h1>
-                </Col>
-            </Row>
-            <Row className="row-70em">
-                <Col className="d-flex justify-content-start">
-                    <h2><Button onClick={() => downloadPDF(homeworkTitle)}>PDF Download</Button></h2>
+                <Col md={4}>
+                    <Form.Select
+                        value={language}
+                        onChange={e => setLanguage(e.target.value)}
+                    >
+                    <option value="java">Java</option>
+                    <option value="python">Python</option>
+                    </Form.Select>
                 </Col>
             </Row>
-            <Row className="row-70em mt-5">
-                <Col className='col-submit'>
-                    <h4>SUBMIT:</h4>
-                </Col>
+
+            <Row className="mt-5">
+            <Col className='col-submit'>
+                <h4>SUBMIT:</h4>
+            </Col>
             </Row>
-            <Row className="row-70em">
-                <Col>
-                    <FormControl
-                        className='formControl-code'
-                        as="textarea"
-                        placeholder="輸入您的程式碼"
-                        value={code}
-                        onChange={e => setCode(e.target.value)}
-                    />
-                </Col>
+
+            <Row>
+            <Col>
+                <FormControl
+                className='formControl-code'
+                as="textarea"
+                placeholder="輸入您的程式碼"
+                value={code}
+                onChange={e => setCode(e.target.value)}
+                />
+            </Col>
             </Row>
-            <Row className="mt-3  row-70em">
-                <Col lg={6} className="d-flex justify-content-end">
-                    {loading
-                        ? <Spinner animation="border" /> // Show a spinner when loading
-                        : <Button className="mt-5 mb-5" onClick={submitCode}>Submit</Button> // Show the submit button when not loading
-                    }
-                </Col>
-                <Col className="d-flex justify-content-end">
-                    <Button className="mt-5 mb-5 " onClick={() => navigate(-1)}>Back</Button>
-                </Col>
+
+            <Row className="mt-3">
+            <Col lg={6} className="d-flex justify-content-end">
+                {loading
+                ? <Spinner animation="border" />
+                : <Button className="mt-5 mb-5" onClick={submitCode}>Submit</Button>
+                }
+            </Col>
+            <Col className="d-flex justify-content-end">
+                <Button className="mt-5 mb-5" onClick={() => navigate(-1)}>Back</Button>
+            </Col>
             </Row>
-        </Container >
+        </Container>
+        </Container>
     );
 };
 

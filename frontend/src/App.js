@@ -6,7 +6,7 @@ import { AuthProvider } from './components/Auth/AuthContext';
 import { RoleProvider } from './components/Auth/RoleContext';
 import { routes } from './routes';  // import routes
 
-
+// ./gradlew clean bootRun 後端開啟方法
 function App() {
   return (
     <AuthProvider>
