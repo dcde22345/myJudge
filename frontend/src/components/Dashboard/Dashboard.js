@@ -1,8 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../Auth/AuthContext';
 import { Container, Row, Col } from 'react-bootstrap';
-// import NavbarLogo from '../Navbar/NavbarLogo';
-import AltNavbar from '../Navbar/alt/AltNavbar';
+import AltNavbar from '../Navbar/AltNavbar';
 import HomeworkContainer from '../Homework/HomeworkContainer';
 import MyCalendar from '../Calendar/MyCalendar';
 import '../../../styles/components/Dashboard_Dashboard.css';

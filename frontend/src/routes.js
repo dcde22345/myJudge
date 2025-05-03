@@ -25,9 +25,10 @@ import ContestResultPage from './pages/Contest/ContestResultPage';
 import TContestPage from './pages/TContest/TContestPage';
 import TContestInput from './pages/TContest/TContestInput';
 
-
 import SettingPage from './pages/Setting/SettingPage';
 import TSettingPage from './pages/Setting/TSettingPage';
+import FunctionPage  from './pages/Function/FunctionPage';
+import TFunctionPage from './pages/Function/TFunctionPage';
 
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import TStyleChecker from './pages/TStyleChecker/TStyleChecker';

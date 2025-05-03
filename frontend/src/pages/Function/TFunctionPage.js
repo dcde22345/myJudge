@@ -1,9 +1,8 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-// import NavbarLogo from '../Navbar/NavbarLogo';
-import AltNavbar from '../Navbar/alt/AltNavbar';
-import './FunctionPage.css';
+import AltNavbar from '../../components/Navbar/AltNavbar';
+import '../../styles/pages/FunctionPage.css';
 
 const TFunctionPage = () => {
     const navigate = useNavigate();

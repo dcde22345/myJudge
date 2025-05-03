@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useContext } from 'react';
-import Calendar from 'react-calendar';
-import 'react-calendar/dist/Calendar.css'; // Default styling
-import '../../styles/components/Calendar_MyCalendar.css'; // Your custom styles
-import api from '../../services/api'; // Changed import path
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import '../../styles/components/Calendar_MyCalendar.css'; 
+import api from '../../services/api';
 import { RoleContext } from '../Auth/RoleContext';
 import { useNavigate } from 'react-router-dom';
 

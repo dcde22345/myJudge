@@ -1,15 +1,15 @@
 import React, { useState, useContext } from 'react';
 import { Row, Col, Image } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
-import { RoleContext } from '../../Auth/RoleContext';
-import homeImage from '../../../images/Home.png';
-import notificationImage from '../../../images/Notification.png';
-import mailImage from '../../../images/Mail.png';
-import profileImage from '../../../images/profile.png';
-import functionImage from '../../../images/Function.png';
-import settingImage from '../../../images/Setting.png';
-import logoutImage from '../../../images/LogOut.png';
-import './AltNavbar.css';
+import { RoleContext } from '../Auth/RoleContext';
+import homeImage from '../../images/Home.png';
+import notificationImage from '../../images/Notification.png';
+import mailImage from '../../images/Mail.png';
+import profileImage from '../../images/profile.png';
+import functionImage from '../../images/Function.png';
+import settingImage from '../../images/Setting.png';
+import logoutImage from '../../images/LogOut.png';
+import '../../styles/components/AltNavbar.css';
 
 const AltNavbar = () => {
     const navigate = useNavigate();
