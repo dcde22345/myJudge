@@ -9,15 +9,27 @@ const api = axios.create({
 
 api.authenticateTeacher = async function (id, password) {
     try {
-        const response = await this.post('/teacher/login', { id, password}, {
+        const requestData = { 
+            id: id, 
+            password: password,
+            name: null,
+            color: null
+        };
+        
+        console.log("Sending request data:", requestData);
+        const response = await this.post('/teacher/login', requestData, {
             headers: {
                 'Content-Type': 'application/json'
             }
         });
 
+        console.log("Login response:", response.status);
         return response.status === 202;
     } catch (error) {
         console.error("Authentication failed:", error);
+        console.error("Response data:", error.response?.data);
+        console.error("Response status:", error.response?.status);
+        console.error("Response headers:", error.response?.headers);
         return false;
     }
 };
