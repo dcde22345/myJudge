@@ -1,0 +1,26 @@
+.downloadFileContainer {
+    border: 2px solid black;
+    max-width: 800px;
+    position: relative;
+}
+
+/* Set dimensions for the button container */
+.colBtnGo {
+    width: 100px;
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    bottom: -2px;
+    padding: 0;
+}
+
+/* Set dimensions and font size for the button */
+.btnGo {
+    width: 100%;
+    height: 100%;
+    font-size: 1rem;
+    border-radius: 0;
+    border: none;
+    margin: 0;
+    padding: 0;
+}

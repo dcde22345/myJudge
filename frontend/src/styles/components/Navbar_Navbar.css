@@ -1,0 +1,72 @@
+.navigation-row {
+    width: 100%;
+}
+
+.nav {
+    width: 100%;
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+}
+
+.nav-item {
+    width: 130px;
+    margin: 0 1rem;
+    border-radius: 5px;
+}
+
+.nav-link {
+    font-family: Arial, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #495057;
+    padding: 0.25rem 0.5rem;
+    transition: color 0.3s, background-color 0.3s;
+    text-align: center;
+}
+
+.nav-link:hover {
+    color: #fff;
+    text-decoration: none;
+    background-color: #adb5bd;
+    border-radius: 5px;
+}
+
+.selected {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.nav-item.selected {
+    background-color: #6c757d;
+}
+
+.nav-item.selected .nav-link {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* 針對logout按鈕，確保與其他導航項目有相同的字型格式 */
+.nav-item button.nav-link {
+    background: none;
+    border: none;
+    font-family: Arial, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+    padding: 0.25rem 0.5rem;
+    display: block;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* 針對logout按鈕的hover效果 */
+.nav-item button.nav-link:hover {
+    color: #fff;
+    text-decoration: none;
+    background-color: #adb5bd;
+    border-radius: 5px;
+}

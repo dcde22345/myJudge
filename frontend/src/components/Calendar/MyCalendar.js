@@ -1,26 +1,33 @@
 import React, { useState, useEffect, useContext } from 'react';
-import Calendar from 'react-calendar';
-import 'react-calendar/dist/Calendar.css'; // Default styling
-import './MyCalendar.css'; // Your custom styles
-import api from '../../services/api'; // Assumed import path
+import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import '../../styles/components/Calendar_MyCalendar.css'; 
+import api from '../../services/api';
 import { RoleContext } from '../Auth/RoleContext';
 import { useNavigate } from 'react-router-dom';
 
 const MyCalendar = () => {
-    const [date, setDate] = useState(new Date());
     const [events, setEvents] = useState([]);
     const { role } = useContext(RoleContext);
     const navigate = useNavigate();
 
     useEffect(() => {
-        // Fetch events from your API
         async function fetchEvents() {
             try {
-                const response = await api.getCalendar(); // Adjust this based on actual API
+                const response = await api.getCalendar();
                 const formattedEvents = response.map(event => ({
-                    ...event,
-                    startTime: new Date(event.startTime),
-                    endTime: new Date(event.endTime)
+                    id: event.id,
+                    title: event.title,
+                    start: event.startTime,
+                    end: event.endTime,
+                    backgroundColor: event.homework ? '#4CAF50' : '#2196F3',
+                    borderColor: event.homework ? '#388E3C' : '#1976D2',
+                    textColor: '#FFFFFF',
+                    extendedProps: {
+                        homework: event.homework
+                    }
                 }));
                 setEvents(formattedEvents);
             } catch (error) {
@@ -30,71 +37,62 @@ const MyCalendar = () => {
         fetchEvents();
     }, []);
 
-    const handleDayClick = (value, event) => {
-    const endOfDay = new Date(value);
-    endOfDay.setHours(23, 59, 59, 999); 
+    const handleEventClick = (info) => {
+        const event = info.event;
+        const currentTime = new Date();
+        const startTime = new Date(event.start);
+        const endTime = new Date(event.end);
 
-    const currentTime = new Date();
-    const eventsOfDay = events.filter(e => 
-        e.startTime <= endOfDay && e.endTime >= value
-    );
-
-    if(eventsOfDay.length===0){
-        return;
-    }
-
-    if(role ==="teacher"){
-        navigate('/tcourse/list');
-        return;
-    }
-
-    if(eventsOfDay.length > 1){
-        navigate('/events', { state: { date: value, events: eventsOfDay } });
-        return;
-    }
-
-    const foundEvent = eventsOfDay[0];
-
-    if (foundEvent) {
-            if(role==='student'){
-                if(foundEvent.homework){
-                    if(foundEvent.startTime <= currentTime && foundEvent.endTime >= currentTime){
-                        navigate('/problem', { state: { homeworkTitle: foundEvent.title } });
-                    }else{
-                        navigate('/homework');
-                    }
-                }else{
-                    if(foundEvent.startTime <= currentTime && foundEvent.endTime >= currentTime){
-                        navigate('/contestList/Go', { state: { contestTitle: foundEvent.title } });
-                    }else{
-                        navigate('/contest');
-                    }
-                }
-            }
-
+        if (role === "teacher") {
+            navigate('/tcourse/list');
+            return;
         }
-    };
 
-    const tileClassName = ({ date, view }) => {
-        if (view === 'month') {
-            const dateString = date.toISOString().split('T')[0];
-            const eventForDate = events.find(e => 
-                e.startTime.toISOString().split('T')[0] <= dateString &&
-                e.endTime.toISOString().split('T')[0] >= dateString
-            );
-            if (eventForDate) {
-                return eventForDate.homework ? 'event-homework' : 'event-contest';
+        if (role === 'student') {
+            if (event.extendedProps.homework) {
+                if (startTime <= currentTime && endTime >= currentTime) {
+                    navigate('/problem', { state: { homeworkTitle: event.title } });
+                } else {
+                    navigate('/homework');
+                }
+            } else {
+                if (startTime <= currentTime && endTime >= currentTime) {
+                    navigate('/contestList/Go', { state: { contestTitle: event.title } });
+                } else {
+                    navigate('/contest');
+                }
             }
         }
     };
 
     return (
-        <div className="calender-container">
-            <Calendar
-                onChange={setDate}
-                value={date}
-                onClickDay={handleDayClick}
-                tileClassName={tileClassName}
+        <div className="calendar-container">
+            <FullCalendar
+                plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                initialView="dayGridMonth"
+                headerToolbar={{
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                }}
+                events={events}
+                eventClick={handleEventClick}
+                height="auto"
+                eventTimeFormat={{
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }}
+                dayMaxEvents={true}
+                nowIndicator={true}
+                weekNumbers={true}
+                selectable={true}
+                locale="zh-tw"
+                buttonText={{
+                    today: '今天',
+                    month: '月',
+                    week: '週'
+                }}
             />
         </div>
     );

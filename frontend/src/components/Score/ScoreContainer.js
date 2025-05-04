@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container, Row, Col, Button } from 'react-bootstrap';
-import './ScoreContainer.css';
+import '../../styles/components/Score_ScoreContainer.css';
 import { Link, useNavigate } from 'react-router-dom';
 
 const ScoreContainer = ({ homeworkTitle, score }) => {

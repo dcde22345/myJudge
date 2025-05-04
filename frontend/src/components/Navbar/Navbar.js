@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import './Navbar.css';
+import '../../styles/components/Navbar_Navbar.css';
 import { Nav } from 'react-bootstrap';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { RoleContext } from '../Auth/RoleContext';
@@ -42,14 +42,6 @@ const Navbar = () => {
                     className="nav-link"
                 >
                     HW
-                </NavLink>
-            </Nav.Item>
-            <Nav.Item className={isActive(prefix + 'contest')}>
-                <NavLink
-                    to={prefix + "contest"}
-                    className="nav-link"
-                >
-                    Contest
                 </NavLink>
             </Nav.Item>
             <Nav.Item className={isActive(prefix + 'course')}>

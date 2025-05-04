@@ -638,15 +638,15 @@ api.getLeaderBoardContest = async function(contestName) {
 
 api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hiddenTestCaseFile) {
     let formData = new FormData();
-    
+
     if (publicTestCaseFile) {
         formData.append('publicTestCaseFile', publicTestCaseFile);
     }
-    
+
     if (hiddenTestCaseFile) {
         formData.append('hiddenTestCaseFile', hiddenTestCaseFile);
     }
-    
+
     try {
         const response = await this.post(`/homework/${homeworkName}/uploadTestCases`, formData, {
             headers: {
@@ -664,9 +664,9 @@ api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hidd
         console.error('Error uploading test case files: ', error);
         return false;
     }
-};
 
-// api.updateTestCase = async function (homeworkName, testCase, index) {
+};
+//   api.updateTestCase = async function (homeworkName, testCase, index) {
 //     try {
 //         const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
 //             headers: {
@@ -695,4 +695,5 @@ api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hidd
 //         return false;
 //     }
 // };
+
 export default api;

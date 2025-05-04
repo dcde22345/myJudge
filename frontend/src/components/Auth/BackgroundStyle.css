@@ -1,0 +1,16 @@
+/* 這個 CSS 文件只為 HomePage 和 AuthPage 提供淺藍色背景 */
+.homepage-container, 
+.auth-container {
+    background-color: #e0f7fa !important;
+}
+
+/* 確保其他全局背景色不會影響這兩個頁面 */
+body.homepage-body,
+body.auth-body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    background-color: #e0f7fa;
+} 
