@@ -241,31 +241,6 @@ public class HomeworkService {
         }
     }
 
-    public boolean updateTestCase(String homeworkName, int testCaseIndex, String testcase) {
-        Optional<TestCase> testCaseOption = testCaseDao.findByHomeworkHomeworkNameAndTestCaseIndex(homeworkName, testCaseIndex);
-        if (testCaseOption.isPresent()) {
-            var testCase = testCaseOption.get();
-            testCase.setTestCase(testcase);
-            testCaseDao.save(testCase);
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-
-    public boolean updateTestCaseAnswer(String homeworkName, int testCaseIndex, String testCaseAnswer) {
-        Optional<TestCase> testCaseOption = testCaseDao.findByHomeworkHomeworkNameAndTestCaseIndex(homeworkName, testCaseIndex);
-        if (testCaseOption.isPresent()) {
-            var testCase = testCaseOption.get();
-            testCase.setTestCaseAnswer(testCaseAnswer);
-            testCaseDao.save(testCase);
-            return true;
-        } else {
-            return false;
-        }
-    }
-
     public byte[] getPdf(String homeworkName) {
         Optional<Homework> homework = homeworkDao.findByHomeworkName(homeworkName);
         if (homework.isPresent()) {
@@ -337,7 +312,21 @@ public class HomeworkService {
 
         return bo;
     }
-
-
-
+    public boolean deleteHomeworkWithTestCases(String homeworkTitle) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkTitle);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+    
+            // 先刪除所有關聯的 TestCase（JPA 關聯未設置 cascade delete 時需手動）
+            List<TestCase> testCases = testCaseDao.findByHomework(homework);
+            testCaseDao.deleteAll(testCases);
+    
+            // 再刪除 Homework 本體
+            homeworkDao.delete(homework);
+            return true;
+        } else {
+            return false;
+        }
+    }    
 }
+

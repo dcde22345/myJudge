@@ -6,8 +6,8 @@ import Dashboard from './pages/Dashboard/Dashboard';
 import TDashboard from './pages/Dashboard/TDashboard';
 import HomeworkPage from './pages/Homework/HomeworkPage';
 import THomeworkPage from './pages/Homework/THomeworkPage';
-import THomeworkDetail from './pages/Homework/THomeworkDetail';
 import THomeworkInput from './pages/Homework/THomeworkInput';
+// import THomeworkModify from './pages/Homework/THomeworkModify';
 import ProblemPage from './pages/Problem/ProblemPage';
 import ResultPage from './pages/Result/ResultPage';
 
@@ -53,8 +53,8 @@ export const routes = (
         </Route>
         <Route path="/thomework" element={<ProtectedRoute />}>
             <Route index element={<THomeworkPage />} />
-            <Route path="detail" element={<THomeworkDetail />} />
             <Route path="input" element={<THomeworkInput />} />
+            {/* <Route path="modify" element={<THomeworkModify />} /> */}
         </Route>
         <Route path="/problem" element={<ProtectedRoute />}>
             <Route index element={<ProblemPage />} />
@@ -85,7 +85,7 @@ export const routes = (
             <Route path="input" element={<TCourseInput />} />
             <Route path="list" element={<TCourseList />} />
             <Route path="courselist" element={<TCourseCourseList />} />
-            <Route path="modify" element={<TCourseModify />} />
+            {/* <Route path="modify" element={<TCourseModify />} /> */}
             <Route path="contestlist" element={<TCourseContestList />} />
             <Route path="add-course-student" element={<TCoursePage />} />
         </Route>

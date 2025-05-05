@@ -70,4 +70,6 @@ public interface TestCaseDao extends CrudRepository<TestCase, Long> {
      * @return true if at least one TestCase exists for the specified Homework, false otherwise
      */
     boolean existsByHomework(Homework homework);
+
+    void deleteByHomework(Homework homework);
 }

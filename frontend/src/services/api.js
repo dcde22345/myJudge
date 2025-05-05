@@ -530,6 +530,16 @@ api.getHomeworkByHomeworkName = async function (homeworkName) {
         return null;
     }
 };
+// 刪除指定作業與其所有關聯資料（測資、PDF 等）
+api.deleteHomeworkByTitle = async function (homeworkTitle) {
+    try {
+        const response = await this.delete(`/homework/deleteByTitle/${encodeURIComponent(homeworkTitle)}`);
+        return response.status === 200;
+    } catch (error) {
+        console.error('刪除作業失敗：', error);
+        return false;
+    }
+};
 
 api.addStyleCheck = async function (homeworkName, styleCheckData) {
     try {
