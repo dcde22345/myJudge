@@ -116,26 +116,6 @@ public class HomeworkController {
         }
     }
 
-    @PutMapping("/{homeworkName}/update/testcaseanswer/{testCaseIndex}")
-    public ResponseEntity<Void> updateTestCaseAnswer(@PathVariable String homeworkName, @PathVariable int testCaseIndex, @RequestBody String testCaseAnswer) {
-        Boolean testCaseAnswer1 = homeworkService.updateTestCaseAnswer(homeworkName, testCaseIndex, testCaseAnswer);
-        if (testCaseAnswer1  == false) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        } else {
-            return new ResponseEntity<>(HttpStatus.OK);
-        }
-    }
-
-
-    @PutMapping("/{homeworkName}/update/testcase/{testCaseIndex}")
-    public ResponseEntity<Void> updateTestCase(@PathVariable String homeworkName, @PathVariable int testCaseIndex, @RequestBody String testCase) {
-        Boolean testCase1= homeworkService.updateTestCase(homeworkName, testCaseIndex, testCase);
-        if (testCase1 == false) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        } else {
-            return new ResponseEntity<>(HttpStatus.OK);
-        }
-    }
     @PutMapping(value = "/{homeworkName}/update/pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> updateHomeworkPdf(@RequestPart("pdfFile") MultipartFile newPdfFile, @PathVariable String homeworkName) {
         try {
@@ -152,8 +132,13 @@ public class HomeworkController {
         }
     }
 
-
-
-
-
+    @DeleteMapping("/deleteByTitle/{homeworkTitle}")
+    public ResponseEntity<String> deleteHomework(@PathVariable String homeworkTitle) {
+        boolean deleted = homeworkService.deleteHomeworkWithTestCases(homeworkTitle);
+        if (deleted) {
+            return ResponseEntity.ok("Homework and test cases deleted successfully.");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Homework not found.");
+        }
+    }
 }

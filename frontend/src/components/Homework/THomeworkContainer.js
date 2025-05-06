@@ -1,64 +1,109 @@
 import React from 'react';
-import { Container, Row, Col, Button } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
-import styles from '../../styles/components/Homework_THomeworkContainer.module.css';
 import PropTypes from 'prop-types';
+import { useNavigate } from 'react-router-dom';
+import { Container, Row, Col, Button } from 'react-bootstrap';
+import api from '../../services/api';
 
-// A reusable homework container component with a title, due date, and navigation button
-const THomeworkContainer = ({ homeworkTitle, dueDate }) => {
+const formatDate = (date) => {
+    return date instanceof Date && !isNaN(date.getTime())
+        ? date.toLocaleDateString()
+        : '-';
+};
+
+const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
     const navigate = useNavigate();
+
+    // 日期保護與狀態邏輯
+    const now = new Date();
+    let status = '未知';
+    let statusColor = 'black';
+
+    if (now < startDate) {
+        status = '未開始';
+        statusColor = 'gray';
+    } else if (now >= startDate && now <= dueDate) {
+        status = '進行中';
+        statusColor = 'green';
+    } else if (now > dueDate) {
+        status = '已截止';
+        statusColor = 'red';
+    }
+
     return (
-        <Container className={styles.homeworkContainer}>
-            <Row>
-                <Col lg={9}>
-                    <Row className="mt-3">
-                        <Col className={`text-start ${styles.homeworkTitle}`}>
-                            <header>
-                                <h4 className="mx-3">{homeworkTitle}</h4>
-                            </header>
-                        </Col>
-                    </Row>
-                    <Row>
-                        <Col className="text-start ">
-                            <h4 className="mx-3">Due</h4>
-                        </Col>
-                        <Col className={`text-end  ${styles.dueDate}`}>
-                            <h4 className="mx-3">{dueDate}</h4>
-                        </Col>
-                    </Row>
+        <Container className="p-4 my-3 border rounded shadow-sm bg-white">
+            <Row className="align-items-center">
+                {/* 左側資訊區：起始日、截止日、狀態 */}
+                <Col md={3} className="d-flex flex-column justify-content-end">
+                    <div className="d-flex gap-2 mb-1">
+                        <span className="fw-bold">起始日:</span>
+                        <span>{formatDate(startDate)}</span>
+                    </div>
+                    <div className="d-flex gap-2 mb-1">
+                        <span className="fw-bold">截止日:</span>
+                        <span>{formatDate(dueDate)}</span>
+                    </div>
+                    <div className="d-flex gap-2">
+                        <span className="fw-bold">狀態:</span>
+                        <span style={{ color: statusColor, fontWeight: 'bold' }}>{status}</span>
+                    </div>
                 </Col>
 
-
-
-                <Col lg={1} className={`text-center ${styles.colBtnGo} d-flex justify-content-end p-0`}>
-                    <Button
-                        className={`btn-go ${styles.btnGo}`}
-                        variant="primary"
-                        onClick={() => navigate('detail', { state: { homeworkTitle } })}
-                    >
-                        Go
-                    </Button>
+                {/* 中間標題區 */}
+                <Col md={6} className="text-center d-flex align-items-center justify-content-center">
+                    <h4 className="m-0" style={{ wordBreak: 'break-word', whiteSpace: 'normal' }}>
+                        {homeworkTitle}
+                    </h4>
                 </Col>
 
-                <Col lg={1} className={`text-center ${styles.colBtnGo} d-flex justify-content-end p-0`}>
-                    <Button
-                        className={`btn-go ${styles.btnGo}`}
-                        variant="primary"
-                        onClick={() => navigate('/leaderBoardHomework', { state: { homeworkTitle } })}
-                    >
-                        Rank
-                    </Button>
+                {/* 右側按鈕區 */}
+                <Col md={3} className="d-flex justify-content-end align-items-center">
+                    <div className="d-flex gap-2">
+                        <Button
+                            variant="secondary"
+                            onClick={() => navigate('/leaderBoardHomework', { state: { homeworkTitle } })}
+                        >
+                            Rank
+                        </Button>
+                        {/* <Button
+                            variant="primary"
+                            onClick={() => navigate('modify', {
+                                state: {
+                                    homeworkTitle: homeworkTitle
+                                }
+                            })}
+                        >
+                            Modify
+                        </Button> */}
+                        <Button
+                            variant="danger"
+                            onClick={async () => {
+                                const confirmed = window.confirm(`確定要刪除「${homeworkTitle}」作業嗎？刪除後將無法恢復。`);
+                                if (confirmed) {
+                                    const success = await api.delete(`/homework/deleteByTitle/${homeworkTitle}`);
+                                    if (success) {
+                                        alert("作業刪除成功！");
+                                        navigate(-1);  // 或 navigate('/thomework') 強制刷新
+                                    } else {
+                                        alert("刪除失敗，請稍後再試。");
+                                    }
+                                }
+                            }}
+                        >
+                            Delete
+                        </Button>
+                    </div>
                 </Col>
-
             </Row>
         </Container>
+
     );
 };
 
-// Define propTypes for better maintainability and error checking
+// PropTypes 驗證
 THomeworkContainer.propTypes = {
     homeworkTitle: PropTypes.string.isRequired,
-    dueDate: PropTypes.string.isRequired,
+    startDate: PropTypes.instanceOf(Date),
+    dueDate: PropTypes.instanceOf(Date),
 };
 
 export default THomeworkContainer;

@@ -18,51 +18,53 @@ const THomeworkPage = () => {
     useEffect(() => {
         const fetchData = async () => {
             const data = await api.getHomeworkData();
-            if (data) {
+            if (data && Array.isArray(data)) {
                 const mappedData = data.map(hw => ({
-                    title: hw.homeworkName,
-                    dueDate: new Date(hw.endTime).toLocaleDateString(),
-
+                    title: hw.homeworkName ?? '未命名作業',
+                    startDate: hw.startTime ? new Date(hw.startTime) : null,
+                    dueDate: hw.endTime ? new Date(hw.endTime) : null
                 }));
-                console.log(mappedData);
+                console.log('[Mapped Homework Data]:', mappedData);
                 setHomeworkData(mappedData);
+            } else {
+                console.warn('API 回傳資料格式錯誤或為 null');
             }
-        }
-
+        };
+    
         fetchData();
-    }, []);
+    }, []);    
 
     return (
         <Container className={styles.thomeworkPageContainer}>
             <AltNavbar />
-            <Row>
-                <Col className={styles.sectionContainer}>
-                    <h2>上傳新作業</h2>
+            <Row className="position-relative mb-4">
+                <Col className="text-center">
+                    <h2 className="fw-bold">作業清單</h2>
                 </Col>
+                <Button
+                    className={`${styles.btnDetail} position-absolute end-0 me-3`}
+                    variant="primary"
+                    onClick={() => navigate('input')}
+                >
+                    Upload
+                </Button>
             </Row>
             <Row>
-                <Col className={`${styles.sectionContainer} text-center  d-flex justify-content-center align-items-center p-0`}>
-                    <Button
-                        className={`${styles.btnDetail}`}
-                        variant="primary"
-                        onClick={() => navigate('input')}
-                    >
-                        Go
-                    </Button>
-                </Col>
-            </Row>
-            <Row>
-                <Col className={styles.sectionContainer}>
-                    <h2>查看作業狀態</h2>
-                    <div className={styles.sectionContent}>
-                        {homeworkData.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate)).map((hw) => (
-                            <div className={styles.homeworkWrapper}>
-                                <THomeworkContainer homeworkTitle={hw.title} dueDate={hw.dueDate} />
+                <div className={styles.sectionContent}>
+                    {homeworkData
+                        .sort((a, b) => new Date(b.dueDate) - new Date(a.dueDate)) // 由新到舊排序
+                        .map((hw, index) => (
+                            <div key={index} className={styles.homeworkWrapper}>
+                                <THomeworkContainer
+                                    homeworkTitle={hw.title}
+                                    startDate={hw.startDate}
+                                    dueDate={hw.dueDate}
+                                />
                             </div>
                         ))}
-                    </div>
-                </Col>
+                </div>
             </Row>
+
         </Container>
     );
 };

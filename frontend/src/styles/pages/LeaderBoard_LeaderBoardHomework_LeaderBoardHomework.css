@@ -6,3 +6,15 @@
     justify-content: start;
     align-items: center;
 }
+/* 表格表尾（tfoot）樣式 */
+table tfoot tr {
+    background-color: #f1f1f1;
+    font-weight: bold;
+  }
+  
+/* 讓 tfoot 內文字置中 */
+table tfoot td {
+text-align: center;
+vertical-align: middle;
+}
+  
