@@ -39,22 +39,41 @@ public class TeacherService {
         teacherDao.save(teacher);
     }
 
-    public void updateTeacher(TeacherBO teacherbo) {
-        if(teacherbo.getPassword()!="") {
-            teacherbo.setPassword(bCryptPasswordEncoder.encode(teacherbo.getPassword()));
-        }
+    public boolean updateTeacher(TeacherBO teacherbo) {
         Optional<Teacher> teacherOptional = teacherDao.findById(teacherbo.getId());
         if (teacherOptional.isPresent()) {
             Teacher teacher = teacherOptional.get();
-            if(teacherbo.getPassword()!="") {
-                System.out.println("This"+teacherbo.getPassword());
-                teacher.setPassword(teacherbo.getPassword());
+            
+            // 如果提供了新密码，验证旧密码
+            if (teacherbo.getNewPassword() != null && !teacherbo.getNewPassword().isEmpty()) {
+                // 检查是否提供了旧密码
+                if (teacherbo.getOldPassword() == null || teacherbo.getOldPassword().isEmpty()) {
+                    return false; // 如果没有提供旧密码，则拒绝更新
+                }
+                
+                // 验证旧密码是否正确
+                if (!bCryptPasswordEncoder.matches(teacherbo.getOldPassword(), teacher.getPassword())) {
+                    return false; // 如果旧密码不正确，则拒绝更新
+                }
+                
+                // 旧密码验证通过，加密并设置新密码
+                teacher.setPassword(bCryptPasswordEncoder.encode(teacherbo.getNewPassword()));
             }
-            teacher.setColor(teacherbo.getColor());
-            teacher.setName(teacherbo.getName());
+            
+            // 更新其他信息
+            if (teacherbo.getName() != null && !teacherbo.getName().isEmpty()) {
+                teacher.setName(teacherbo.getName());
+            }
+            
+            if (teacherbo.getColor() != null) {
+                teacher.setColor(teacherbo.getColor());
+            }
+            
             teacherDao.save(teacher);
+            return true;
         } else {
-            // Throw an exception or handle the situation where the teacher with the given ID does not exist
+            // 处理教师不存在的情况
+            return false;
         }
     }
 

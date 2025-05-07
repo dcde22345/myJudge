@@ -34,8 +34,12 @@ public class TeacherController {
 
     @PutMapping("/update")
     public ResponseEntity<Void> updateTeacher(@RequestBody TeacherBO teacherBo) {
-        teacherService.updateTeacher(teacherBo);
-        return new ResponseEntity<>(HttpStatus.OK);
+        boolean success = teacherService.updateTeacher(teacherBo);
+        if (success) {
+            return new ResponseEntity<>(HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED); // 如果密码验证失败，返回401未授权
+        }
     }
 
     @GetMapping("/getNameById/{TeacherId}")
