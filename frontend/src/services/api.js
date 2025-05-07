@@ -56,6 +56,9 @@ api.getHomeworkData = async function () {
 
 api.uploadHomework = async function (formData) {
     try {
+        // Log the request for debugging
+        console.log('Sending homework data:', formData);
+        
         const response = await this.post('/homework/add', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
@@ -65,11 +68,13 @@ api.uploadHomework = async function (formData) {
         if (response.status === 201) {
             return true;
         } else {
-            console.error('Error uploading file: ', response);
+            console.error('Error uploading homework: ', response.status, response.data);
             return false;
         }
     } catch (error) {
-        console.error('Error uploading file: ', error);
+        console.error('Error uploading homework: ', error.message);
+        console.error('Response status:', error.response?.status);
+        console.error('Response data:', error.response?.data);
         return false;
     }
 };

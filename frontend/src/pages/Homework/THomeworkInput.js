@@ -19,6 +19,7 @@ const THomeworkInput = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!homeworkName) return alert("請輸入作業名稱！");
         if (!startTime || !endTime) return alert("請選擇時間");
         if (new Date(startTime) > new Date(endTime)) return alert("開始時間不能晚於結束時間！");
         if (!pdfFile) return alert("請選擇PDF文件！");
@@ -29,18 +30,22 @@ const THomeworkInput = () => {
         if (publicTestCaseFile) formData.append("publicTestCaseFile", publicTestCaseFile);
         if (hiddenTestCaseFile) formData.append("hiddenTestCaseFile", hiddenTestCaseFile);
         formData.append("homework", JSON.stringify({
-            homeworkName, startTime, endTime,
+            homeworkName, 
+            startTime, 
+            endTime,
             publicTestCaseFile: null,
             hiddenTestCaseFile: null,
-            testCase: [], testCaseAnswer: [], average: 0.0,
-            pdfUrl: "", pdf: null, contestOrNot: false
+            testCase: [], 
+            testCaseAnswer: [], 
+            average: 0.0,
+            pdfUrl: "", 
+            pdf: null, 
+            contestOrNot: false
         }));
 
         try {
-            const response = await api.post("/homework/add", formData, {
-                headers: { "Content-Type": "multipart/form-data" }
-            });
-            if (response.status === 201) {
+            const success = await api.uploadHomework(formData);
+            if (success) {
                 alert("作業上傳成功。");
                 navigate(-1);
             } else {
