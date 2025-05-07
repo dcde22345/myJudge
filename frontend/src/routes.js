@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route } from 'react-router-dom';
 import AuthPage from './pages/Auth/AuthPage';
+import Tregister from './pages/Auth/Tregister';
 import HomePage from './pages/Home/HomePage';
 import Dashboard from './pages/Dashboard/Dashboard';
 import TDashboard from './pages/Dashboard/TDashboard';
@@ -42,6 +43,7 @@ export const routes = (
     <>
         <Route path="/" element={<HomePage />} />
         <Route path="/auth" element={<AuthPage />} />
+        <Route path="/tregister" element={<Tregister />} />
         <Route path="/dashboard" element={<ProtectedRoute />}>
             <Route index element={<Dashboard />} />
         </Route>
