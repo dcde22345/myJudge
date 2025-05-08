@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="473e1c80-07d2-4495-ba09-30b9597a1289" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/frontend/src/pages/Setting/SettingPage.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/pages/Setting/SettingPage.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/pages/Setting/TSettingPage.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/pages/Setting/TSettingPage.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/services/api.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/services/api.js" afterDir="false" />
-    </list>
+    <list default="true" id="473e1c80-07d2-4495-ba09-30b9597a1289" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -58,7 +54,7 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/JIN/DatabaseCourse/myJudge/frontend",
+    "last_opened_file_path": "C:/Users/JIN/DatabaseCourse/myJudge",
     "project.structure.last.edited": "Problems",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2"
