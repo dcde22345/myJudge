@@ -41,8 +41,12 @@ public class StudentController {
 
     @PutMapping("/update")
     public ResponseEntity<Void> updateStudent(@RequestBody StudentBO studentBo) {
-        studentService.updateStudent(studentBo);
-        return new ResponseEntity<>(HttpStatus.OK);
+        boolean success = studentService.updateStudent(studentBo);
+        if (success) {
+            return new ResponseEntity<>(HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
     }
 
 
