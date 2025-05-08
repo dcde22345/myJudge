@@ -29,6 +29,43 @@ import java.util.Date;
 public class HomeworkController {
     @Autowired
     private HomeworkService homeworkService;
+
+    @PostMapping(value = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> addHomework(
+            @RequestPart("homework") String homeworkJson,
+            @RequestPart("pdfFile") MultipartFile pdfFile,
+            @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
+            @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile) {
+        try {
+            // Convert JSON string to HomeworkBO object
+            ObjectMapper mapper = new ObjectMapper();
+            HomeworkBO homeworkBO = mapper.readValue(homeworkJson, HomeworkBO.class);
+            
+            // Set PDF file bytes
+            homeworkBO.setPDF(pdfFile.getBytes());
+            
+            // Set test case file contents if provided
+            if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
+                homeworkBO.setPublicTestCaseFile(new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8));
+            }
+            
+            if (hiddenTestCaseFile != null && !hiddenTestCaseFile.isEmpty()) {
+                homeworkBO.setHiddenTestCaseFile(new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8));
+            }
+            
+            // Add the homework
+            boolean success = homeworkService.add(homeworkBO);
+            
+            if (success) {
+                return new ResponseEntity<>(HttpStatus.CREATED);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
     
     @PostMapping(value = "/{homeworkName}/uploadTestCases", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> uploadTestCases(

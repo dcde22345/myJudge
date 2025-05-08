@@ -10,10 +10,7 @@ import api from '../../services/api';
 
 const THomeworkPage = () => {
     const navigate = useNavigate();
-    const [homeworkData, setHomeworkData] = useState([
-        { title: "HW 1", dueDate: "123" }
-
-    ]);
+    const [homeworkData, setHomeworkData] = useState([]);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -51,20 +48,30 @@ const THomeworkPage = () => {
             </Row>
             <Row>
                 <div className={styles.sectionContent}>
-                    {homeworkData
-                        .sort((a, b) => new Date(b.dueDate) - new Date(a.dueDate)) // 由新到舊排序
-                        .map((hw, index) => (
-                            <div key={index} className={styles.homeworkWrapper}>
-                                <THomeworkContainer
-                                    homeworkTitle={hw.title}
-                                    startDate={hw.startDate}
-                                    dueDate={hw.dueDate}
-                                />
-                            </div>
-                        ))}
+                    {homeworkData.length > 0 ? (
+                        homeworkData
+                            .sort((a, b) => {
+                                // 確保 dueDate 為 Date 物件後再排序
+                                const dateA = a.dueDate instanceof Date ? a.dueDate : new Date(a.dueDate);
+                                const dateB = b.dueDate instanceof Date ? b.dueDate : new Date(b.dueDate);
+                                return dateB - dateA; // 由新到舊排序
+                            })
+                            .map((hw, index) => (
+                                <div key={index} className={styles.homeworkWrapper}>
+                                    <THomeworkContainer
+                                        homeworkTitle={hw.title}
+                                        startDate={hw.startDate instanceof Date ? hw.startDate : new Date(hw.startDate)}
+                                        dueDate={hw.dueDate instanceof Date ? hw.dueDate : new Date(hw.dueDate)}
+                                    />
+                                </div>
+                            ))
+                    ) : (
+                        <div className="text-center p-4">
+                            <p>暫無作業資料</p>
+                        </div>
+                    )}
                 </div>
             </Row>
-
         </Container>
     );
 };
