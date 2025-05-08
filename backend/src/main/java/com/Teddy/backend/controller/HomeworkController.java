@@ -36,15 +36,15 @@ public class HomeworkController {
             @RequestPart("pdfFile") MultipartFile pdfFile,
             @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
             @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile) {
+        
         try {
-            // Convert JSON string to HomeworkBO object
             ObjectMapper mapper = new ObjectMapper();
             HomeworkBO homeworkBO = mapper.readValue(homeworkJson, HomeworkBO.class);
             
-            // Set PDF file bytes
+            // Set PDF bytes
             homeworkBO.setPDF(pdfFile.getBytes());
             
-            // Set test case file contents if provided
+            // Set test case file content as strings if they exist
             if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
                 homeworkBO.setPublicTestCaseFile(new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8));
             }
@@ -53,7 +53,6 @@ public class HomeworkController {
                 homeworkBO.setHiddenTestCaseFile(new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8));
             }
             
-            // Add the homework
             boolean success = homeworkService.add(homeworkBO);
             
             if (success) {

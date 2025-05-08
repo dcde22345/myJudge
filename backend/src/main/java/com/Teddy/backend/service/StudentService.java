@@ -57,20 +57,41 @@ public class StudentService {
         return "";
     }
 
-    public void updateStudent(StudentBO studentbo) {
-        if(studentbo.getPassword()!="") {
-            studentbo.setPassword(bCryptPasswordEncoder.encode(studentbo.getPassword()));
-        }
+    public boolean updateStudent(StudentBO studentbo) {
         Optional<Student> studentOptional = studentDao.findById(studentbo.getId());
         if (studentOptional.isPresent()) {
             Student student = studentOptional.get();
-            if(studentbo.getPassword()!="") {
-                student.setPassword(studentbo.getPassword());
+            
+            // 如果提供了新密码，验证旧密码
+            if (studentbo.getNewPassword() != null && !studentbo.getNewPassword().isEmpty()) {
+                // 检查是否提供了旧密码
+                if (studentbo.getOldPassword() == null || studentbo.getOldPassword().isEmpty()) {
+                    return false; // 如果没有提供旧密码，则拒绝更新
+                }
+                
+                // 验证旧密码是否正确
+                if (!bCryptPasswordEncoder.matches(studentbo.getOldPassword(), student.getPassword())) {
+                    return false; // 如果旧密码不正确，则拒绝更新
+                }
+                
+                // 旧密码验证通过，加密并设置新密码
+                student.setPassword(bCryptPasswordEncoder.encode(studentbo.getNewPassword()));
             }
-            student.setName(studentbo.getName());
+            
+            // 更新其他信息
+            if (studentbo.getName() != null && !studentbo.getName().isEmpty()) {
+                student.setName(studentbo.getName());
+            }
+            
+            if (studentbo.getColor() != null) {
+                student.setColor(studentbo.getColor());
+            }
+            
             studentDao.save(student);
+            return true;
         } else {
-            // Handle the case where the student with the given ID does not exist
+            // 处理学生不存在的情况
+            return false;
         }
     }
 

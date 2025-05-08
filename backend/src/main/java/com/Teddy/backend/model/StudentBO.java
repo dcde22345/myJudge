@@ -10,7 +10,9 @@ import lombok.NoArgsConstructor;
 public class StudentBO { //這是跟業務邏輯有關，不是直接連資料庫，用來寫判斷是
 
     private Long id;
-    private String password;
+    private String password; // 保留旧字段以保持向后兼容
+    private String oldPassword; // 旧密码
+    private String newPassword; // 新密码
     private String confirm_password;
 
     private String name;
@@ -20,7 +22,9 @@ public class StudentBO { //這是跟業務邏輯有關，不是直接連資料�
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("id:" + id + ",");
-        sb.append("password:" + password );
+        sb.append("password:" + password + ",");
+        sb.append("oldPassword:" + oldPassword + ",");
+        sb.append("newPassword:" + newPassword + ",");
         sb.append("confirm_password:" + confirm_password);
         return sb.toString();
     }
