@@ -23,5 +23,36 @@
     height: 100%;
     font-size: 2rem;
     border-radius: 0px;
+}
 
+/* Status styles */
+.statusText {
+    font-weight: bold;
+}
+
+.statusUnknown {
+    color: black;
+    font-weight: bold;
+}
+
+.statusNotStarted {
+    color: gray;
+    font-weight: bold;
+}
+
+.statusInProgress {
+    color: green;
+    font-weight: bold;
+}
+
+.statusExpired {
+    color: red;
+    font-weight: bold;
+}
+
+/* Homework title styles */
+.homeworkTitle {
+    margin: 0;
+    word-break: break-word;
+    white-space: normal;
 }

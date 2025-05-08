@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import api from '../../services/api';
+import styles from '../../styles/components/Homework_THomeworkContainer.module.css';
 
 const formatDate = (date) => {
     return date instanceof Date && !isNaN(date.getTime())
@@ -16,17 +17,17 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
     // 日期保護與狀態邏輯
     const now = new Date();
     let status = '未知';
-    let statusColor = 'black';
+    let statusClass = styles.statusUnknown;
 
     if (now < startDate) {
         status = '未開始';
-        statusColor = 'gray';
+        statusClass = styles.statusNotStarted;
     } else if (now >= startDate && now <= dueDate) {
         status = '進行中';
-        statusColor = 'green';
+        statusClass = styles.statusInProgress;
     } else if (now > dueDate) {
         status = '已截止';
-        statusColor = 'red';
+        statusClass = styles.statusExpired;
     }
 
     return (
@@ -44,13 +45,13 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
                     </div>
                     <div className="d-flex gap-2">
                         <span className="fw-bold">狀態:</span>
-                        <span style={{ color: statusColor, fontWeight: 'bold' }}>{status}</span>
+                        <span className={statusClass}>{status}</span>
                     </div>
                 </Col>
 
                 {/* 中間標題區 */}
                 <Col md={6} className="text-center d-flex align-items-center justify-content-center">
-                    <h4 className="m-0" style={{ wordBreak: 'break-word', whiteSpace: 'normal' }}>
+                    <h4 className={styles.homeworkTitle}>
                         {homeworkTitle}
                     </h4>
                 </Col>
@@ -95,7 +96,6 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
                 </Col>
             </Row>
         </Container>
-
     );
 };
 

@@ -66,7 +66,7 @@ const THomeworkPage = () => {
                                 </div>
                             ))
                     ) : (
-                        <div className="text-center p-4">
+                        <div className="text-center p-4 fw-bold">
                             <p>暫無作業資料</p>
                         </div>
                     )}

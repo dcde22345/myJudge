@@ -14,13 +14,12 @@
 
 .section-content {
     min-height: 2rem;
-    background-color: #f8f9fa;
+    background-color: #ffffff;
     border: 1px solid #ced4da;
     border-radius: 5px;
-
 }
 
-.homework-wrapper {
+.homeworkWrapper {
     margin-top: 1rem;
     margin-bottom: 1rem;
 }
@@ -28,4 +27,24 @@
 .score-wrapper {
     margin-top: 1rem;
     margin-bottom: 1rem;
+}
+
+.btnDetail {
+    width: 120px;
+    height: 50px;
+    font-size: 1rem;
+    border-radius: 10px;
+}
+
+/* 標題基本樣式 - 用於所有標題 */
+.sectionTitle {
+    background-color: transparent;
+    padding: 15px 10px;
+    border-radius: 5px;
+    width: 100%;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 700;
+    color: #555;
+    letter-spacing: 1px;
 }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../../components/Auth/AuthContext';
 import { Container, Row, Col } from 'react-bootstrap';
-import '../../styles/pages/Homework_HomeworkPage_HomeworkPage.css';
+import styles from '../../styles/pages/Homework_HomeworkPage_HomeworkPage.module.css';
 import AltNavbar from '../../components/Navbar/AltNavbar';
 import HomeworkContainer from '../../components/Homework/HomeworkContainer';
 import ScoreContainer from '../../components/Score/ScoreContainer';
@@ -29,13 +29,24 @@ const HomeworkPage = () => {
 
         const fetchData = async () => {
             const allHomeworks = await api.getHomeworkData();
+            if (allHomeworks && Array.isArray(allHomeworks)) {
+                const mappedData = allHomeworks.map(hw => ({
+                    title: hw.homeworkName ?? '未命名作業',
+                    startTime: hw.startTime ? new Date(hw.startTime) : null,
+                    endTime: hw.endTime ? new Date(hw.endTime) : null
+                }));
+                console.log('[Mapped Homework Data]:', mappedData);
+            } else {
+                console.warn('API 回傳資料格式錯誤或為 null');
+            }
+
+
             const now = new Date();
             const ongoingHomeworks = [];
             const overdueHomeworks = [];
             const scoredHomeworks = [];
 
             for (let homework of allHomeworks) {
-                
                 const startTime = new Date(homework.startTime);
                 const endTime = new Date(homework.endTime);
 
@@ -43,9 +54,12 @@ const HomeworkPage = () => {
                  if (isNaN(startTime.getTime()) || isNaN(endTime.getTime())) {
                     console.log("作業日期無效:", homework.homeworkName);
                     continue;
-
                 }
-
+                
+                // 保存開始和結束時間到作業對象中
+                homework.startDate = startTime;
+                homework.dueDate = endTime;
+                
                 const result = await api.getStudentResultById(homework.homeworkName, id);
 
                 if (startTime <= now && now <= endTime) {
@@ -81,57 +95,76 @@ const HomeworkPage = () => {
     return (
         <Container className="homework-page-container">
             <AltNavbar />
-            <Row>
-            <Col className="section-container">
-                    <h2>當期作業</h2>
-                    <div className="section-content">
-                        <div className="homework-wrapper">
-                            {currentHomeworks.map((homework) => {
-                                const endTime = new Date(homework.endTime);
-                                const formattedEndTime = formatDateTime(endTime);
-                                return (
+            
+            <div className={styles.sectionTitle}>
+                UNFINISHED
+            </div>
+            
+            <Row className="w-100">
+                <div className={styles.sectionContent}>
+                        {lateHomeworks
+                            .sort((a, b) => {
+                                // 確保 dueDate 為 Date 物件後再排序
+                                const dateA = a.dueDate instanceof Date ? a.dueDate : new Date(a.dueDate);
+                                const dateB = b.dueDate instanceof Date ? b.dueDate : new Date(b.dueDate);
+                                return dateB - dateA; // 由新到舊排序
+                            })
+                            .map((hw, index) => (
+                                <div key={index} className={styles.homeworkWrapper}>
                                     <HomeworkContainer
-                                        key={homework.homeworkName}
-                                        homeworkTitle={homework.homeworkName}
-                                        dueDate={formattedEndTime}
+                                        homeworkTitle={hw.homeworkName}
+                                        startDate={hw.startDate}
+                                        dueDate={hw.dueDate}
                                     />
-                                );
-                            })}
-                        </div>
-                    </div>
-                </Col>
+                                </div>
+                            ))
+                        }
+                </div>
+                <div className={styles.sectionContent}>
+                    {currentHomeworks
+                        .sort((a, b) => {
+                            // 確保 dueDate 為 Date 物件後再排序
+                            const dateA = a.dueDate instanceof Date ? a.dueDate : new Date(a.dueDate);
+                            const dateB = b.dueDate instanceof Date ? b.dueDate : new Date(b.dueDate);
+                            return dateB - dateA; // 由新到舊排序
+                        })
+                        .map((hw, index) => (
+                            <div key={index} className={styles.homeworkWrapper}>
+                                <HomeworkContainer
+                                    homeworkTitle={hw.homeworkName}
+                                    startDate={hw.startDate}
+                                    dueDate={hw.dueDate}
+                                />
+                            </div>
+                        ))
+                    }
+                </div>
             </Row>
-            <Row>
-                <Col className="section-container">
-                    <h2>需補作業</h2>
-                    <div className="section-content">
-                        <div className="homework-wrapper">
-                            {lateHomeworks.map((homework) => {
-                                const endTime = new Date(homework.endTime);
-                                const formattedEndTime = formatDateTime(endTime);
-                                return (
-                                    <HomeworkContainer
-                                        key={homework.homeworkName}
-                                        homeworkTitle={homework.homeworkName}
-                                        dueDate={formattedEndTime}
-                                    />
-                                );
-                            })}
+
+            <div className={styles.sectionTitle}>
+                FINISHED
+            </div>
+            
+            <Row className="w-100">
+                {scores
+                    .sort((a, b) => {
+                        // 確保 dueDate 為 Date 物件後再排序
+                        const dateA = a.dueDate instanceof Date ? a.dueDate : new Date(a.dueDate);
+                        const dateB = b.dueDate instanceof Date ? b.dueDate : new Date(b.dueDate);
+                        return dateB - dateA; // 由新到舊排序
+                    })
+                    .map((hw, index) => (
+                        <div key={index} className={styles.homeworkWrapper}>
+                            <HomeworkContainer
+                                homeworkTitle={hw.homeworkName}
+                                startDate={hw.startDate}
+                                dueDate={hw.dueDate}
+                                score={hw.totalScore}
+                                showScore={true}
+                            />
                         </div>
-                    </div>
-                </Col>
-            </Row>
-            <Row>
-                <Col className="section-container">
-                    <h2>成績查看</h2>
-                    <div className="section-content">
-                        <div className='score-wrapper'>
-                            {scores.map((score) => (
-                                <ScoreContainer homeworkTitle={score.homeworkName} score={score.totalScore} />
-                            ))}
-                        </div>
-                    </div>
-                </Col>
+                    ))
+                }
             </Row>
         </Container>
     );
