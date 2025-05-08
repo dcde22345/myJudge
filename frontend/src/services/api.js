@@ -253,9 +253,9 @@ api.getContestByName = async function (name) {
     }
 };
 
-api.updateTeacher = async function (id, password, color, name) {
+api.updateTeacher = async function (id, oldPassword, newPassword, color, name) {
     try {
-        const response = await this.put('/teacher/update', { id, password, color, name }, {
+        const response = await this.put('/teacher/update', { id, oldPassword, newPassword, color, name }, {
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -342,9 +342,9 @@ api.getStudentNameById = async function (id) {
     }
 };
 
-api.updateStudent = async function (id, password, color, name) {
+api.updateStudent = async function (id, oldPassword, newPassword, color, name) {
     try {
-        const response = await this.put('/student/update', { id, password, color, name }, {
+        const response = await this.put('/student/update', { id, oldPassword, newPassword, color, name }, {
             headers: {
                 'Content-Type': 'application/json'
             }
