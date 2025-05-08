@@ -71,7 +71,6 @@ const AuthPage = () => {
             if (isAuthenticated) {
                 setIsAuthenticated(true);
                 navigate('/tdashboard');
-                // navigate('/tdashboard', { state: { id } })
             } else {
                 // Handle failed authentication
                 alert('Failed to authenticate');

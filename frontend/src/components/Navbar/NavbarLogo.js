@@ -70,7 +70,7 @@ const NavbarLogo = () => {
                     <div className="submix-home-container">
                         <h1>SubmiX</h1>
                         <div className="icons-group">
-                            <Link to="/dashboard" className="home-icon-link">
+                            <Link to={role === 'teacher' ? '/tdashboard' : '/dashboard'} className="home-icon-link">
                                 <Image src={homeImage} alt="Home" className="home-icon" />
                             </Link>
                             <div className="notification-icon-container">

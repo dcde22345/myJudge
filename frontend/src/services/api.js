@@ -711,4 +711,26 @@ api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hidd
 //     }
 // };
 
+api.addTeacher = async function (id, password, confirm_password, name) {
+    let teacherBO = {
+        id: id,
+        password: password,
+        confirm_password: confirm_password,
+        name: name
+    };
+
+    try {
+        const response = await this.post('/teacher/register', teacherBO, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        return response.status === 201;
+    } catch (error) {
+        console.error("Adding teacher failed:", error);
+        return false;
+    }
+};
+
 export default api;

@@ -35,7 +35,7 @@ public class TeacherService {
         teacher.setId(teacherbo.getId());
         teacher.setPassword(teacherbo.getPassword());
         teacher.setColor(teacherbo.getColor());
-        teacher.setName("尊敬的");
+        teacher.setName(teacherbo.getName());
         teacherDao.save(teacher);
     }
 
