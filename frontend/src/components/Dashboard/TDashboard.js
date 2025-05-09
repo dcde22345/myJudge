@@ -2,7 +2,6 @@ import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../Auth/AuthContext';
 import { Container, Row, Col, Button } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
-import AltNavbar from '../../components/Navbar/AltNavbar';
 import '../../../styles/components/Dashboard_TDashboard.css';
 import api from '../../services/api';
 import MyCalendar from '../Calendar/MyCalendar';
@@ -28,7 +27,6 @@ const TDashboard = () => {
 
     return (
         <Container className="tdashboard-container">
-            <AltNavbar />
             <Row>
                 <Col className="welcome-container">
                     {/* <h2>Hi, {teacherName}老師 您回來了</h2> */}

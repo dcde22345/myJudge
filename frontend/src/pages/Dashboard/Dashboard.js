@@ -1,8 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../../components/Auth/AuthContext';
 import { Container, Row, Col } from 'react-bootstrap';
-import Navbar from '../../components/Navbar/Navbar';
-import NavbarLogo from '../../components/Navbar/NavbarLogo';
+import AltNavbar from '../../components/Navbar/AltNavbar';
 import HomeworkContainer from '../../components/Homework/HomeworkContainer';
 import MyCalendar from '../../components/Calendar/MyCalendar';
 import '../../styles/pages/Dashboard_Dashboard_Dashboard.css';
@@ -55,14 +54,7 @@ const Dashboard = () => {
 
     return (
         <Container className="dashboard-container">
-            <Row>
-                <NavbarLogo />
-            </Row>
-            <Row className="navigation-row">
-                <Col className="navigation-container">
-                    <Navbar />
-                </Col>
-            </Row>
+            <AltNavbar />
             <Row>
                 <Col className="welcome-container">
                     <h2>Hi, {studentName} 你回來了</h2>
