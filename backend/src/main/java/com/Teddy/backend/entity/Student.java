@@ -11,8 +11,7 @@ import java.util.List;
  * Author: Your Name
  *
  * This class represents the entity for a Student.
- * It contains fields for the student's id, password, name, color,
- * and a one-to-many association to a list of StyleCheckResult entities.
+ * It contains fields for the student's id, password, name, and color.
  *
  * @author Your Name
  */
@@ -43,11 +42,4 @@ public class Student {
      * It could be used for UI customization or categorization purposes.
      */
     private String color;
-
-    /**
-     * This represents a one-to-many association with the StyleCheckResult entity.
-     * The fetch type is LAZY, which means the association will be fetched when needed.
-     */
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "student")
-    private List<StyleCheckResult> styleCheckResults;
 }

@@ -1,7 +1,6 @@
 package com.Teddy.backend.service;
 
 import com.Teddy.backend.entity.Course;
-import com.Teddy.backend.entity.StudentContestBox;
 import com.Teddy.backend.model.ValidContributor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

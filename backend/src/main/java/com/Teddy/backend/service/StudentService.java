@@ -9,6 +9,8 @@ import com.Teddy.backend.dao.StudentDao;
 import com.Teddy.backend.entity.Student;
 import com.Teddy.backend.model.StudentBO;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -39,12 +41,17 @@ public class StudentService {
     }
 
     public boolean validateLogin(Long id, String password) {
+        System.out.println("嘗試驗證學生: ID=" + id + ", 密碼長度=" + (password != null ? password.length() : 0));
         Optional<Student> studentOptional = studentDao.findById(id);
         if (studentOptional.isPresent()) {
             Student student = studentOptional.get();
+            System.out.println("找到學生: " + student.getName());
             // Use the password encoder to check if the raw password matches the hashed one
-            return bCryptPasswordEncoder.matches(password, student.getPassword());
+            boolean matches = bCryptPasswordEncoder.matches(password, student.getPassword());
+            System.out.println("密碼匹配結果: " + matches);
+            return matches;
         }
+        System.out.println("學生ID不存在: " + id);
         return false;
     }
 
@@ -95,5 +102,11 @@ public class StudentService {
         }
     }
 
+    public List<Student> getAllStudents() {
+        Iterable<Student> studentsIterable = studentDao.findAll();
+        List<Student> students = new ArrayList<>();
+        studentsIterable.forEach(students::add);
+        return students;
+    }
 
 }

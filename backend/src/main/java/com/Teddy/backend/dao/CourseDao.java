@@ -1,6 +1,5 @@
 package com.Teddy.backend.dao;
 
-import com.Teddy.backend.entity.Contest;
 import com.Teddy.backend.entity.Homework;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;

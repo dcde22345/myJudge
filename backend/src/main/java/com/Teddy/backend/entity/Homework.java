@@ -12,7 +12,7 @@ import jakarta.persistence.*;
  *
  * This class represents the entity for a Homework.
  * It contains fields for the homework name, PDF content, start and end time, average score,
- * and associations with TestCase, Contest, StyleCheck, and StyleCheckResult entities.
+ * and associations with TestCase entities.
  *
  * @author Your Name
  */
@@ -59,25 +59,6 @@ public class Homework {
     @OneToMany(mappedBy = "homework", cascade = CascadeType.ALL)
     private List<TestCase> testCases;
 
-    /**
-     * This represents a many-to-one association with the Contest entity.
-     * The fetch type is LAZY, which means the association will be fetched when needed.
-     */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id", nullable = true)
-    private Contest contest;
-
-    /**
-     * This represents a one-to-many association with the StyleCheck entity.
-     */
-    @OneToMany(mappedBy = "homework", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
-    private List<StyleCheck> styleChecks;
-
-    /**
-     * This represents a one-to-many association with the StyleCheckResult entity.
-     */
-    @OneToMany(mappedBy = "homework", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
-    private List<StyleCheckResult> styleCheckResult;
     /**
      * This represents the public test case file content.
      */

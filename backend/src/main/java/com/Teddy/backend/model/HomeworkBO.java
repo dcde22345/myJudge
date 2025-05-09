@@ -16,7 +16,7 @@ import java.util.List;
  * - @NoArgsConstructor creates a constructor with no parameters.
  * - @AllArgsConstructor generates a constructor with a parameter for each field in your class.
  *
- * Fields include homeworkName, PDF, testCase, testCaseAnswer, startTime, endTime, average, pdfUrl, and contestOrNot.
+ * Fields include homeworkName, PDF, testCase, testCaseAnswer, startTime, endTime, average, and pdfUrl.
  *
  * @author Your Name
  */
@@ -75,11 +75,6 @@ public class HomeworkBO {
      * The URL for the homework's PDF file.
      */
     private String pdfUrl;
-
-    /**
-     * Boolean flag indicating whether the homework is a part of a contest.
-     */
-    private boolean contestOrNot;
 
     /**
      * 設置公開測試案例文件內容

@@ -40,8 +40,6 @@ public class HomeworkService {
         entity.setStartTime(bo.getStartTime());
         entity.setEndTime(bo.getEndTime());
         entity.setAverage(bo.getAverage());
-        entity.setContest(null);
-        entity.setHomework(!bo.isContestOrNot());
 
         entity.setPublicTestCaseFile(bo.getPublicTestCaseFile());
         entity.setHiddenTestCaseFile(bo.getHiddenTestCaseFile());
@@ -157,9 +155,6 @@ public class HomeworkService {
         List<HomeworkBO> homeworkBOs = new ArrayList<>();
 
         for (Homework homework : homeworks) {
-            if(homework.getContest()!= null){
-                continue;
-            }
             HomeworkBO bo = new HomeworkBO();
             // 将所有的 Homework 属性复制到 HomeworkBO
             bo.setHomeworkName(homework.getHomeworkName());
@@ -300,11 +295,6 @@ public class HomeworkService {
         bo.setStartTime(homework.getStartTime());
         bo.setEndTime(homework.getEndTime());
         bo.setAverage(homework.getAverage());
-        if(homework.getContest()==null){
-            bo.setContestOrNot(false);
-        }else{
-            bo.setContestOrNot(true);
-        }
 
 
         // Add the URL for the PDF file

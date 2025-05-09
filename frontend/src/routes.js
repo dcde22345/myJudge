@@ -17,14 +17,7 @@ import TCoursePage from './pages/Course/TCoursePage';
 import TCourseInput from './pages/Course/TCourseInput';
 import TCourseList from './pages/Course/TCourseList';
 import TCourseModify from './pages/Course/TCourseModify';
-import TCourseContestList from './pages/Course/TCourseContestList';
 import TCourseCourseList from './pages/Course/TCourseCourseList';
-
-import ContestPage from './pages/Contest/ContestPage';
-import ContestListPage from './pages/Contest/ContestListPage';
-import ContestResultPage from './pages/Contest/ContestResultPage';
-import TContestPage from './pages/TContest/TContestPage';
-import TContestInput from './pages/TContest/TContestInput';
 
 import SettingPage from './pages/Setting/SettingPage';
 import TSettingPage from './pages/Setting/TSettingPage';
@@ -34,9 +27,7 @@ import TFunctionPage from './pages/Function/TFunctionPage';
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import TStyleChecker from './pages/TStyleChecker/TStyleChecker';
 import TStyleInput from './pages/TStyleChecker/TStyleInput';
-import StyleCheckResultPage from './pages/Result/StyleCheckReultPage_StyleCheckResultPage';
 import LeaderBoardHomework from './pages/LeaderBoard/LeaderBoardHomework';
-import LeaderBoardContest from './pages/LeaderBoard/LeaderBoardContest';
 import DayEvents from './pages/Calendar/DayEvents';
 
 export const routes = (
@@ -64,9 +55,6 @@ export const routes = (
         <Route path="/result" element={<ProtectedRoute />}>
             <Route index element={<ResultPage />} />
         </Route>
-        <Route path="/style-check-result" element={<ProtectedRoute />}>
-            <Route index element={<StyleCheckResultPage />} />
-        </Route>
         <Route path="/function" element={<ProtectedRoute />}>
             <Route index element={<FunctionPage />} />
         </Route>
@@ -88,7 +76,6 @@ export const routes = (
             <Route path="list" element={<TCourseList />} />
             <Route path="courselist" element={<TCourseCourseList />} />
             {/* <Route path="modify" element={<TCourseModify />} /> */}
-            <Route path="contestlist" element={<TCourseContestList />} />
             <Route path="add-course-student" element={<TCoursePage />} />
         </Route>
 

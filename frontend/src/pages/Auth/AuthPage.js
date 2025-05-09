@@ -40,9 +40,11 @@ const AuthPage = () => {
             id = e.target.elements.formBasicId?.value || e.target.elements.formSignUpId?.value;
             password = e.target.elements.formBasicPassword?.value || e.target.elements.formSignUpPassword?.value;
             confirmPassword = e.target.elements.formSignUpConfirmPassword?.value;
+            console.log("Student credentials:", { id, password });
             setId(id);
             if (isSignUp) {
                 // Student Sign Up
+                console.log("Attempting to register student:", { id, password, confirmPassword });
                 isAuthenticated = await api.addStudent(id, password, confirmPassword);
                 if (isAuthenticated) {
                     // Sign up successful, switch to sign in form
@@ -54,6 +56,7 @@ const AuthPage = () => {
                 }
             } else {
                 // Student Sign In
+                console.log("Attempting to log in student:", { id, password });
                 isAuthenticated = await api.authenticateStudent(id, password);
                 if (isAuthenticated) {
                     setIsAuthenticated(true);
@@ -66,6 +69,7 @@ const AuthPage = () => {
         } else if (role === 'teacher') {
             id = e.target.elements.formTeacherId.value;
             password = e.target.elements.formTeacherPassword.value;
+            console.log("Teacher credentials:", { id, password });
             isAuthenticated = await api.authenticateTeacher(id, password);
             setId(id);
             if (isAuthenticated) {

@@ -1,7 +1,6 @@
 package com.Teddy.backend.controller;
 
 import com.Teddy.backend.entity.StudentHomeworkBox;
-import com.Teddy.backend.model.StudentContestBoxBO;
 import com.Teddy.backend.model.StudentHomeworkBoxBO;
 import com.Teddy.backend.service.StudentHomeworkBoxService;
 

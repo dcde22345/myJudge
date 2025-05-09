@@ -125,53 +125,6 @@ api.getAllCourses = async function () {
     }
 };
 
-
-api.addContest = async function (contestData, pdfFiles) {
-    let formData = new FormData();
-
-    formData.append('contest', JSON.stringify(contestData));
-    pdfFiles.forEach(file => formData.append('pdfFiles', file));
-
-    try {
-        const response = await this.post('/contest/add', formData, {
-            headers: {
-                'Content-Type': 'multipart/form-data'
-            }
-        });
-
-        if (response.status === 201) {
-            return true;
-        } else {
-            console.error('Error submitting contest: ', response);
-            return false;
-        }
-    } catch (error) {
-        console.error('Error submitting contest: ', error);
-        return false;
-    }
-};
-
-
-api.getContestData = async function () {
-    try {
-        const response = await this.get('/contest/all', {
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        if (response.status === 200) {
-            return response.data;
-        } else {
-            console.error('Error fetching contest data: ', response);
-            return null;
-        }
-    } catch (error) {
-        console.error('Error fetching contest data: ', error);
-        return null;
-    }
-};
-
 api.updateHomeworkStartTime = async function (homeworkName, dateParam) {
     try {
         const response = await this.put(`/homework/${homeworkName}/update/starttime`, null, {
@@ -232,27 +185,6 @@ api.updateHomeworkPDF = async function (homeworkName, pdfFile) {
     }
 };
 
-
-api.getContestByName = async function (name) {
-    try {
-        const response = await this.get(`/contest/getByName/${name}`, {
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        if (response.status === 200) {
-            return response.data;
-        } else {
-            console.error('Error fetching data: ', response);
-            return null;
-        }
-    } catch (error) {
-        console.error('Error fetching data: ', error);
-        return null;
-    }
-};
-
 api.updateTeacher = async function (id, oldPassword, newPassword, color, name) {
     try {
         const response = await this.put('/teacher/update', { id, oldPassword, newPassword, color, name }, {
@@ -291,26 +223,65 @@ api.getTeacherNameById = async function (id) {
     }
 };
 
-api.authenticateStudent = async function (id, password, authorization, cookie) {
+api.authenticateStudent = async function (id, password) {
     try {
-        const response = await this.post(`/student/login?id=${id}&password=${password}`, null, {
-
+        // 將id轉換為數字
+        const numericId = Number(id);
+        
+        // 創建與教師登入類似的請求數據
+        const requestData = { 
+            id: numericId, 
+            password: password,
+            name: null,
+            color: null
+        };
+        
+        console.log("發送學生登入請求數據:", requestData);
+        console.log("請求URL: /student/login");
+        
+        // 使用與教師登入相同的請求模式
+        const response = await this.post('/student/login', requestData, {
+            headers: {
+                'Content-Type': 'application/json',
+                // 如果環境變數已設置，添加基本身份驗證頭，與教師登入保持一致
+                ...(process.env.REACT_APP_API_USERNAME && {
+                    'Authorization': `Basic ${btoa(process.env.REACT_APP_API_USERNAME + ":" + process.env.REACT_APP_API_PASSWORD)}`
+                })
+            }
         });
 
+        console.log("登入響應狀態:", response.status);
+        console.log("登入響應數據:", response.data);
         return response.status === 202;
     } catch (error) {
         console.error("Authentication failed:", error);
+        console.error("Request config:", error.config);
+        if (error.request) {
+            console.error("Request details:", {
+                method: error.request.method,
+                url: error.request.responseURL,
+                headers: error.request.getAllResponseHeaders()
+            });
+        }
+        console.error("Response data:", error.response?.data);
+        console.error("Response status:", error.response?.status);
+        console.error("Response headers:", error.response?.headers);
         return false;
     }
 };
 
 
 api.addStudent = async function (id, password, confirm_password) {
+    // 將id轉換為數字
+    const numericId = Number(id);
+    
     let studentBO = {
-        id: id,
+        id: numericId,
         password: password,
         confirm_password: confirm_password
     };
+
+    console.log("發送註冊學生請求:", studentBO);
 
     try {
         const response = await this.post('/student/add', studentBO, {
@@ -319,9 +290,12 @@ api.addStudent = async function (id, password, confirm_password) {
             }
         });
 
+        console.log("註冊學生響應:", response.status);
         return response.status === 201;
     } catch (error) {
         console.error("Adding student failed:", error);
+        console.error("Response data:", error.response?.data);
+        console.error("Response status:", error.response?.status);
         return false;
     }
 };
@@ -412,32 +386,6 @@ api.getStudentResultById = async function (homeworkName, id) {
         return null;
     }
 };
-
-api.getStudentStyleCheckResultById = async function (homeworkName, id) {
-    console.log(homeworkName, id);
-    try {
-        const response = await this.post('/style-check/result', {
-            homeworkName: homeworkName,
-            studentId: id,
-        }, {
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        });
-
-
-        if (response.status === 200) {
-            return response.data;
-        } else {
-            console.error('Error fetching style check: ', response);
-            return null;
-        }
-    } catch (error) {
-        console.error('Error fetching style check: ', error);
-        return null;
-    }
-};
-
 
 api.getStudentSourceCodeById = async function (homeworkName, id) {
     console.log(homeworkName, id);
@@ -546,66 +494,6 @@ api.deleteHomeworkByTitle = async function (homeworkTitle) {
     }
 };
 
-api.addStyleCheck = async function (homeworkName, styleCheckData) {
-    try {
-        const response = await this.post('/style-check/add', {
-            homeworkName: homeworkName,
-            functionName: styleCheckData.functionName,
-            functionType: styleCheckData.functionType
-        }, {
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        if (response.status === 201) {
-            return true;
-        } else {
-            console.error('Error submitting style check: ', response);
-            return false;
-        }
-    } catch (error) {
-        console.error('Error submitting style check: ', error);
-        return false;
-    }
-};
-
-api.updateContestEndTime = async function (contestName, dateParam) {
-    try {
-        const response = await this.put(`/contest/${contestName}/update/endtime`, null, {
-            params: {
-                dateParam: dateParam
-            },
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        return response.status === 200;
-    } catch (error) {
-        console.error("Error updating end time:", error);
-        return false;
-    }
-};
-
-api.updateContestStartTime = async function (contestName, dateParam) {
-    try {
-        const response = await this.put(`/contest/${contestName}/update/starttime`, null, {
-            params: {
-                dateParam: dateParam
-            },
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-
-        return response.status === 200;
-    } catch (error) {
-        console.error("Error updating end time:", error);
-        return false;
-    }
-};
-
 api.getLeaderBoardHomework = async function (homeworkName) {
     try {        
       const response = await this.get(`/leaderboardhomework/getRank/${homeworkName}`);
@@ -635,21 +523,6 @@ api.getCalendar = async function(){
         return null;
       }
 }
-
-api.getLeaderBoardContest = async function(contestName) {
-    try {        
-      const response = await this.get(`/leaderboardcontest/getRank/${contestName}`);
-      if (response.status === 200) {
-        return response.data;
-      } else {
-        console.error('Error fetching leader board homework: ', response);
-        return null;
-      }
-    } catch (error) {
-      console.error('Error fetching leader board homework: ', error);
-      return null;
-    }
-  };
 
 api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hiddenTestCaseFile) {
     let formData = new FormData();

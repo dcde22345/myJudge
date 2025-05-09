@@ -1,11 +1,14 @@
 package com.Teddy.backend.controller;
 
+import com.Teddy.backend.entity.Student;
 import com.Teddy.backend.model.StudentBO;
 import com.Teddy.backend.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @CrossOrigin(origins = "http://localhost:3000")
 @RestController
@@ -26,11 +29,24 @@ public class StudentController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Void> studentLogin(@RequestParam("id") Long id, @RequestParam("password") String password) {
-        if (studentService.validateLogin(id, password)) {
-            return new ResponseEntity<>(HttpStatus.ACCEPTED);
-        } else {
-            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+    public ResponseEntity<Void> studentLogin(@RequestBody StudentBO studentBo) {
+        System.out.println("===== 接收到學生登入請求 =====");
+        System.out.println("原始請求數據: " + studentBo.toString());
+        System.out.println("學生ID: " + studentBo.getId());
+        System.out.println("密碼長度: " + (studentBo.getPassword() != null ? studentBo.getPassword().length() : 0));
+        
+        try {
+            if (studentService.validateLogin(studentBo.getId(), studentBo.getPassword())) {
+                System.out.println("學生驗證成功！");
+                return new ResponseEntity<>(HttpStatus.ACCEPTED);
+            } else {
+                System.out.println("學生驗證失敗！");
+                return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+            }
+        } catch (Exception e) {
+            System.out.println("學生登入處理過程中發生錯誤: " + e.getMessage());
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
@@ -48,7 +64,10 @@ public class StudentController {
             return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         }
     }
-
-
-
+    
+    @GetMapping("/all")
+    public ResponseEntity<List<Student>> getAllStudents() {
+        List<Student> students = studentService.getAllStudents();
+        return new ResponseEntity<>(students, HttpStatus.OK);
+    }
 }
