@@ -56,29 +56,87 @@ api.getHomeworkData = async function () {
 
 api.uploadHomework = async function (formData) {
     try {
-        // Log the request for debugging
-        console.log('Sending homework data:', formData);
+        // 詳細記錄請求數據以便調試
+        console.log('===== 開始上傳作業 =====');
         
+        // 檢查並記錄 formData 的內容
+        console.log('FormData 內容檢查:');
+        for (let pair of formData.entries()) {
+            if (pair[0] === 'homework') {
+                console.log('homework JSON:', pair[1]);
+                try {
+                    const homeworkObj = JSON.parse(pair[1]);
+                    console.log('解析後的作業數據:', {
+                        homeworkName: homeworkObj.homeworkName,
+                        startTime: homeworkObj.startTime,
+                        endTime: homeworkObj.endTime,
+                        // 其他關鍵字段...
+                    });
+                } catch (parseError) {
+                    console.error('作業 JSON 解析失敗:', parseError);
+                }
+            } else if (pair[0] === 'pdfFile') {
+                console.log('PDF 文件:', pair[1].name, '大小:', pair[1].size, 'bytes', '類型:', pair[1].type);
+            } else if (pair[0] === 'publicTestCaseFile' && pair[1].size > 0) {
+                console.log('公開測試文件:', pair[1].name, '大小:', pair[1].size, 'bytes');
+            } else if (pair[0] === 'hiddenTestCaseFile' && pair[1].size > 0) {
+                console.log('隱藏測試文件:', pair[1].name, '大小:', pair[1].size, 'bytes');
+            } else {
+                console.log(pair[0], ':', pair[1]);
+            }
+        }
+        
+        // 發送請求
+        console.log('發送請求到: /homework/add');
         const response = await this.post('/homework/add', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
-            }
+            },
+            // 添加超時設置
+            timeout: 30000
         });
 
+        console.log('請求成功，狀態碼:', response.status);
         if (response.status === 201) {
+            console.log('===== 作業上傳成功 =====');
             return true;
         } else {
-            console.error('Error uploading homework: ', response.status, response.data);
+            console.error('錯誤: 請求成功但返回意外狀態碼:', response.status);
+            console.error('響應數據:', response.data);
+            console.log('===== 作業上傳失敗 =====');
             return false;
         }
     } catch (error) {
-        console.error('Error uploading homework: ', error.message);
-        console.error('Response status:', error.response?.status);
-        console.error('Response data:', error.response?.data);
+        console.error('===== 作業上傳發生錯誤 =====');
+        console.error('錯誤訊息:', error.message);
+        
+        // 詳細記錄錯誤信息
+        if (error.response) {
+            // 服務器回應了請求但返回了錯誤狀態碼
+            console.error('響應狀態:', error.response.status);
+            console.error('響應頭部:', error.response.headers);
+            console.error('響應數據:', error.response.data);
+        } else if (error.request) {
+            // 請求已發送但沒有收到響應
+            console.error('沒有收到響應，請求詳情:', error.request);
+        } else {
+            // 設置請求時發生錯誤
+            console.error('請求設置錯誤:', error.config);
+        }
+        
+        // 檢查是否為超時錯誤
+        if (error.code === 'ECONNABORTED') {
+            console.error('請求超時，可能是文件太大或服務器處理時間過長');
+        }
+        
+        // 檢查是否為網絡錯誤
+        if (error.message.includes('Network Error')) {
+            console.error('網絡錯誤，服務器可能無法訪問或跨域問題');
+        }
+        
         return false;
     }
 };
-
 
 api.addCourse = async function (courseName, pdfFile) {
     let formData = new FormData();
@@ -205,8 +263,6 @@ api.updateTeacher = async function (id, oldPassword, newPassword, color, name) {
     }
 };
 
-
-
 api.getTeacherNameById = async function (id) {
     try {
         const response = await this.get(`/teacher/getNameById/${id}`);
@@ -269,7 +325,6 @@ api.authenticateStudent = async function (id, password) {
         return false;
     }
 };
-
 
 api.addStudent = async function (id, password, confirm_password) {
     // 將id轉換為數字
@@ -412,7 +467,6 @@ api.getStudentSourceCodeById = async function (homeworkName, id) {
     }
 };
 
-
 api.executeCode = async function (id, homeworkName, sourceCode, language) {
     try {
         const response = await this.post('/code/execute', {
@@ -483,6 +537,7 @@ api.getHomeworkByHomeworkName = async function (homeworkName) {
         return null;
     }
 };
+
 // 刪除指定作業與其所有關聯資料（測資、PDF 等）
 api.deleteHomeworkByTitle = async function (homeworkTitle) {
     try {
@@ -554,35 +609,54 @@ api.uploadTestCaseFiles = async function (homeworkName, publicTestCaseFile, hidd
     }
 
 };
-//   api.updateTestCase = async function (homeworkName, testCase, index) {
-//     try {
-//         const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
-//             headers: {
-//                 'Content-Type': 'text/plain'
-//             }
-//         });
 
-//         return response.status === 200;
-//     } catch (error) {
-//         console.error("Error updating test case:", error);
-//         return false;
-//     }
-// };
+api.updatePublicTestCase = async function (homeworkName, testCase, index) {
+    try {
+        // First delete the current test case through the delete endpoint
+        const deleteResponse = await this.delete(`/homework/${homeworkName}/delete/testcase/${index}`);
+        
+        if (deleteResponse.status !== 200) {
+            console.error("Error deleting existing public test case:", deleteResponse);
+            return false;
+        }
+        
+        // Then add the new test case
+        const response = await this.put(`/homework/${homeworkName}/update/testcase/${index}`, testCase, {
+            headers: {
+                'Content-Type': 'text/plain'
+            }
+        });
 
-// api.updateTestCaseAnswer = async function (homeworkName, testCaseAnswer, index) {
-//     try {
-//         const response = await this.put(`/homework/${homeworkName}/update/testcaseanswer/${index}`, testCaseAnswer, {
-//             headers: {
-//                 'Content-Type': 'text/plain'
-//             }
-//         });
+        return response.status === 200;
+    } catch (error) {
+        console.error("Error updating public test case:", error);
+        return false;
+    }
+};
 
-//         return response.status === 200;
-//     } catch (error) {
-//         console.error("Error updating test case answer:", error);
-//         return false;
-//     }
-// };
+api.updateHiddenTestCase = async function (homeworkName, testCase, index) {
+    try {
+        // First delete the current test case through the delete endpoint
+        const deleteResponse = await this.delete(`/homework/${homeworkName}/delete/testcaseanswer/${index}`);
+        
+        if (deleteResponse.status !== 200) {
+            console.error("Error deleting existing hidden test case:", deleteResponse);
+            return false;
+        }
+        
+        // Then add the new test case
+        const response = await this.put(`/homework/${homeworkName}/update/testcaseanswer/${index}`, testCase, {
+            headers: {
+                'Content-Type': 'text/plain'
+            }
+        });
+
+        return response.status === 200;
+    } catch (error) {
+        console.error("Error updating hidden test case:", error);
+        return false;
+    }
+};
 
 api.addTeacher = async function (id, password, confirm_password, name) {
     let teacherBO = {

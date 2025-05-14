@@ -65,7 +65,7 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
                         >
                             Rank
                         </Button>
-                        {/* <Button
+                        <Button
                             variant="primary"
                             onClick={() => navigate('modify', {
                                 state: {
@@ -74,7 +74,7 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
                             })}
                         >
                             Modify
-                        </Button> */}
+                        </Button>
                         <Button
                             variant="danger"
                             onClick={async () => {

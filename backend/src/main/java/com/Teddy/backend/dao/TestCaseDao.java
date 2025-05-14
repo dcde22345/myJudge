@@ -71,5 +71,15 @@ public interface TestCaseDao extends CrudRepository<TestCase, Long> {
      */
     boolean existsByHomework(Homework homework);
 
+    /**
+     * This method finds all TestCases by homework entity, test case index, and public status.
+     *
+     * @param homework the Homework entity associated with the TestCases to find
+     * @param testCaseIndex the index of the TestCase to find
+     * @param isPublic the public status of the TestCases to find
+     * @return a List of TestCases matching the criteria
+     */
+    List<TestCase> findByHomeworkAndTestCaseIndexAndIsPublic(Homework homework, int testCaseIndex, boolean isPublic);
+
     void deleteByHomework(Homework homework);
 }

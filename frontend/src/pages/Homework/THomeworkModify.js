@@ -15,11 +15,6 @@ const THomeworkModify = () => {
 
     const [isContext, setIsContext] = useState(true);
 
-    const handlePdfFileChange = async (e) => {
-        const file = e.target.files[0];
-        setPdfFile(file);
-    };
-
     const readFileContent = (file) => {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -50,15 +45,27 @@ const THomeworkModify = () => {
     };
 
     const handlePublicTestCaseUpdate = (index) => {
+        if (!publicTestCases[index] || !publicTestCases[index].content) {
+            alert('請先選擇測資文件');
+            return;
+        }
+        
+        // Update public test case using the new API method that deletes first
         api.updatePublicTestCase(homeWork, publicTestCases[index].content, index)
-            .then(success => alert(success ? 'Public test case updated successfully' : 'Public test case update failed'))
-            .catch(error => alert('Error updating public test case: ' + error));
+            .then(success => alert(success ? '公開測資更新成功' : '公開測資更新失敗'))
+            .catch(error => alert('更新公開測資時發生錯誤: ' + error));
     };
 
     const handleHiddenTestCaseUpdate = (index) => {
+        if (!hiddenTestCases[index] || !hiddenTestCases[index].content) {
+            alert('請先選擇測資文件');
+            return;
+        }
+        
+        // Update hidden test case using the new API method that deletes first
         api.updateHiddenTestCase(homeWork, hiddenTestCases[index].content, index)
-            .then(success => alert(success ? 'Hidden test case updated successfully' : 'Hidden test case update failed'))
-            .catch(error => alert('Error updating hidden test case: ' + error));
+            .then(success => alert(success ? '隱藏測資更新成功' : '隱藏測資更新失敗'))
+            .catch(error => alert('更新隱藏測資時發生錯誤: ' + error));
     };
 
     const handleStartTimeUpdate = () => {
@@ -80,7 +87,10 @@ const THomeworkModify = () => {
             .then(success => alert(success ? 'End time updated successfully' : 'End time update failed'))
             .catch(error => alert('Error updating end time: ' + error));
     };
-
+    // Add missing handler for PDF file change
+    const handlePdfFileChange = (e) => {
+        setPdfFile(e.target.files[0]);
+    };
     const handlePDFUpdate = () => {
         api.updateHomeworkPDF(homeWork, pdfFile)
             .then(success => alert(success ? 'PDF updated successfully' : 'PDF update failed'))
@@ -89,10 +99,11 @@ const THomeworkModify = () => {
 
     const navigate = useNavigate();
     const location = useLocation();
-    const homeWork = location.state?.homeworkTitle;
+    const homeWork = location.state;
 
     useEffect(() => {
         if (homeWork) {
+            setHomeworkName(homeWork);
             api.getHomeworkByHomeworkName(homeWork)
                 .then(data => {
                     if (data) {
@@ -125,7 +136,9 @@ const THomeworkModify = () => {
                     console.error("Error fetching homework data: ", error);
                 });
         }
-    }, [homeWork, isContext]);
+    }, [homeWork]);
+
+    
 
     return (
         <Container className={styles.thomeworkPageContainer}>
@@ -135,7 +148,7 @@ const THomeworkModify = () => {
                     <h2 className="my-4">修改作業:</h2>
                 </Col>
                 <Col className={styles.sectionContainer}>
-                    <h2>{homeWork}</h2>
+                    <h2>{homeworkName}</h2>
                 </Col>
             </Row>
 

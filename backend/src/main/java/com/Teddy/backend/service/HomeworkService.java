@@ -318,5 +318,127 @@ public class HomeworkService {
             return false;
         }
     }    
+
+    /**
+     * Delete a public test case by index
+     * @param homeworkName The name of the homework
+     * @param index The index of the test case to delete
+     * @return true if deletion succeeded, false otherwise
+     */
+    public boolean deletePublicTestCase(String homeworkName, int index) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkName);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+            
+            // Find the test case with the specified index and public flag
+            List<TestCase> testCases = testCaseDao.findByHomeworkAndTestCaseIndexAndIsPublic(homework, index, true);
+            
+            if (!testCases.isEmpty()) {
+                testCaseDao.deleteAll(testCases);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Delete a hidden test case by index
+     * @param homeworkName The name of the homework
+     * @param index The index of the test case to delete
+     * @return true if deletion succeeded, false otherwise
+     */
+    public boolean deleteHiddenTestCase(String homeworkName, int index) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkName);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+            
+            // Find the test case with the specified index and not public flag
+            List<TestCase> testCases = testCaseDao.findByHomeworkAndTestCaseIndexAndIsPublic(homework, index, false);
+            
+            if (!testCases.isEmpty()) {
+                testCaseDao.deleteAll(testCases);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Update a public test case
+     * @param homeworkName The name of the homework
+     * @param testCase The new test case content
+     * @param index The index of the test case to update
+     * @return true if update succeeded, false otherwise
+     */
+    public boolean updatePublicTestCase(String homeworkName, String testCase, int index) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkName);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+            
+            // Parse test case content (assuming alternating lines of input and output)
+            try {
+                Scanner scanner = new Scanner(testCase);
+                if (scanner.hasNextLine()) {
+                    String input = scanner.nextLine();
+                    if (scanner.hasNextLine()) {
+                        String output = scanner.nextLine();
+                        
+                        // Create and save a new test case
+                        TestCase newTestCase = new TestCase();
+                        newTestCase.setTestCase(input);
+                        newTestCase.setTestCaseAnswer(output);
+                        newTestCase.setHomework(homework);
+                        newTestCase.setTestCaseIndex(index);
+                        newTestCase.setPublic(true);
+                        
+                        testCaseDao.save(newTestCase);
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Update a hidden test case
+     * @param homeworkName The name of the homework
+     * @param testCase The new test case content
+     * @param index The index of the test case to update
+     * @return true if update succeeded, false otherwise
+     */
+    public boolean updateHiddenTestCase(String homeworkName, String testCase, int index) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkName);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+            
+            // Parse test case content (assuming alternating lines of input and output)
+            try {
+                Scanner scanner = new Scanner(testCase);
+                if (scanner.hasNextLine()) {
+                    String input = scanner.nextLine();
+                    if (scanner.hasNextLine()) {
+                        String output = scanner.nextLine();
+                        
+                        // Create and save a new test case
+                        TestCase newTestCase = new TestCase();
+                        newTestCase.setTestCase(input);
+                        newTestCase.setTestCaseAnswer(output);
+                        newTestCase.setHomework(homework);
+                        newTestCase.setTestCaseIndex(index);
+                        newTestCase.setPublic(false);
+                        
+                        testCaseDao.save(newTestCase);
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return false;
+    }
 }
 

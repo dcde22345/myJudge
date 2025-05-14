@@ -8,7 +8,7 @@ import TDashboard from './pages/Dashboard/TDashboard';
 import HomeworkPage from './pages/Homework/HomeworkPage';
 import THomeworkPage from './pages/Homework/THomeworkPage';
 import THomeworkInput from './pages/Homework/THomeworkInput';
-// import THomeworkModify from './pages/Homework/THomeworkModify';
+import THomeworkModify from './pages/Homework/THomeworkModify';
 import ProblemPage from './pages/Problem/ProblemPage';
 import ResultPage from './pages/Result/ResultPage';
 
@@ -25,8 +25,6 @@ import FunctionPage  from './pages/Function/FunctionPage';
 import TFunctionPage from './pages/Function/TFunctionPage';
 
 import ProtectedRoute from './components/Auth/ProtectedRoute';
-import TStyleChecker from './pages/TStyleChecker/TStyleChecker';
-import TStyleInput from './pages/TStyleChecker/TStyleInput';
 import LeaderBoardHomework from './pages/LeaderBoard/LeaderBoardHomework';
 import DayEvents from './pages/Calendar/DayEvents';
 
@@ -47,7 +45,7 @@ export const routes = (
         <Route path="/thomework" element={<ProtectedRoute />}>
             <Route index element={<THomeworkPage />} />
             <Route path="input" element={<THomeworkInput />} />
-            {/* <Route path="modify" element={<THomeworkModify />} /> */}
+            <Route path="modify" element={<THomeworkModify />} />
         </Route>
         <Route path="/problem" element={<ProtectedRoute />}>
             <Route index element={<ProblemPage />} />
@@ -75,7 +73,7 @@ export const routes = (
             <Route path="input" element={<TCourseInput />} />
             <Route path="list" element={<TCourseList />} />
             <Route path="courselist" element={<TCourseCourseList />} />
-            {/* <Route path="modify" element={<TCourseModify />} /> */}
+            <Route path="modify" element={<TCourseModify />} />
             <Route path="add-course-student" element={<TCoursePage />} />
         </Route>
 
