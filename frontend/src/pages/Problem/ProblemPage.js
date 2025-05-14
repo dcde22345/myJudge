@@ -34,11 +34,16 @@ const ProblemPage = () => {
         
         setLoading(true); // Show the loading indicator
         try {
-            const result = await api.executeCode(id, homeworkTitle, code);
-            console.log(result);  // You can handle the result as you wish.
+            const result = await api.executeCode(id, homeworkTitle, code, language);
+            console.log("執行結果:", result);
             
-            // Navigate to /result with state
-            navigate('/result', { state: { homeworkTitle } });
+            if (result && result.errorMessage) {
+                alert(`程式執行錯誤: ${result.errorMessage}`);
+                return;
+            }
+            
+            // Navigate to result page with state
+            navigate(`/result/`, { state: { homeworkTitle } });
         } catch (error) {
             console.error('提交程式碼時發生錯誤:', error);
             alert('提交程式碼時發生錯誤，請稍後再試');
@@ -69,7 +74,7 @@ const ProblemPage = () => {
             if (scoreData && scoreData.length) {
                 let totalScore = scoreData.reduce((a, b) => a + b, 0);
                 console.log(totalScore);
-                if (totalScore == 99 || totalScore > 100) {
+                if (totalScore === 99 || totalScore > 100) {
                     totalScore = 100;
                 }
                 setStudentScore(totalScore);
@@ -138,6 +143,14 @@ const ProblemPage = () => {
                     <div className={styles["button-section"]}>
                         <div>
                             {loading && <Spinner animation="border" className="me-2" />}
+                        </div>
+                        <div className={styles.leftAlignedButton}>
+                            <Button 
+                                className={styles["back-button"]}
+                                onClick={() => downloadPDF(homeworkTitle)}
+                            >
+                                Download PDF
+                            </Button>
                         </div>
                         <div className={styles["buttons-container"]}>
                             <Button 

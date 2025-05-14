@@ -101,7 +101,7 @@ public class PythonCodeExecutor {
             }
 
             // 3. 加上總分
-            outputLog.append("Final Score: ")
+            outputLog.append("最終得分: ")
                     .append(String.format("%.2f", totalScore));
             return outputLog.toString();
 
