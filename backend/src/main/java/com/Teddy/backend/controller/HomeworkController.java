@@ -41,51 +41,30 @@ public class HomeworkController {
             @RequestPart(value = "publicTestCaseFile", required = false) MultipartFile publicTestCaseFile,
             @RequestPart(value = "hiddenTestCaseFile", required = false) MultipartFile hiddenTestCaseFile) {
         
-        logger.info("開始處理添加作業請求");
-        logger.debug("收到的作業JSON數據: {}", homeworkJson);
-        logger.debug("收到的PDF文件名: {}, 大小: {}", pdfFile.getOriginalFilename(), pdfFile.getSize());
-        
-        if (publicTestCaseFile != null) {
-            logger.debug("收到的公開測試文件名: {}, 大小: {}", publicTestCaseFile.getOriginalFilename(), publicTestCaseFile.getSize());
-        }
-        
-        if (hiddenTestCaseFile != null) {
-            logger.debug("收到的隱藏測試文件名: {}, 大小: {}", hiddenTestCaseFile.getOriginalFilename(), hiddenTestCaseFile.getSize());
-        }
-        
         try {
-            logger.debug("開始解析作業JSON數據");
             ObjectMapper mapper = new ObjectMapper();
             HomeworkBO homeworkBO = mapper.readValue(homeworkJson, HomeworkBO.class);
-            logger.debug("作業JSON解析成功: {}", homeworkBO.getHomeworkName());
             
             // Set PDF bytes
-            logger.debug("設置PDF字節數據");
             homeworkBO.setPDF(pdfFile.getBytes());
             
             // Set test case file content as strings if they exist
             if (publicTestCaseFile != null && !publicTestCaseFile.isEmpty()) {
-                logger.debug("設置公開測試文件內容");
                 homeworkBO.setPublicTestCaseFile(new String(publicTestCaseFile.getBytes(), StandardCharsets.UTF_8));
             }
             
             if (hiddenTestCaseFile != null && !hiddenTestCaseFile.isEmpty()) {
-                logger.debug("設置隱藏測試文件內容");
                 homeworkBO.setHiddenTestCaseFile(new String(hiddenTestCaseFile.getBytes(), StandardCharsets.UTF_8));
             }
             
-            logger.info("調用homeworkService.add方法保存作業");
             boolean success = homeworkService.add(homeworkBO);
             
             if (success) {
-                logger.info("作業添加成功");
                 return new ResponseEntity<>(HttpStatus.CREATED);
             } else {
-                logger.warn("作業添加失敗: homeworkService.add返回false");
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
-        } catch (Exception e) {
-            logger.error("添加作業時發生異常", e);
+        } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -221,10 +200,56 @@ public class HomeworkController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+    @DeleteMapping("/{homeworkName}/testcases/{type}")
+    public ResponseEntity<Void> deleteTestCasesByType(@PathVariable String homeworkName, @PathVariable String type) {
+        boolean success;
+        if ("public".equals(type)) {
+            success = homeworkService.deleteAllPublicTestCases(homeworkName);
+        } else if ("hidden".equals(type)) {
+            success = homeworkService.deleteAllHiddenTestCases(homeworkName);
+        } else {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+        
+        if (success) {
+            return new ResponseEntity<>(HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    // @DeleteMapping("/{homeworkName}/delete/testcaseanswer/{index}")
+    // public ResponseEntity<Void> deleteHiddenTestCase(@PathVariable String homeworkName, @PathVariable int index) {
+    //     boolean success = homeworkService.deleteHiddenTestCase(homeworkName, index);
+    //     if (success) {
+    //         return new ResponseEntity<>(HttpStatus.OK);
+    //     } else {
+    //         return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+    //     }
+    // }
 
-    @DeleteMapping("/{homeworkName}/delete/testcaseanswer/{index}")
-    public ResponseEntity<Void> deleteHiddenTestCase(@PathVariable String homeworkName, @PathVariable int index) {
-        boolean success = homeworkService.deleteHiddenTestCase(homeworkName, index);
+    // @PutMapping("/{homeworkName}/update/testcase/{index}")
+    // public ResponseEntity<Void> updatePublicTestCase(@PathVariable String homeworkName, @PathVariable int index, @RequestBody String testCase) {
+    //     boolean success = homeworkService.updatePublicTestCase(homeworkName, testCase, index);
+    //     if (success) {
+    //         return new ResponseEntity<>(HttpStatus.OK);
+    //     } else {
+    //         return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+    //     }
+    // }
+
+    // @PutMapping("/{homeworkName}/update/testcaseanswer/{index}")
+    // public ResponseEntity<Void> updateHiddenTestCase(@PathVariable String homeworkName, @PathVariable int index, @RequestBody String testCase) {
+    //     boolean success = homeworkService.updateHiddenTestCase(homeworkName, testCase, index);
+    //     if (success) {
+    //         return new ResponseEntity<>(HttpStatus.OK);
+    //     } else {
+    //         return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+    //     }
+    // }
+
+    @DeleteMapping("/{homeworkName}/testcases/public")
+    public ResponseEntity<Void> deletePublicTestCases(@PathVariable String homeworkName) {
+        boolean success = homeworkService.deleteAllPublicTestCases(homeworkName);
         if (success) {
             return new ResponseEntity<>(HttpStatus.OK);
         } else {
@@ -232,19 +257,9 @@ public class HomeworkController {
         }
     }
 
-    @PutMapping("/{homeworkName}/update/testcase/{index}")
-    public ResponseEntity<Void> updatePublicTestCase(@PathVariable String homeworkName, @PathVariable int index, @RequestBody String testCase) {
-        boolean success = homeworkService.updatePublicTestCase(homeworkName, testCase, index);
-        if (success) {
-            return new ResponseEntity<>(HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-
-    @PutMapping("/{homeworkName}/update/testcaseanswer/{index}")
-    public ResponseEntity<Void> updateHiddenTestCase(@PathVariable String homeworkName, @PathVariable int index, @RequestBody String testCase) {
-        boolean success = homeworkService.updateHiddenTestCase(homeworkName, testCase, index);
+    @DeleteMapping("/{homeworkName}/testcases/hidden")
+    public ResponseEntity<Void> deleteHiddenTestCases(@PathVariable String homeworkName) {
+        boolean success = homeworkService.deleteAllHiddenTestCases(homeworkName);
         if (success) {
             return new ResponseEntity<>(HttpStatus.OK);
         } else {

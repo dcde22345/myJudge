@@ -680,4 +680,23 @@ api.addTeacher = async function (id, password, confirm_password, name) {
     }
 };
 
+api.deleteTestCasesByType = async function (homeworkName, isPublic) {
+    const testType = isPublic ? 'public' : 'hidden';
+    try {
+        console.log(`嘗試刪除 ${homeworkName} 的${testType}測試案例`);
+        const response = await this.delete(`/homework/${homeworkName}/testcases/${testType}`);
+        
+        if (response.status === 200) {
+            console.log(`${testType}測試案例刪除成功`);
+            return true;
+        } else {
+            console.error(`刪除${testType}測試案例失敗: `, response.status);
+            return false;
+        }
+    } catch (error) {
+        console.error(`刪除${testType}測試案例錯誤: `, error);
+        return false;
+    }
+};
+
 export default api;

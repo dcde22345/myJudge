@@ -56,25 +56,25 @@ public class HomeworkService {
             processTestCaseFile(bo.getHomeworkName(), bo.getHiddenTestCaseFile(), false);
         }
 
-        // Process traditional test cases if files aren't provided
-        if (!testCaseDao.existsByHomework(entity) && 
-            (bo.getPublicTestCaseFile() == null || bo.getPublicTestCaseFile().isEmpty()) &&
-            (bo.getHiddenTestCaseFile() == null || bo.getHiddenTestCaseFile().isEmpty())) {
-            List<TestCase> testCases = new ArrayList<>();
-            for (int i = 0; i < bo.getTestCase().size(); i++) {
-                if(bo.getTestCase().get(i)!="" && bo.getTestCaseAnswer().get(i)!="") {
-                    TestCase testCase = new TestCase();
-                    testCase.setTestCase(bo.getTestCase().get(i));
-                    testCase.setTestCaseAnswer(bo.getTestCaseAnswer().get(i));
-                    testCase.setHomework(entity);
-                    testCase.setTestCaseIndex(i);
-                    testCase.setPublic(true); // Default to public for backward compatibility
-                    testCases.add(testCase);
-                }
-            }
-            entity.setTestCases(testCases);
-            homeworkDao.save(entity);
-        }
+        // // Process traditional test cases if files aren't provided
+        // if (!testCaseDao.existsByHomework(entity) && 
+        //     (bo.getPublicTestCaseFile() == null || bo.getPublicTestCaseFile().isEmpty()) &&
+        //     (bo.getHiddenTestCaseFile() == null || bo.getHiddenTestCaseFile().isEmpty())) {
+        //     List<TestCase> testCases = new ArrayList<>();
+        //     for (int i = 0; i < bo.getTestCase().size(); i++) {
+        //         if(bo.getTestCase().get(i)!="" && bo.getTestCaseAnswer().get(i)!="") {
+        //             TestCase testCase = new TestCase();
+        //             testCase.setTestCase(bo.getTestCase().get(i));
+        //             testCase.setTestCaseAnswer(bo.getTestCaseAnswer().get(i));
+        //             testCase.setHomework(entity);
+        //             testCase.setTestCaseIndex(i);
+        //             testCase.setPublic(true); // Default to public for backward compatibility
+        //             testCases.add(testCase);
+        //         }
+        //     }
+        //     entity.setTestCases(testCases);
+        //     homeworkDao.save(entity);
+        // }
 
         return true;
     }
@@ -169,8 +169,8 @@ public class HomeworkService {
                 testCaseList.add(testCase.getTestCase());
                 testCaseAnswerList.add(testCase.getTestCaseAnswer());
             }
-            bo.setTestCase(testCaseList);
-            bo.setTestCaseAnswer(testCaseAnswerList);
+            // bo.setTestCase(testCaseList);
+            // bo.setTestCaseAnswer(testCaseAnswerList);
 
             bo.setStartTime(homework.getStartTime());
             bo.setEndTime(homework.getEndTime());
@@ -289,8 +289,8 @@ public class HomeworkService {
             testCaseList.add(testCase.getTestCase());
             testCaseAnswerList.add(testCase.getTestCaseAnswer());
         }
-        bo.setTestCase(testCaseList);
-        bo.setTestCaseAnswer(testCaseAnswerList);
+        // bo.setTestCase(testCaseList);
+        // bo.setTestCaseAnswer(testCaseAnswerList);
 
         bo.setStartTime(homework.getStartTime());
         bo.setEndTime(homework.getEndTime());
@@ -331,10 +331,13 @@ public class HomeworkService {
             Homework homework = optionalHomework.get();
             
             // Find the test case with the specified index and public flag
-            List<TestCase> testCases = testCaseDao.findByHomeworkAndTestCaseIndexAndIsPublic(homework, index, true);
+            List<TestCase> testCases = testCaseDao.findByHomework(homework);
+            List<TestCase> matchingTestCases = testCases.stream()
+                .filter(tc -> tc.getTestCaseIndex() == index && tc.isPublic())
+                .toList();
             
-            if (!testCases.isEmpty()) {
-                testCaseDao.deleteAll(testCases);
+            if (!matchingTestCases.isEmpty()) {
+                testCaseDao.deleteAll(matchingTestCases);
                 return true;
             }
         }
@@ -353,10 +356,13 @@ public class HomeworkService {
             Homework homework = optionalHomework.get();
             
             // Find the test case with the specified index and not public flag
-            List<TestCase> testCases = testCaseDao.findByHomeworkAndTestCaseIndexAndIsPublic(homework, index, false);
+            List<TestCase> testCases = testCaseDao.findByHomework(homework);
+            List<TestCase> matchingTestCases = testCases.stream()
+                .filter(tc -> tc.getTestCaseIndex() == index && !tc.isPublic())
+                .toList();
             
-            if (!testCases.isEmpty()) {
-                testCaseDao.deleteAll(testCases);
+            if (!matchingTestCases.isEmpty()) {
+                testCaseDao.deleteAll(matchingTestCases);
                 return true;
             }
         }
@@ -439,6 +445,50 @@ public class HomeworkService {
             }
         }
         return false;
+    }
+
+    /**
+     * Delete all public test cases for a homework
+     * @param homeworkName The name of the homework
+     * @return true if successful, false otherwise
+     */
+    public boolean deleteAllPublicTestCases(String homeworkName) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkName);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+            
+            // Find all test cases with isPublic=true for this homework
+            List<TestCase> testCases = testCaseDao.findByHomeworkAndIsPublic(homework, true);
+            
+            if (!testCases.isEmpty()) {
+                testCaseDao.deleteAll(testCases);
+                return true;
+            }
+            return true; // Return true even if no test cases found (nothing to delete)
+        }
+        return false; // Homework not found
+    }
+
+    /**
+     * Delete all hidden test cases for a homework
+     * @param homeworkName The name of the homework
+     * @return true if successful, false otherwise
+     */
+    public boolean deleteAllHiddenTestCases(String homeworkName) {
+        Optional<Homework> optionalHomework = homeworkDao.findByHomeworkName(homeworkName);
+        if (optionalHomework.isPresent()) {
+            Homework homework = optionalHomework.get();
+            
+            // Find all test cases with isPublic=false for this homework
+            List<TestCase> testCases = testCaseDao.findByHomeworkAndIsPublic(homework, false);
+            
+            if (!testCases.isEmpty()) {
+                testCaseDao.deleteAll(testCases);
+                return true;
+            }
+            return true; // Return true even if no test cases found (nothing to delete)
+        }
+        return false; // Homework not found
     }
 }
 

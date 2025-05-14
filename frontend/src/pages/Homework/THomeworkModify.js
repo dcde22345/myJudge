@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
 import styles from '../../styles/pages/Homework_THomeworkModify_THomeworkModify.module.css';
 import AltNavbar from '../../components/Navbar/AltNavbar';
-import { useNavigate, useLocation  } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import api from '../../services/api';
 
 const THomeworkModify = () => {
@@ -10,100 +10,15 @@ const THomeworkModify = () => {
     const [startTime, setStartTime] = useState("");
     const [endTime, setEndTime] = useState("");
     const [pdfFile, setPdfFile] = useState(null);
-    const [publicTestCases, setPublicTestCases] = useState([]);
-    const [hiddenTestCases, setHiddenTestCases] = useState([]);
-
-    const [isContext, setIsContext] = useState(true);
-
-    const readFileContent = (file) => {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = event => resolve(event.target.result);
-            reader.onerror = error => reject(error);
-            reader.readAsText(file);
-        });
-    };
-
-    const handlePublicTestCaseChange = async (index, e) => {
-        const file = e.target.files[0];
-        const content = await readFileContent(file);
-        setPublicTestCases(prev => {
-            const updated = [...prev];
-            updated[index] = { index, content };
-            return updated;
-        });
-    };
-
-    const handleHiddenTestCaseChange = async (index, e) => {
-        const file = e.target.files[0];
-        const content = await readFileContent(file);
-        setHiddenTestCases(prev => {
-            const updated = [...prev];
-            updated[index] = { index, content };
-            return updated;
-        });
-    };
-
-    const handlePublicTestCaseUpdate = (index) => {
-        if (!publicTestCases[index] || !publicTestCases[index].content) {
-            alert('請先選擇測資文件');
-            return;
-        }
-        
-        // Update public test case using the new API method that deletes first
-        api.updatePublicTestCase(homeWork, publicTestCases[index].content, index)
-            .then(success => alert(success ? '公開測資更新成功' : '公開測資更新失敗'))
-            .catch(error => alert('更新公開測資時發生錯誤: ' + error));
-    };
-
-    const handleHiddenTestCaseUpdate = (index) => {
-        if (!hiddenTestCases[index] || !hiddenTestCases[index].content) {
-            alert('請先選擇測資文件');
-            return;
-        }
-        
-        // Update hidden test case using the new API method that deletes first
-        api.updateHiddenTestCase(homeWork, hiddenTestCases[index].content, index)
-            .then(success => alert(success ? '隱藏測資更新成功' : '隱藏測資更新失敗'))
-            .catch(error => alert('更新隱藏測資時發生錯誤: ' + error));
-    };
-
-    const handleStartTimeUpdate = () => {
-        if (new Date(startTime) > new Date(endTime)) {
-            alert("開始時間不能晚於結束時間！");
-            return;
-        }
-        api.updateHomeworkStartTime(homeWork, startTime)
-            .then(success => alert(success ? 'Start time updated successfully' : 'Start time update failed'))
-            .catch(error => alert('Error updating start time: ' + error));
-    };
-
-    const handleEndTimeUpdate = () => {
-        if (new Date(startTime) > new Date(endTime)) {
-            alert("開始時間不能晚於結束時間！");
-            return;
-        }
-        api.updateHomeworkEndTime(homeWork, endTime)
-            .then(success => alert(success ? 'End time updated successfully' : 'End time update failed'))
-            .catch(error => alert('Error updating end time: ' + error));
-    };
-    // Add missing handler for PDF file change
-    const handlePdfFileChange = (e) => {
-        setPdfFile(e.target.files[0]);
-    };
-    const handlePDFUpdate = () => {
-        api.updateHomeworkPDF(homeWork, pdfFile)
-            .then(success => alert(success ? 'PDF updated successfully' : 'PDF update failed'))
-            .catch(error => alert('Error updating PDF: ' + error));
-    }
-
+    const [publicTestCaseFile, setPublicTestCaseFile] = useState(null);
+    const [hiddenTestCaseFile, setHiddenTestCaseFile] = useState(null);
+    // const [isContext, setIsContext] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-    const homeWork = location.state;
+    const homeWork = location.state?.homeworkTitle || location.state;
 
     useEffect(() => {
         if (homeWork) {
-            setHomeworkName(homeWork);
             api.getHomeworkByHomeworkName(homeWork)
                 .then(data => {
                     if (data) {
@@ -123,11 +38,9 @@ const THomeworkModify = () => {
                             return [year, month, day].join('-') + 'T' + [hour, minute].join(':');
                         }
 
+                        setHomeworkName(data.homeworkName);
                         setStartTime(formatDate(data.startTime));
                         setEndTime(formatDate(data.endTime));
-                        setPublicTestCases(data.testCase);
-                        setHiddenTestCases(data.testCaseAnswer);
-                        setIsContext(data.contestOrNot);
                     } else {
                         console.log("Failed to fetch homework data for: ", homeWork);
                     }
@@ -138,74 +51,107 @@ const THomeworkModify = () => {
         }
     }, [homeWork]);
 
-    
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!homeworkName) return alert("請輸入作業名稱！");
+        if (!startTime || !endTime) return alert("請選擇時間");
+        if (new Date(startTime) > new Date(endTime)) return alert("開始時間不能晚於結束時間！");
+
+        // Update start and end times
+        let startTimeSuccess = true;
+        let endTimeSuccess = true;
+        
+        if (startTime) {
+            startTimeSuccess = await api.updateHomeworkStartTime(homeWork, startTime);
+            if (!startTimeSuccess) alert("更新開始時間失敗");
+        }
+        
+        if (endTime) {
+            endTimeSuccess = await api.updateHomeworkEndTime(homeWork, endTime);
+            if (!endTimeSuccess) alert("更新結束時間失敗");
+        }
+
+        // Update PDF if provided
+        let pdfSuccess = true;
+        if (pdfFile) {
+            pdfSuccess = await api.updateHomeworkPDF(homeWork, pdfFile);
+            if (!pdfSuccess) alert("更新PDF失敗");
+        }
+
+        // Update test cases if provided
+        let testCasesSuccess = true;
+        
+        if (publicTestCaseFile) {
+            // First delete existing public test cases
+            const deleteSuccess = await api.deleteTestCasesByType(homeWork, true);
+            if (!deleteSuccess) {
+                alert("刪除舊的公開測資失敗");
+                testCasesSuccess = false;
+            }
+        }
+        
+        if (hiddenTestCaseFile) {
+            // First delete existing hidden test cases
+            const deleteSuccess = await api.deleteTestCasesByType(homeWork, false);
+            if (!deleteSuccess) {
+                alert("刪除舊的隱藏測資失敗");
+                testCasesSuccess = false;
+            }
+        }
+        
+        // Only upload new test cases if deletion was successful
+        if (testCasesSuccess && (publicTestCaseFile || hiddenTestCaseFile)) {
+            testCasesSuccess = await api.uploadTestCaseFiles(homeWork, publicTestCaseFile, hiddenTestCaseFile);
+            if (!testCasesSuccess) alert("更新測試案例失敗");
+        }
+
+        if (startTimeSuccess && endTimeSuccess && pdfSuccess && testCasesSuccess) {
+            alert("作業更新成功。");
+            navigate(-1);
+        } else {
+            alert("部分更新失敗，請查看錯誤訊息。");
+        }
+    };
 
     return (
         <Container className={styles.thomeworkPageContainer}>
             <AltNavbar />
             <Row>
                 <Col className="text-center">
-                    <h2 className="my-4">修改作業:</h2>
-                </Col>
-                <Col className={styles.sectionContainer}>
-                    <h2>{homeworkName}</h2>
+                    <h2 className="my-4">修改作業:{homeworkName}</h2>
                 </Col>
             </Row>
-
-            <Form className={styles.sectionContainer}>
-                {isContext === false && (
-                    <>
-                        <Form.Group className="mb-3 align-items-center" as={Row}>
-                            <Form.Label column sm={5} className="d-flex align-items-center justify-content-end">開始時間</Form.Label>
-                            <Col sm={4} className="d-flex align-items-center">
-                                <Form.Control type="datetime-local" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
-                            </Col>
-                            <Col sm={3} className="d-flex align-items-center justify-content-center">
-                                <Button className={styles.btnDetail} onClick={handleStartTimeUpdate}>更改</Button>
-                            </Col>
-                        </Form.Group>
-                        <Form.Group className="mb-3 align-items-center" as={Row}>
-                            <Form.Label column sm={5} className="d-flex align-items-center justify-content-end">結束時間</Form.Label>
-                            <Col sm={4} className="d-flex align-items-center">
-                                <Form.Control type="datetime-local" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
-                            </Col>
-                            <Col sm={3} className="d-flex align-items-center justify-content-center">
-                                <Button className={styles.btnDetail} onClick={handleEndTimeUpdate}>更改</Button>
-                            </Col>
-                        </Form.Group>
-                    </>
-                )}
-                <Form.Group className="mb-3 align-items-center" as={Row}>
-                    <Form.Label column sm={5} className="d-flex align-items-center justify-content-end">PDF匯入處</Form.Label>
-                    <Col sm={4} className="d-flex align-items-center">
-                        <Form.Control type="file" accept=".pdf" onChange={handlePdfFileChange} />
-                    </Col>
-                    <Col sm={3} className="d-flex align-items-center justify-content-center">
-                        <Button className={styles.btnDetail} onClick={handlePDFUpdate}>更改</Button>
-                    </Col>
-                </Form.Group>
-
-                {publicTestCases.map((testCase, index) => (
-                    <Form.Group key={`public-${index}`} className="mb-3 align-items-center" as={Row}>
-                        <Form.Label column sm={5} className="d-flex align-items-center justify-content-end">公開測資 {index + 1}</Form.Label>
-                        <Col>
-                            <Form.Control type="file" accept=".txt" onChange={(e) => handlePublicTestCaseChange(index, e)} />
-                        </Col>
-                        <Col>
-                            <Button className={styles.btnDetail} onClick={() => handlePublicTestCaseUpdate(index)}>更改</Button>
-                        </Col>
-                    </Form.Group>
-                ))}
-
-                {hiddenTestCases.map((testCase, index) => (
-                    <Form.Group key={`hidden-${index}`} className="mb-3 align-items-center" as={Row}>
-                        <Form.Label column sm={5} className="d-flex align-items-center justify-content-end">隱藏測資 {index + 1}</Form.Label>
-                        <Col sm={4} className="d-flex align-items-center">
-                            <Form.Control type="file" accept=".txt" onChange={(e) => handleHiddenTestCaseChange(index, e)} />
-                        </Col>
-                        <Col sm={3} className="d-flex align-items-center justify-content-center">
-                            <Button className={styles.btnDetail} onClick={() => handleHiddenTestCaseUpdate(index)}>更改</Button>
-                        </Col>
+            <Form className={`${styles.sectionContainer} p-4`} onSubmit={handleSubmit}>
+                {[{
+                    label: "作業名稱", control: (
+                        <Form.Control type="text" value={homeworkName} disabled />
+                    )
+                }, {
+                    label: "開始時間", control: (
+                        <Form.Control type="datetime-local" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+                    )
+                }, {
+                    label: "結束時間", control: (
+                        <Form.Control type="datetime-local" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+                    )
+                }, {
+                    label: "PDF匯入處", control: (
+                        <Form.Control type="file" accept=".pdf" onChange={(e) => setPdfFile(e.target.files[0])} />
+                    )
+                }, {
+                    label: "公開測資上傳 (.txt檔)", control: (
+                        <Form.Control type="file" accept=".txt" onChange={(e) => setPublicTestCaseFile(e.target.files[0])} />
+                    )
+                }, {
+                    label: "隱藏測資上傳 (.txt檔)", control: (
+                        <Form.Control type="file" accept=".txt" onChange={(e) => setHiddenTestCaseFile(e.target.files[0])} />
+                    )
+                }].map((field, index) => (
+                    <Form.Group as={Row} className="mb-3" key={index}>
+                        <Form.Label column sm={4} className="text-end fw-bold">
+                            {field.label}
+                        </Form.Label>
+                        <Col sm={8}>{field.control}</Col>
                     </Form.Group>
                 ))}
 

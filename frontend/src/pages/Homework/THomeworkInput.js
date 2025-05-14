@@ -35,12 +35,11 @@ const THomeworkInput = () => {
             endTime,
             publicTestCaseFile: null,
             hiddenTestCaseFile: null,
-            testCase: [], 
-            testCaseAnswer: [], 
+            // testCase: [], 
+            // testCaseAnswer: [], 
             average: 0.0,
             pdfUrl: "", 
-            pdf: null, 
-            contestOrNot: false
+            pdf: null
         }));
 
         try {
