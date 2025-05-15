@@ -1,13 +1,12 @@
 package com.Teddy.backend.utils;
 
 import java.security.SecureRandom;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Utility class for generating secure random passwords
+ * Utility class for generating secure random passwords for students
  */
 public class StudentPasswordGenerator {
     

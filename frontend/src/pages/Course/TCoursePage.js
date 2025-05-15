@@ -1,74 +1,61 @@
-import React from 'react';
-import { Container, Row, Col, Form, Button } from 'react-bootstrap';
+import React, { useEffect, useState } from 'react';
+import { Container, Row, Col, Button } from 'react-bootstrap';
 import AltNavbar from '../../components/Navbar/AltNavbar';
 import styles from '../../styles/pages/Course_TCoursePage_TCoursePage.module.css';
 import { useNavigate } from 'react-router-dom';
-
+import api from '../../services/api';
+import TCourseListContainer from '../../components/Course/TCourseListContainer';
 
 const TCoursePage = () => {
     const navigate = useNavigate();
+    const [courseData, setCourseData] = useState([]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const data = await api.getAllCourses();
+            if (data && Array.isArray(data)) {
+                setCourseData(data);
+            } else {
+                console.warn('API 回傳資料格式錯誤或為 null');
+            }
+        };
+    
+        fetchData();
+    }, []);
+
     return (
-        <Container className={styles.courseContainer}>
+        <Container>
             <AltNavbar />
-            <Row>
-                <Col>
-                    <Row>
-                        <Col className={styles.sectionContainer}>
-                            <h2>上傳講義</h2>
-                        </Col>
-
-                    </Row>
-                    <Row>
-                        <Col className={`${styles.sectionContainer} text-center  d-flex justify-content-center align-items-center p-0`}>
-                            <Button
-                                className={`${styles.btnDetail}`}
-                                variant="primary"
-                                onClick={() => navigate('input')}
-                            >
-                                Go
-                            </Button>
-                        </Col>
-                    </Row>
+            <Row className="position-relative mb-4">
+                <Col className="text-center">
+                    <h2 className="fw-bold">講義清單</h2>
                 </Col>
-
-                <Col>
-                    <Row>
-                        <Col className={styles.sectionContainer}>
-                            <h2>講義管理</h2>
-                        </Col>
-                    </Row>
-                    <Row>
-                        <Col className={`${styles.sectionContainer} text-center  d-flex justify-content-center align-items-center p-0`}>
-                            <Button
-                                className={`${styles.btnDetail}`}
-                                variant="primary"
-                                onClick={() => navigate('courselist')}
-                            >
-                                Go
-                            </Button>
-                        </Col>
-                    </Row>
-                </Col>
+                <Button
+                    className={`${styles.btnDetail} position-absolute end-0 me-3 w-0`}
+                    variant="primary"
+                    onClick={() => navigate('input')}
+                >
+                    Upload
+                </Button>
             </Row>
             <Row>
-                <Col className={styles.sectionContainer}>
-                    <h2>題目管理</h2>
-                </Col>
+                <div className={styles.sectionContent}>
+                    {courseData.length > 0 ? (
+                        courseData.map((course, index) => (
+                            <div key={index} className={styles.courseWrapper}>
+                                <TCourseListContainer 
+                                    fileTitle={course.coursename} 
+                                    nextRouter={`/tcourse/modify`} 
+                                />
+                            </div>
+                        ))
+                    ) : (
+                        <div className="text-center p-4 fw-bold">
+                            <p>暫無講義資料</p>
+                        </div>
+                    )}
+                </div>
             </Row>
-            <Row>
-                <Col className={`${styles.sectionContainer} text-center  d-flex justify-content-center align-items-center p-0`}>
-                    <Button
-                        className={`${styles.btnDetail}`}
-                        variant="primary"
-                        onClick={() => navigate('list')}
-                    >
-                        Go
-                    </Button>
-                </Col>
-            </Row>
-
-
-
         </Container>
     );
 };

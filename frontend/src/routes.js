@@ -24,6 +24,8 @@ import TSettingPage from './pages/Setting/TSettingPage';
 import FunctionPage  from './pages/Function/FunctionPage';
 import TFunctionPage from './pages/Function/TFunctionPage';
 
+import AddStudentPage from './pages/AddStudentPage/AddStudentPage';
+
 import ProtectedRoute from './components/Auth/ProtectedRoute';
 import LeaderBoardHomework from './pages/LeaderBoard/LeaderBoardHomework';
 import DayEvents from './pages/Calendar/DayEvents';
@@ -75,6 +77,9 @@ export const routes = (
             <Route path="courselist" element={<TCourseCourseList />} />
             <Route path="modify" element={<TCourseModify />} />
             <Route path="add-course-student" element={<TCoursePage />} />
+        </Route>
+        <Route path="/tadd-student-list" element={<ProtectedRoute />}>
+            <Route index element={<AddStudentPage />} />
         </Route>
 
         <Route path="/leaderBoardHomework" element={<ProtectedRoute />}>

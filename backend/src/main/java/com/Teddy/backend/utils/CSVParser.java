@@ -96,7 +96,7 @@ public class CSVParser {
                     student.setName(values[nameIndex].trim());
                     
                     // Generate a random password
-                    student.setPassword(PasswordGenerator.generatePassword());
+                    student.setPassword(StudentPasswordGenerator.generatePassword());
                     
                     // Set color if available
                     if (colorIndex != -1 && colorIndex < values.length) {
