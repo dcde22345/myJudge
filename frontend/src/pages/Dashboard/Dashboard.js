@@ -60,17 +60,23 @@ const Dashboard = () => {
                     <h2>Hi, {studentName} 你回來了</h2>
                 </Col>
             </Row>
+            
+            <Row>
+                <Col>
+                    <h2>你還沒完成的作業</h2>
+                </Col>
+            </Row>
+            
             <Row>
                 <Col className="section-container">
-                    <h2>你還沒完成的作業</h2>
                     <div className="section-content">
                         {currentHomeworks.map((homework) => {
-                            const formattedEndTime = formatDateTime(new Date(homework.endTime));
                             return (
-                                <div className="mt-3 mb-3" key={homework.homeworkName}>
+                                <div className="mt-3 mb-3 homework-wrapper" key={homework.homeworkName}>
                                     <HomeworkContainer
                                         homeworkTitle={homework.homeworkName}
-                                        dueDate={formattedEndTime}
+                                        startDate={new Date(homework.startTime)}
+                                        dueDate={new Date(homework.endTime)}
                                     />
                                 </div>
                             )

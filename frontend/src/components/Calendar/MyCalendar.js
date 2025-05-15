@@ -16,24 +16,65 @@ const MyCalendar = () => {
     useEffect(() => {
         async function fetchEvents() {
             try {
-                const response = await api.getCalendar();
-                const formattedEvents = response.map(event => ({
-                    id: event.id,
-                    title: event.title,
-                    start: event.startTime,
-                    end: event.endTime,
-                    backgroundColor: event.homework ? '#4CAF50' : '#2196F3',
-                    borderColor: event.homework ? '#388E3C' : '#1976D2',
-                    textColor: '#FFFFFF',
-                    extendedProps: {
-                        homework: event.homework
+                // 1. 嘗試直接從所有作業數據建立日曆事件
+                const homeworkData = await api.getHomeworkData();
+                console.log('作業數據:', homeworkData);
+                
+                if (homeworkData && homeworkData.length > 0) {
+                    const calendarEvents = homeworkData.map(homework => {
+                        const startTime = new Date(homework.startTime);
+                        const endTime = new Date(homework.endTime);
+                        
+                        return {
+                            id: `hw-${homework.homeworkName}`,
+                            title: homework.homeworkName,
+                            start: startTime,
+                            end: endTime,
+                            allDay: false,
+                            backgroundColor: '#4CAF50',
+                            borderColor: '#388E3C',
+                            textColor: '#FFFFFF',
+                            extendedProps: {
+                                homework: true
+                            }
+                        };
+                    });
+                    
+                    console.log('從作業數據創建的日曆事件:', calendarEvents);
+                    setEvents(calendarEvents);
+                } else {
+                    console.warn('沒有找到作業數據');
+                    
+                    // 2. 如果作業數據未獲取到，嘗試使用日曆 API
+                    const calendarResponse = await api.getCalendar();
+                    console.log('日曆 API 響應:', calendarResponse);
+                    
+                    if (calendarResponse && calendarResponse.length > 0) {
+                        const formattedEvents = calendarResponse.map(event => ({
+                            id: event.id || `event-${Math.random().toString(36).substr(2, 9)}`,
+                            title: event.title,
+                            start: new Date(event.startTime),
+                            end: new Date(event.endTime),
+                            allDay: false,
+                            backgroundColor: event.isHomework ? '#4CAF50' : '#2196F3',
+                            borderColor: event.isHomework ? '#388E3C' : '#1976D2',
+                            textColor: '#FFFFFF',
+                            extendedProps: {
+                                homework: event.isHomework
+                            }
+                        }));
+                        
+                        console.log('從日曆 API 創建的事件:', formattedEvents);
+                        setEvents(formattedEvents);
+                    } else {
+                        console.warn('日曆 API 沒有返回數據');
                     }
-                }));
-                setEvents(formattedEvents);
+                }
             } catch (error) {
-                console.error('Failed to fetch events:', error);
+                console.error('獲取日曆事件失敗:', error);
             }
         }
+        
         fetchEvents();
     }, []);
 
@@ -83,6 +124,9 @@ const MyCalendar = () => {
                     minute: '2-digit',
                     hour12: false
                 }}
+                displayEventTime={true}
+                displayEventEnd={true}
+                eventDisplay="block"
                 dayMaxEvents={true}
                 nowIndicator={true}
                 weekNumbers={true}

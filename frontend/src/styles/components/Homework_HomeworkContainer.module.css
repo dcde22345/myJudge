@@ -28,39 +28,44 @@
 /* Status styles */
 .statusText {
     font-weight: bold;
+    font-size: 1.3rem;
 }
 
 .statusUnknown {
     color: black;
     font-weight: bold;
+    font-size: 1.3rem;
 }
 
 .statusNotStarted {
     color: gray;
     font-weight: bold;
+    font-size: 1.3rem;
 }
 
 .statusInProgress {
     color: green;
     font-weight: bold;
+    font-size: 1.3rem;
 }
 
 .statusExpired {
     color: red;
     font-weight: bold;
+    font-size: 1.3rem;
 }
 
 /* Score styles */
 .scoreHigh {
     color: #198754;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 1.3rem;
 }
 
 .scoreLow {
     color: #dc3545;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 1.3rem;
 }
 
 /* Homework title styles */
@@ -68,4 +73,22 @@
     margin: 0;
     word-break: break-word;
     white-space: normal;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+/* 調整容器大小 */
+.customContainer {
+    min-height: 150px;
+    width: 200%;
+    transform: scale(0.9); /* 縮小以避免溢出 */
+    transform-origin: center center;
+    font-size: 1.3rem; /* 增加基本字體大小 */
+}
+
+/* 按鈕樣式 */
+.actionButton {
+    font-size: 1.2rem;
+    padding: 0.5rem 1.2rem;
+    min-width: 100px;
 }

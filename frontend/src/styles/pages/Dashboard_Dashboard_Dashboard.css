@@ -29,3 +29,19 @@
     margin-bottom: 1rem;
 }
 
+.homework-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.section-container {
+    width: 100%;
+}
+
+.section-content {
+    width: 80%;
+}
+

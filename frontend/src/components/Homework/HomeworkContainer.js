@@ -32,19 +32,19 @@ const HomeworkContainer = ({ homeworkTitle, startDate, dueDate, score, showScore
 
 
     return (
-        <Container className="p-4 my-3 border rounded shadow-sm bg-white">
+        <Container className={`p-4 my-3 border rounded shadow-sm bg-white ${styles.customContainer}`}>
             <Row className="align-items-center">
                 {/* 左側資訊區：起始日、截止日、狀態 */}
                 <Col md={3} className="d-flex flex-column justify-content-end">
-                    <div className="d-flex gap-2 mb-1">
+                    <div className="d-flex gap-3 mb-2">
                         <span className="fw-bold">起始日:</span>
                         <span>{formatDate(startDate)}</span>
                     </div>
-                    <div className="d-flex gap-2 mb-1">
+                    <div className="d-flex gap-3 mb-2">
                         <span className="fw-bold">截止日:</span>
                         <span>{formatDate(dueDate)}</span>
                     </div>
-                    <div className="d-flex gap-2">
+                    <div className="d-flex gap-3">
                         <span className="fw-bold">狀態:</span>
                         <span className={statusClass}>{status}</span>
                     </div>
@@ -67,10 +67,11 @@ const HomeworkContainer = ({ homeworkTitle, startDate, dueDate, score, showScore
 
                 {/* 右側按鈕區 */}
                 <Col md={3} className="d-flex justify-content-end align-items-center">
-                    <div className="d-flex gap-2">
+                    <div className="d-flex gap-3">
                         <Button
                             variant="secondary"
                             onClick={() => navigate('/leaderBoardHomework', { state: { homeworkTitle } })}
+                            className={styles.actionButton}
                         >
                             Rank
                         </Button>
@@ -78,6 +79,7 @@ const HomeworkContainer = ({ homeworkTitle, startDate, dueDate, score, showScore
                         <Button
                             variant="primary"
                             onClick={() => navigate('/problem', { state: { homeworkTitle } })}
+                            className={styles.actionButton}
                         >
                             Go
                         </Button>
