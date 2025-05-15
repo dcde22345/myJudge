@@ -47,7 +47,7 @@ const THomeworkPage = () => {
                 </Button>
             </Row>
             <Row>
-                <div className={styles.sectionContent}>
+                <div className={`${styles.sectionContent} bg-primary`}>
                     {homeworkData.length > 0 ? (
                         homeworkData
                             .sort((a, b) => {

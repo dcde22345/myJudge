@@ -1,0 +1,24 @@
+.bg-primary{
+    background-color: #32619F!important;
+}
+
+.btn-primary{
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #32619F;
+    --bs-btn-border-color: #32619F;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #214F82;
+    --bs-btn-hover-border-color: #214F82;
+    --bs-btn-focus-shadow-rgb: 49, 132, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #214F82;
+    --bs-btn-active-border-color: #214F82;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #32619F;
+    --bs-btn-disabled-border-color: #32619F;
+}
+
+h1{
+    color: #32619F;
+}

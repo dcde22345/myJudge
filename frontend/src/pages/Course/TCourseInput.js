@@ -19,12 +19,42 @@ const TCourseInput = () => {
 
 
     const submitCourse = async () => {
-        const result = await api.addCourse(courseName, pdfFile);
-        if (result) {
-            alert('Course submitted successfully');
-            navigate('/tcourse');
-        } else {
-            alert('Failed to submit course');
+        if (!courseName) {
+            alert("請輸入講義名稱！");
+            return;
+        }
+        if (!pdfFile) {
+            alert("請選擇PDF文件！");
+            return;
+        }
+
+        // 使用FormData來準備上傳數據
+        let formData = new FormData();
+        formData.append("pdfFile", pdfFile);
+        
+        // 現在使用與作業上傳相同的API，但設置isHomework=false
+        formData.append("homework", JSON.stringify({
+            homeworkName: courseName, 
+            startTime: new Date().toISOString(), 
+            endTime: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(), // 默認一年有效期
+            publicTestCaseFile: null,
+            hiddenTestCaseFile: null,
+            average: 0.0,
+            pdfUrl: "", 
+            pdf: null,
+            isHomework: false // 這表示這是講義材料，不是作業
+        }));
+
+        try {
+            const success = await api.uploadHomework(formData);
+            if (success) {
+                alert("講義上傳成功。");
+                navigate('/tcourse');
+            } else {
+                alert("講義上傳失敗，請重試。");
+            }
+        } catch (error) {
+            alert(`講義上傳失敗，錯誤: ${error.message}`);
         }
     };
 
