@@ -3,13 +3,19 @@ package com.Teddy.backend.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.Teddy.backend.dao.StudentDao;
 import com.Teddy.backend.entity.Student;
 import com.Teddy.backend.model.StudentBO;
+import com.Teddy.backend.utils.CSVParser;
+import com.Teddy.backend.utils.StudentPasswordGenerator;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -99,6 +105,82 @@ public class StudentService {
         List<Student> students = new ArrayList<>();
         studentsIterable.forEach(students::add);
         return students;
+    }
+    
+    /**
+     * Import students from CSV file with auto-generated passwords
+     * 
+     * @param file CSV file containing student data
+     * @return Map containing import results
+     * @throws IOException If there's an error reading the file
+     */
+    public Map<String, Object> importStudentsFromCSV(MultipartFile file) throws IOException {
+        Map<String, Object> result = new HashMap<>();
+        
+        try {
+            // Parse CSV file to get student records with auto-generated passwords
+            Map<String, Object> parseResult = CSVParser.parseStudentCSV(file);
+            
+            @SuppressWarnings("unchecked")
+            List<Student> studentsToImport = (List<Student>) parseResult.get("students");
+            List<String> errorMessages = (List<String>) parseResult.get("errorMessages");
+            int parsedCount = (int) parseResult.get("importedCount");
+            
+            if (studentsToImport.isEmpty()) {
+                result.put("importedCount", 0);
+                result.put("message", "No valid student records found in CSV");
+                return result;
+            }
+            
+            int successCount = 0;
+            List<Map<String, String>> importedStudents = new ArrayList<>();
+            
+            // Process each student
+            for (Student student : studentsToImport) {
+                try {
+                    // Check if student with this ID already exists
+                    Optional<Student> existingStudent = studentDao.findById(student.getId());
+                    String originalPassword = student.getPassword();
+                    
+                    // Encrypt password before saving
+                    student.setPassword(bCryptPasswordEncoder.encode(student.getPassword()));
+                    
+                    // Save the student entity
+                    studentDao.save(student);
+                    successCount++;
+                    
+                    // Add to imported students list with plaintext password for display
+                    Map<String, String> studentInfo = new HashMap<>();
+                    studentInfo.put("id", student.getId().toString());
+                    studentInfo.put("name", student.getName());
+                    studentInfo.put("password", originalPassword);
+                    importedStudents.add(studentInfo);
+                    
+                } catch (Exception e) {
+                    errorMessages.add("Error importing student ID " + student.getId() + ": " + e.getMessage());
+                }
+            }
+            
+            // Build the result
+            result.put("importedCount", successCount);
+            result.put("totalParsed", parsedCount);
+            result.put("students", importedStudents);
+            
+            // Build the message
+            StringBuilder message = new StringBuilder("Successfully imported " + successCount + " students");
+            if (!errorMessages.isEmpty()) {
+                result.put("errors", errorMessages);
+                message.append(". There were ").append(errorMessages.size()).append(" errors.");
+            }
+            
+            result.put("message", message.toString());
+            
+        } catch (IllegalArgumentException e) {
+            result.put("importedCount", 0);
+            result.put("message", e.getMessage());
+        }
+        
+        return result;
     }
 
 }

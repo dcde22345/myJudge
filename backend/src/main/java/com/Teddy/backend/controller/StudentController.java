@@ -7,8 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 @CrossOrigin(origins = "http://localhost:3000")
 @RestController
@@ -69,5 +72,45 @@ public class StudentController {
     public ResponseEntity<List<Student>> getAllStudents() {
         List<Student> students = studentService.getAllStudents();
         return new ResponseEntity<>(students, HttpStatus.OK);
+    }
+    
+    /**
+     * Import students from a CSV file
+     * 
+     * @param file The CSV file containing student data (id, name)
+     * @return ResponseEntity with import results
+     */
+    @PostMapping("/import")
+    public ResponseEntity<?> importStudentsFromCSV(@RequestParam("file") MultipartFile file) {
+        try {
+            if (file.isEmpty()) {
+                return new ResponseEntity<>(
+                    Map.of("importedCount", 0, "message", "CSV file is empty"), 
+                    HttpStatus.BAD_REQUEST);
+            }
+            
+            String contentType = file.getContentType();
+            String filename = file.getOriginalFilename();
+            
+            // Check if it's a CSV file
+            if ((contentType != null && !contentType.equals("text/csv") && !contentType.equals("application/vnd.ms-excel")) 
+                    && (filename != null && !filename.toLowerCase().endsWith(".csv"))) {
+                return new ResponseEntity<>(
+                    Map.of("importedCount", 0, "message", "File must be a CSV"), 
+                    HttpStatus.BAD_REQUEST);
+            }
+            
+            Map<String, Object> response = studentService.importStudentsFromCSV(file);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+            
+        } catch (IOException e) {
+            return new ResponseEntity<>(
+                Map.of("importedCount", 0, "message", "Error reading CSV file: " + e.getMessage()), 
+                HttpStatus.INTERNAL_SERVER_ERROR);
+        } catch (Exception e) {
+            return new ResponseEntity<>(
+                Map.of("importedCount", 0, "message", "Error importing students: " + e.getMessage()), 
+                HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 }
