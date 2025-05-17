@@ -102,10 +102,9 @@ const AddStudentPage = () => {
   return (
     <Container>
       <AltNavbar />
-      
-      <Container className="add-student-list-container">
-        <Row className="justify-content-center">
-          <Col md={8}>
+      <Container className="my-4 p-0">
+        <Row>
+          <Col md={12}>
             <Card className="shadow-sm">
               <Card.Header as="h4" className="text-center bg-primary text-white">
                 Import Students from CSV
@@ -159,7 +158,7 @@ const AddStudentPage = () => {
                     </div>
                   )}
                   
-                  <div className="d-flex justify-content-between">
+                  <div className="d-flex justify-content-between gap-3">
                     <Button 
                       variant="secondary" 
                       onClick={() => navigate('/tdashboard')}
