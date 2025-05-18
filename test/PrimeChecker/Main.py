@@ -1,7 +1,7 @@
 import math
 
 def prime_checker():
-    number = int(input("Enter a number: "))
+    number = int(input()) # 拿掉 "Enter Input:"
 
     if number <= 1:
         print("NO")
