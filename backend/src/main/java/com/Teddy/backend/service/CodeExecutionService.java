@@ -1,7 +1,6 @@
 package com.Teddy.backend.service;
 
 import com.Teddy.backend.dao.*;
-import com.Teddy.backend.entity.Student;
 import com.Teddy.backend.entity.StudentHomeworkBox;
 import com.Teddy.backend.model.JavaCodeExecutor;
 import com.Teddy.backend.model.PythonCodeExecutor;
@@ -12,7 +11,6 @@ import com.Teddy.backend.model.ExecuteCodeRequest;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CodeExecutionService {
@@ -27,9 +25,6 @@ public class CodeExecutionService {
 
     @Autowired
     private StudentHomeworkBoxDao studentHomeworkBoxDao;
-
-    @Autowired
-    private StudentDao studentDao;
 
     @Autowired
     private LeaderBoardHomeworkService leaderBoardHomeworkService;

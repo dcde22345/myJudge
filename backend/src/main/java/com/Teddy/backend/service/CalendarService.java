@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class CalendarService {
@@ -21,14 +20,14 @@ public class CalendarService {
         List<Homework> homeworks =  homeworkDao.findAll();
         for(int i=0; i<homeworks.size(); i++){
             Homework cur = homeworks.get(i);
-            if(cur.isHomework()){
-                CalendarBo item = new CalendarBo();
-                item.setTitle(cur.getHomeworkName());
-                item.setStartTime(cur.getStartTime());
-                item.setEndTime(cur.getEndTime());
-                item.setHomework(true);
-                ret.add(item);
-            }
+
+            CalendarBo item = new CalendarBo();
+            item.setTitle(cur.getHomeworkName());
+            item.setStartTime(cur.getStartTime());
+            item.setEndTime(cur.getEndTime());
+
+            ret.add(item);
+            
         }
 
         return ret;

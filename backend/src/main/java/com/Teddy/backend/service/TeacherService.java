@@ -34,7 +34,6 @@ public class TeacherService {
         Teacher teacher = new Teacher();
         teacher.setId(teacherbo.getId());
         teacher.setPassword(teacherbo.getPassword());
-        teacher.setColor(teacherbo.getColor());
         teacher.setName(teacherbo.getName());
         teacherDao.save(teacher);
     }
@@ -63,10 +62,6 @@ public class TeacherService {
             // 更新其他信息
             if (teacherbo.getName() != null && !teacherbo.getName().isEmpty()) {
                 teacher.setName(teacherbo.getName());
-            }
-            
-            if (teacherbo.getColor() != null) {
-                teacher.setColor(teacherbo.getColor());
             }
             
             teacherDao.save(teacher);

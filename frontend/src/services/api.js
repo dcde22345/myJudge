@@ -7,14 +7,7 @@ const api = axios.create({
     }
 });
 
-api.authenticateTeacher = async function (id, password) {
-    try {
-        const requestData = { 
-            id: id, 
-            password: password,
-            name: null,
-            color: null
-        };
+api.authenticateTeacher = async function (id, password) {    try {        const requestData = {             id: id,             password: password,            name: null        };
         
         console.log("Sending request data:", requestData);
         const response = await this.post('/teacher/login', requestData, {
@@ -243,9 +236,9 @@ api.updateHomeworkPDF = async function (homeworkName, pdfFile) {
     }
 };
 
-api.updateTeacher = async function (id, oldPassword, newPassword, color, name) {
+api.updateTeacher = async function (id, oldPassword, newPassword, name) {
     try {
-        const response = await this.put('/teacher/update', { id, oldPassword, newPassword, color, name }, {
+        const response = await this.put('/teacher/update', { id, oldPassword, newPassword, name }, {
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -279,19 +272,13 @@ api.getTeacherNameById = async function (id) {
     }
 };
 
-api.authenticateStudent = async function (id, password) {
+api.authenticateStudent = async function (id, password) {           
     try {
-        // 將id轉換為數字
-        const numericId = Number(id);
-        
-        // 創建與教師登入類似的請求數據
         const requestData = { 
-            id: numericId, 
+            id: id, 
             password: password,
-            name: null,
-            color: null
-        };
-        
+            name: null
+        };    
         console.log("發送學生登入請求數據:", requestData);
         console.log("請求URL: /student/login");
         
@@ -371,13 +358,7 @@ api.getStudentNameById = async function (id) {
     }
 };
 
-api.updateStudent = async function (id, oldPassword, newPassword, color, name) {
-    try {
-        const response = await this.put('/student/update', { id, oldPassword, newPassword, color, name }, {
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
+api.updateStudent = async function (id, oldPassword, newPassword, name) {    try {        const response = await this.put('/student/update', { id, oldPassword, newPassword, name }, {            headers: {                'Content-Type': 'application/json'            }        });
 
         if (response.status === 200) {
             return true;

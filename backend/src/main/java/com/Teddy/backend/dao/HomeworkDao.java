@@ -18,7 +18,7 @@ import java.util.List;
  * @author Your Name
  */
 @Repository
-public interface HomeworkDao extends CrudRepository<Homework, Long>{
+public interface HomeworkDao extends CrudRepository<Homework, String>{
 
     /**
      * This method finds a Homework by its name.

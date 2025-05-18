@@ -1,15 +1,9 @@
 package com.Teddy.backend.service;
 import com.Teddy.backend.dao.CourseDao;
 import com.Teddy.backend.entity.Course;
-import com.Teddy.backend.entity.Homework;
 import com.Teddy.backend.model.CourseBO;
-import com.Teddy.backend.model.HomeworkBO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import com.Teddy.backend.dao.CourseDao;
-import com.Teddy.backend.entity.Course;
-import com.Teddy.backend.model.CourseBO;
 
 import java.util.ArrayList;
 import java.util.List;

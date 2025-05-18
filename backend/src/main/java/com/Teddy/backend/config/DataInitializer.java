@@ -59,7 +59,6 @@ public class DataInitializer {
             student.setId(1234L);  // 使用您測試時的ID
             student.setName("測試學生");
             student.setPassword(passwordEncoder.encode("1234"));  // 使用您測試時的密碼
-            student.setColor("blue");
             
             studentDao.save(student);
             System.out.println("已創建測試學生帳號: ID=1234, 密碼=1234");
@@ -69,7 +68,6 @@ public class DataInitializer {
             teacher.setId("0000");  // 將長整型 5678L 改為字符串 "5678"
             teacher.setName("測試教師");
             teacher.setPassword(passwordEncoder.encode("0000"));
-            teacher.setColor("green");
             
             teacherDao.save(teacher);
             System.out.println("已創建測試教師帳號: ID=5678, 密碼=5678");

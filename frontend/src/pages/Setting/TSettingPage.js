@@ -10,7 +10,6 @@ import api from '../../services/api';
 const TSettingPage = () => {
     const navigate = useNavigate();
     const [name, setName] = useState('');
-    const [color, setColor] = useState('White');
     const [oldPassword, setOldPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
@@ -53,7 +52,7 @@ const TSettingPage = () => {
             return;
         }
 
-        const success = await api.updateTeacher(id, oldPassword, newPassword, color, name);
+        const success = await api.updateTeacher(id, oldPassword, newPassword, name);
         if (success) {
             window.alert('教師資料更新成功！');
             navigate(-1);

@@ -10,7 +10,7 @@ import jakarta.persistence.*;
  * Author: Your Name
  *
  * This class represents the entity for a Teacher.
- * It contains fields for the teacher's id, name, password, and color.
+ * It contains fields for the teacher's id, name, and password.
  *
  * @author Your Name
  */
@@ -36,12 +36,6 @@ public class Teacher {
      */
     private String password;
 
-    /**
-     * This represents the teacher's preferred color.
-     * It could be used for UI customization or categorization purposes.
-     */
-    private String color;
-
     public String getId() {
         return id;
     }
@@ -64,13 +58,5 @@ public class Teacher {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getColor() {
-        return color;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
     }
 }

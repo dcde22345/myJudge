@@ -85,7 +85,11 @@ const MyCalendar = () => {
         const endTime = new Date(event.end);
 
         if (role === "teacher") {
-            navigate('/tcourse/list');
+            if (event.extendedProps.homework) {
+                navigate('/thomework/modify', { state: { homeworkTitle: event.title } });
+            } else {
+                navigate('/tcourse/list');
+            }
             return;
         }
 

@@ -130,8 +130,8 @@ const TCourseModify = () => {
                         // Then in your api call
                         setStartTime(formatDate(data.startTime));
                         setEndTime(formatDate(data.endTime));
-                        setTestCases(data.testCase);
-                        setTestCaseAnswers(data.testCaseAnswer);
+                        setTestCases(Array.isArray(data.testCase) ? data.testCase : []);
+                        setTestCaseAnswers(Array.isArray(data.testCaseAnswer) ? data.testCaseAnswer : []);
                         setIsContext(data.contestOrNot);
 
                         console.log("Hi" + data.contestOrNot)
@@ -206,9 +206,9 @@ const TCourseModify = () => {
                             <Button variant="primary" type="button" onClick={handlePDFUpdate}>更改</Button>
                         </Col>
                     </Form.Group>
-                    {testCases.map((testCase, index) => (
-                        <>
-                            <Form.Group key={index} className="mb-3" controlId={`formTestDataUpload${index}`} as={Row}>
+                    {(testCases || []).map((testCase, index) => (
+                        <React.Fragment key={index}>
+                            <Form.Group className="mb-3" controlId={`formTestDataUpload${index}`} as={Row}>
                                 <Form.Label column sm={5}>
                                     隱藏測資 {index + 1}
                                 </Form.Label>
@@ -220,7 +220,7 @@ const TCourseModify = () => {
                                 </Col>
                             </Form.Group>
 
-                            <Form.Group key={index} className="mb-3" controlId={`formTestAnswerUpload${index}`} as={Row}>
+                            <Form.Group className="mb-3" controlId={`formTestAnswerUpload${index}`} as={Row}>
                                 <Form.Label column sm={5}>
                                     隱藏測資答案 {index + 1}
                                 </Form.Label>
@@ -231,7 +231,7 @@ const TCourseModify = () => {
                                     <Button variant="primary" type="button" onClick={() => handleTestCaseAnswerUpdate(index)}>更改</Button>
                                 </Col>
                             </Form.Group>
-                        </>
+                        </React.Fragment>
                     ))}
 
 

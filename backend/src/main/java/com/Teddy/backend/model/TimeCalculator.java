@@ -1,8 +1,6 @@
 package com.Teddy.backend.model;
-import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import java.util.Date;
-import java.text.SimpleDateFormat;
 
 public class TimeCalculator {
 
@@ -12,7 +10,6 @@ public class TimeCalculator {
 
     public boolean endtime_in_zone(Date endtime)
     {
-        SimpleDateFormat sdf = new  SimpleDateFormat("MM/DD/YYYY,HR:MIN",  Locale.ENGLISH);
         Date firstdate =new Date();
         Date seconddate = endtime;
         long diff =seconddate.getTime()-firstdate.getTime();
@@ -23,7 +20,6 @@ public class TimeCalculator {
     }
     public boolean starttime_in_zone(Date starttime)
     {
-        SimpleDateFormat sdf = new  SimpleDateFormat("MM/DD/YYYY,HR:MIN",  Locale.ENGLISH);
         Date firstdate =starttime;
         Date seconddate = new Date();
         long diff =seconddate.getTime()-firstdate.getTime();

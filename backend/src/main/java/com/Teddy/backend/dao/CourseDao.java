@@ -1,6 +1,5 @@
 package com.Teddy.backend.dao;
 
-import com.Teddy.backend.entity.Homework;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import com.Teddy.backend.entity.Course;
@@ -18,7 +17,7 @@ import java.util.Optional;
  * @author Your Name
  */
 @Repository
-public interface CourseDao extends CrudRepository<Course, Long>{
+public interface CourseDao extends CrudRepository<Course, String>{
 
     /**
      * This method finds a Course by its name.

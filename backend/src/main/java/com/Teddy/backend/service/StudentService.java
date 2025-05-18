@@ -1,6 +1,5 @@
 package com.Teddy.backend.service;
 
-import com.Teddy.backend.model.ValidContributor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,9 +17,6 @@ public class StudentService {
 
     @Autowired
     private StudentDao studentDao;
-
-    @Autowired
-    private ValidContributor validContributor;
 
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
@@ -88,10 +84,6 @@ public class StudentService {
             // 更新其他信息
             if (studentbo.getName() != null && !studentbo.getName().isEmpty()) {
                 student.setName(studentbo.getName());
-            }
-            
-            if (studentbo.getColor() != null) {
-                student.setColor(studentbo.getColor());
             }
             
             studentDao.save(student);
