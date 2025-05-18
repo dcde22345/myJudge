@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../../components/Auth/AuthContext';
 import { Container, Row, Col, Form, Button, Card } from 'react-bootstrap';
 import AltNavbar from '../../components/Navbar/AltNavbar';
@@ -16,24 +16,39 @@ const SettingPage = () => {
     const [passwordError, setPasswordError] = useState('');
     const { id } = useContext(AuthContext);
 
-    const validatePasswords = () => {
+    // 使用useEffect監測新密碼和確認密碼的變化，並即時驗證
+    useEffect(() => {
+        // 僅當兩個欄位都有值時才進行比對
+        if (newPassword && confirmPassword) {
+            if (newPassword !== confirmPassword) {
+                setPasswordError('新密碼與確認密碼不一致');
+            } else {
+                setPasswordError('');
+            }
+        } else {
+            // 如果有一個欄位為空，清除錯誤訊息
+            setPasswordError('');
+        }
+    }, [newPassword, confirmPassword]); // 當任一密碼變更時觸發
+
+    const validateBeforeSubmit = () => {
+        // 如果新密碼與確認密碼不一致
         if (newPassword && confirmPassword && newPassword !== confirmPassword) {
             setPasswordError('新密碼與確認密碼不一致');
             return false;
         }
-        setPasswordError('');
+        
+        // 如果設置了新密碼，則必須提供舊密碼
+        if (newPassword && !oldPassword) {
+            setPasswordError('修改密碼時必須提供舊密碼');
+            return false;
+        }
+        
         return true;
     };
 
     const handleSubmit = async () => {
-        // 验证新密码与确认密码是否一致
-        if (!validatePasswords()) {
-            return;
-        }
-
-        // 如果设置了新密码，则必须提供旧密码
-        if (newPassword && !oldPassword) {
-            setPasswordError('修改密碼時必須提供舊密碼');
+        if (!validateBeforeSubmit()) {
             return;
         }
 
@@ -81,10 +96,7 @@ const SettingPage = () => {
                             <Form.Control 
                                 type="password" 
                                 value={newPassword} 
-                                onChange={(e) => {
-                                    setNewPassword(e.target.value);
-                                    if (confirmPassword) validatePasswords();
-                                }} 
+                                onChange={(e) => setNewPassword(e.target.value)} 
                                 placeholder="請輸入新密碼"
                             />
                         </Form.Group>
@@ -94,10 +106,7 @@ const SettingPage = () => {
                             <Form.Control 
                                 type="password" 
                                 value={confirmPassword} 
-                                onChange={(e) => {
-                                    setConfirmPassword(e.target.value);
-                                    if (newPassword) validatePasswords();
-                                }} 
+                                onChange={(e) => setConfirmPassword(e.target.value)} 
                                 placeholder="請再次輸入新密碼"
                             />
                         </Form.Group>
