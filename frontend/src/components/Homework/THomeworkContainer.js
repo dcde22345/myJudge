@@ -30,6 +30,22 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
         statusClass = styles.statusExpired;
     }
 
+    // PDF下載功能
+    const downloadPDF = async (hwTitle) => {
+        try {
+            const response = await api.get(`/homework/${hwTitle}/pdf`, { responseType: 'blob' });
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `${hwTitle}.pdf`);
+            document.body.appendChild(link);
+            link.click();
+        } catch (error) {
+            console.error("PDF下載失敗:", error);
+            alert("PDF下載失敗，請稍後再試。");
+        }
+    };
+
     return (
         <Container className="p-4 my-3 border rounded shadow-sm bg-white">
             <Row className="align-items-center">
@@ -59,6 +75,12 @@ const THomeworkContainer = ({ homeworkTitle, startDate, dueDate }) => {
                 {/* 右側按鈕區 */}
                 <Col md={3} className="d-flex justify-content-end align-items-center">
                     <div className="d-flex gap-2">
+                        <Button
+                            variant="info"
+                            onClick={() => downloadPDF(homeworkTitle)}
+                        >
+                            PDF
+                        </Button>
                         <Button
                             variant="secondary"
                             onClick={() => navigate('/leaderBoardHomework', { state: { homeworkTitle } })}
