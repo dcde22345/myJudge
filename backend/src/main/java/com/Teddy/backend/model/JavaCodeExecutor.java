@@ -57,12 +57,12 @@ public class JavaCodeExecutor {
                     if (actualOutput.equals(expectedOutput)) {
                         totalScore += scorePerCase;
                         results.set(testCaseNumber - 1, scorePerCase);
-                        resultOutput.append("Test case ").append(testCaseNumber).append(": AC\n");
+                        // resultOutput.append("Test case ").append(testCaseNumber).append(": AC\n");
                     } else {
                         results.set(testCaseNumber - 1, 0.0);
-                        resultOutput.append("Test case ").append(testCaseNumber).append(", WA\n");
                         // For public test cases, provide more details
                         if (isPublic) {
+                            resultOutput.append("Test case ").append(testCaseNumber).append(", WA\n");
                             resultOutput.append("輸入: ").append(input).append("\n");
                             resultOutput.append("期望輸出: ").append(expectedOutput).append("\n");
                             resultOutput.append("實際輸出: ").append(actualOutput).append("\n\n");

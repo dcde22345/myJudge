@@ -73,18 +73,18 @@ public class PythonCodeExecutor {
                     System.out.println("actual value:");
                     System.out.println(actual);
                     
-                    String testCaseType = isPublic ? "公開測資" : "隱藏測資";
+                    // String testCaseType = isPublic ? "公開測資" : "隱藏測資";
                     
                     if (actual.equals(expected)) {
                         results.add(scorePerCase);
                         totalScore += scorePerCase;
-                        outputLog.append("Test case ").append(i + 1).append(" (").append(testCaseType).append("): AC\n");
+                        // outputLog.append("Test case ").append(i + 1).append(" (").append(testCaseType).append("): AC\n");
                     } else {
                         results.add(0.0);
-                        outputLog.append("Test case ").append(i + 1).append(" (").append(testCaseType).append("): WA\n");
-                        
+                        // outputLog.append("Test case ").append(i + 1).append(" (").append(testCaseType).append("): WA\n");
                         // For public test cases, provide more details
                         if (isPublic) {
+                            outputLog.append("Test case ").append(i+1).append(", WA\n");
                             outputLog.append("輸入: ").append(inputData).append("\n");
                             outputLog.append("期望輸出: ").append(expected).append("\n");
                             outputLog.append("實際輸出: ").append(actual).append("\n\n");
@@ -101,7 +101,7 @@ public class PythonCodeExecutor {
             }
 
             // 3. 加上總分
-            outputLog.append("最終得分: ")
+            outputLog.append("最終得分：")
                     .append(String.format("%.2f", totalScore));
             return outputLog.toString();
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { AuthContext } from '../../components/Auth/AuthContext';
-import { Container, Button, Badge, Table, Row, Col } from 'react-bootstrap';
+import { Container, Button, Badge, Table} from 'react-bootstrap';
 import '../../styles/pages/Result_ResultPage_ResultPage.css';
 import AltNavbar from '../../components/Navbar/AltNavbar';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -179,28 +179,27 @@ const ResultPage = () => {
 
     // Calculate card width based on number of test cases and if we have detailed test cases
     const calculateCardWidth = () => {
-        // Base width for small number of test cases
-        let width = '500px';
-        
-        if (testCases.length > 10) {
-            width = '1000px'; // For many test cases
-        } else if (testCases.length > 5 || hasDetailedTestCases) {
-            width = '800px'; // For medium number of test cases or if there are detailed test cases
+        // Base width for score-only display
+        if (!hasDetailedTestCases) {
+            return {
+                maxWidth: '700px',
+                width: '90%',
+                margin: '0 auto',
+                border: '1px solid #dee2e6',
+                borderRadius: '0.25rem',
+                overflow: 'hidden'
+            };
         }
         
+        // For test case display
         return {
-            maxWidth: width,
-            width: '100%',
+            maxWidth: '90%',
+            width: '90%',
             margin: '0 auto',
             border: '1px solid #dee2e6',
             borderRadius: '0.25rem',
             overflow: 'hidden'
         };
-    };
-
-    // Determine if we need to paginate based on test case count
-    const shouldPaginate = () => {
-        return testCases.length > 15; // Paginate if more than 15 test cases
     };
 
     // Get table height style based on number of test cases
@@ -211,7 +210,7 @@ const ResultPage = () => {
     };
 
     return (
-        <Container>
+        <Container fluid>
             <AltNavbar />
 
             {isLoading ? (
@@ -243,53 +242,54 @@ const ResultPage = () => {
                             </Badge>
                         </div>
 
-                        <div style={getTableHeight()}>
-                            <Table bordered className="mb-0">
-                                <thead>
-                                    <tr>
-                                        <th className="text-center" style={{width: hasDetailedTestCases ? '10%' : '50%'}}>Test Case</th>
-                                        {hasDetailedTestCases && (
-                                            <>
-                                                <th className="text-center" style={{width: '25%'}}>Input</th>
-                                                <th className="text-center" style={{width: '25%'}}>Expected Output</th>
-                                                <th className="text-center" style={{width: '25%'}}>Actual Output</th>
-                                            </>
-                                        )}
-                                        <th className="text-center" style={{width: hasDetailedTestCases ? '15%' : '50%'}}>Result</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {testCases.map((testCase, index) => (
-                                        <tr key={index}>
-                                            <td className="text-center">{testCase.number}</td>
-                                            {hasDetailedTestCases && (
-                                                <>
-                                                    <td className="text-start" style={{whiteSpace: 'pre-wrap'}}>
-                                                        {testCase.hasDetails && testCase.input}
-                                                    </td>
-                                                    <td className="text-start" style={{whiteSpace: 'pre-wrap'}}>
-                                                        {testCase.hasDetails && testCase.expectedOutput}
-                                                    </td>
-                                                    <td className="text-start" style={{whiteSpace: 'pre-wrap'}}>
-                                                        {testCase.hasDetails && testCase.actualOutput}
-                                                    </td>
-                                                </>
-                                            )}
-                                            <td className={`text-center ${testCase.result === 'AC' ? 'text-success' : 'text-danger'}`}>
-                                                {testCase.result}
+                        {hasDetailedTestCases && (
+                            <div style={getTableHeight()}>
+                                <Table bordered className="mb-0 table-fixed">
+                                    <colgroup>
+                                        <col style={{width: '10%'}} />
+                                        <col style={{width: '22.5%'}} />
+                                        <col style={{width: '22.5%'}} />
+                                        <col style={{width: '22.5%'}} />
+                                        <col style={{width: '22.5%'}} />
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th className="text-center">Test Case</th>
+                                            <th className="text-center">Input</th>
+                                            <th className="text-center">Expected Output</th>
+                                            <th className="text-center">Actual Output</th>
+                                            <th className="text-center">Result</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {testCases.map((testCase, index) => (
+                                            <tr key={index}>
+                                                <td className="text-center">{testCase.number}</td>
+                                                <td className="text-center" style={{overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                                                    {testCase.hasDetails && testCase.input}
+                                                </td>
+                                                <td className="text-center" style={{overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                                                    {testCase.hasDetails && testCase.expectedOutput}
+                                                </td>
+                                                <td className="text-center" style={{overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                                                    {testCase.hasDetails && testCase.actualOutput}
+                                                </td>
+                                                <td className={`text-center ${testCase.result === 'AC' ? 'text-success' : 'text-danger'}`}>
+                                                    {testCase.result}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colSpan={5} className="text-center fw-bold">
+                                                {getFinalScoreText()}
                                             </td>
                                         </tr>
-                                    ))}
-                                </tbody>
-                                <tfoot>
-                                    <tr>
-                                        <td colSpan={hasDetailedTestCases ? 5 : 2} className="text-center fw-bold">
-                                            {getFinalScoreText()}
-                                        </td>
-                                    </tr>
-                                </tfoot>
-                            </Table>
-                        </div>
+                                    </tfoot>
+                                </Table>
+                            </div>
+                        )}
 
                         <div className="text-center py-3">
                             <Button 
