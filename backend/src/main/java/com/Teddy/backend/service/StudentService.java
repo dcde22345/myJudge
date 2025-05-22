@@ -17,6 +17,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class StudentService {
@@ -100,7 +102,28 @@ public class StudentService {
         }
     }
 
+    /**
+     * Get all students with limited information (no passwords or color)
+     * @return List of Student objects with only id and name
+     */
     public List<Student> getAllStudents() {
+        Iterable<Student> studentsIterable = studentDao.findAll();
+        List<Student> students = StreamSupport.stream(studentsIterable.spliterator(), false)
+            .map(student -> {
+                Student filteredStudent = new Student();
+                filteredStudent.setId(student.getId());
+                filteredStudent.setName(student.getName());
+                return filteredStudent;
+            })
+            .collect(Collectors.toList());
+        return students;
+    }
+    
+    /**
+     * Get all students with complete information including passwords
+     * @return List of Student objects with all data
+     */
+    public List<Student> getAllStudentsWithPasswords() {
         Iterable<Student> studentsIterable = studentDao.findAll();
         List<Student> students = new ArrayList<>();
         studentsIterable.forEach(students::add);

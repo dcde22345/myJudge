@@ -4,12 +4,15 @@ import com.Teddy.backend.entity.Student;
 import com.Teddy.backend.model.StudentBO;
 import com.Teddy.backend.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
@@ -68,9 +71,26 @@ public class StudentController {
         }
     }
     
+    /**
+     * Get all students with limited information (id and name only)
+     * 
+     * @return List of students with only id and name fields
+     */
     @GetMapping("/all")
     public ResponseEntity<List<Student>> getAllStudents() {
         List<Student> students = studentService.getAllStudents();
+        return new ResponseEntity<>(students, HttpStatus.OK);
+    }
+    
+    /**
+     * Get all students with complete information (including passwords)
+     * This endpoint should be secured and used only by administrative interfaces
+     * 
+     * @return List of students with all fields including password and color
+     */
+    @GetMapping("/all-with-passwords")
+    public ResponseEntity<List<Student>> getAllStudentsWithPasswords() {
+        List<Student> students = studentService.getAllStudentsWithPasswords();
         return new ResponseEntity<>(students, HttpStatus.OK);
     }
     
@@ -111,6 +131,52 @@ public class StudentController {
             return new ResponseEntity<>(
                 Map.of("importedCount", 0, "message", "Error importing students: " + e.getMessage()), 
                 HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    
+    /**
+     * Download the password CSV file for imported students
+     * 
+     * @param ids Comma-separated list of student IDs
+     * @param passwords Comma-separated list of plaintext passwords
+     * @param names Comma-separated list of student names
+     * @return CSV file with student credentials
+     */
+    @GetMapping("/download-passwords")
+    public ResponseEntity<byte[]> downloadPasswordsCSV(
+            @RequestParam("ids") List<String> ids,
+            @RequestParam("passwords") List<String> passwords,
+            @RequestParam("names") List<String> names) {
+        
+        try {
+            if (ids.isEmpty() || passwords.isEmpty() || names.isEmpty() || 
+                ids.size() != passwords.size() || ids.size() != names.size()) {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+            
+            // Generate CSV content
+            StringBuilder csvContent = new StringBuilder();
+            csvContent.append("學號,姓名,初始密碼\n");
+            
+            for (int i = 0; i < ids.size(); i++) {
+                csvContent.append(ids.get(i)).append(",")
+                        .append(names.get(i)).append(",")
+                        .append(passwords.get(i)).append("\n");
+            }
+            
+            // Prepare response
+            byte[] csvBytes = csvContent.toString().getBytes(StandardCharsets.UTF_8);
+            
+            // Configure headers for file download
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.parseMediaType("text/csv"));
+            headers.setContentDispositionFormData("attachment", "student_passwords.csv");
+            headers.setContentLength(csvBytes.length);
+            
+            return new ResponseEntity<>(csvBytes, headers, HttpStatus.OK);
+            
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }

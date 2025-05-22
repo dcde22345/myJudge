@@ -5,6 +5,7 @@
     flex-direction: column;
     justify-content: start;
     align-items: center;
+    padding-bottom: 2rem;
 }
 
 .navigation-container {
@@ -13,7 +14,12 @@
 }
 
 .welcome-container {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-container {
+    margin-bottom: 2rem;
+    width: 100%;
 }
 
 .question-container {
@@ -31,4 +37,30 @@
 
 .row-1{
     margin-bottom: 30px;
+}
+
+.dashboard-card {
+    height: 100%;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card .card-text {
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.dashboard-card .btn {
+    align-self: start;
 }

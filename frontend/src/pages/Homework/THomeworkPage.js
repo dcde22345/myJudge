@@ -39,7 +39,7 @@ const THomeworkPage = () => {
                     <h2 className="fw-bold">作業清單</h2>
                 </Col>
                 <Button
-                    className={`${styles.btnDetail} position-absolute end-0 me-3`}
+                    className={`${styles.btnDetail} position-absolute end-0`}
                     variant="primary"
                     onClick={() => navigate('input')}
                 >
@@ -47,7 +47,7 @@ const THomeworkPage = () => {
                 </Button>
             </Row>
             <Row>
-                <div className={`${styles.sectionContent} bg-primary`}>
+                <div className={`${styles.sectionContent}`}>
                     {homeworkData.length > 0 ? (
                         homeworkData
                             .sort((a, b) => {

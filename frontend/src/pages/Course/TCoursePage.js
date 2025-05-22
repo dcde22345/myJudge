@@ -69,19 +69,6 @@ const TCoursePage = () => {
                     )}
                 </div>
             </Row>
-            
-            {/* Add Student Import Button */}
-            <Row className="mt-4">
-                <Col className="text-end">
-                    <Button
-                        className={styles.btnImport}
-                        variant="outline-primary"
-                        onClick={() => navigate('/tadd-student-list')}
-                    >
-                        Import Students
-                    </Button>
-                </Col>
-            </Row>
         </Container>
     );
 };

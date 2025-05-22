@@ -20,7 +20,7 @@ const FunctionPage = () => {
             <AltNavbar />
             <Row>
                 <Col className="function-header">
-                    <h2>Function Page</h2>
+                    <h2>功能頁面</h2>
                 </Col>
             </Row>
             <Row>
@@ -30,6 +30,8 @@ const FunctionPage = () => {
                         <p>查看並提交您的作業，管理各科目的作業進度。</p>
                         <Button variant="primary" className="function-button">前往作業管理</Button>
                     </div>
+                </Col>
+                <Col className="function-content">
                     <div className="function-section" onClick={handleCourseClick}>
                         <h3>課程管理 (Course)</h3>
                         <p>查看您註冊的課程，瀏覽課程資料和教材。</p>

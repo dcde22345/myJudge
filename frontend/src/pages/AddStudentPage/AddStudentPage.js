@@ -99,11 +99,54 @@ const AddStudentPage = () => {
     window.location.reload();
   };
 
+  const handleDownloadCSV = async () => {
+    if (!importedStudents || importedStudents.length === 0) {
+      setMessage({
+        text: 'No student data available for download',
+        type: 'warning'
+      });
+      return;
+    }
+
+    try {
+      // Prepare parameters for CSV download
+      const ids = importedStudents.map(student => student.id);
+      const names = importedStudents.map(student => student.name);
+      const passwords = importedStudents.map(student => student.password);
+
+      // Call the download API
+      const downloadUrl = await studentService.downloadStudentPasswordsCSV(ids, names, passwords);
+      
+      // Create a temporary link to trigger the download
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.setAttribute('download', 'student_passwords.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Error downloading CSV:', error);
+      setMessage({
+        text: 'Failed to download student passwords CSV',
+        type: 'danger'
+      });
+    }
+  };
+
+  const handleBackToStudentList = () => {
+    navigate('/tstudent-list');
+  };
+
   return (
     <Container>
       <AltNavbar />
-      <Container className="my-4 p-0">
+      <Container className="add-student-list-container">
         <Row>
+            <Col className='my-3'>
+              <h2>新增學生名單</h2>
+            </Col>
+        </Row>
+        <Row className="justify-content-center">
           <Col md={12}>
             <Card className="shadow-sm">
               <Card.Header as="h4" className="text-center bg-primary text-white">
@@ -161,10 +204,10 @@ const AddStudentPage = () => {
                   <div className="d-flex justify-content-between gap-3">
                     <Button 
                       variant="secondary" 
-                      onClick={() => navigate('/tdashboard')}
+                      onClick={handleBackToStudentList}
                       disabled={loading}
                     >
-                      Cancel
+                      Back to Student List
                     </Button>
                     <Button 
                       variant="primary" 
@@ -206,13 +249,13 @@ const AddStudentPage = () => {
                     </Table>
                   </div>
                 </div>
-                <div className="text-end">
+                <div className="text-end mt-3">
                   <Button 
                     variant="outline-primary" 
-                    className="btn-print"
-                    onClick={handlePrint}
+                    className="btn-download"
+                    onClick={handleDownloadCSV}
                   >
-                    Print Password List
+                    Download CSV
                   </Button>
                 </div>
               </div>

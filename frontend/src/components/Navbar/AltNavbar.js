@@ -133,12 +133,6 @@ const AltNavbar = () => {
                                     <Image src={settingImage} alt="Setting" className="option-icon" />
                                     <span className="option-text">Setting</span>
                                 </div>
-                                {role === 'teacher' && (
-                                    <div className="profile-option" onClick={handleImportStudents}>
-                                        <Image src={importImage} alt="Import Students" className="option-icon" />
-                                        <span className="option-text">Import Students</span>
-                                    </div>
-                                )}
                                 <div className="profile-option" onClick={handleLogout}>
                                     <Image src={logoutImage} alt="Logout" className="option-icon" />
                                     <span className="option-text">Log out</span>

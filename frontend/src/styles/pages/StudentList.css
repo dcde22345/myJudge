@@ -1,0 +1,41 @@
+.student-list-container {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.student-list-container .card {
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.student-list-container .card-header {
+  padding: 1rem;
+  border-bottom: none;
+}
+
+.student-list-container .card-body {
+  padding: 1.5rem;
+}
+
+.student-list-container .table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.student-list-container .table tbody tr:hover {
+  background-color: #f0f8ff;
+}
+
+.student-list-container .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+.student-list-container .btn-success {
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+}
+
+.student-list-container .input-group {
+  max-width: 400px;
+} 
