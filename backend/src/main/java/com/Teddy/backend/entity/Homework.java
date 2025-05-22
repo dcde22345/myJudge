@@ -50,6 +50,12 @@ public class Homework {
      * This represents the average score for the homework.
      */
     private float average;
+    
+    /**
+     * Flag to determine if this is a homework or material.
+     * True if it's a homework, false if it's material.
+     */
+    private boolean isHomework = true;
 
     /**
      * This represents a one-to-many association with the TestCase entity.
@@ -70,4 +76,20 @@ public class Homework {
     @Lob
     @Column(columnDefinition = "LONGTEXT")
     private String hiddenTestCaseFile;
+    
+    /**
+     * Sets whether this is a homework or material.
+     * @param isHomework true if it's a homework, false if it's material
+     */
+    public void setHomework(boolean isHomework) {
+        this.isHomework = isHomework;
+    }
+    
+    /**
+     * Gets whether this is a homework or material.
+     * @return true if it's a homework, false if it's material
+     */
+    public boolean isHomework() {
+        return this.isHomework;
+    }
 }

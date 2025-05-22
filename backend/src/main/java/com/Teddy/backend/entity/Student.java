@@ -11,7 +11,7 @@ import java.util.List;
  * Author: Your Name
  *
  * This class represents the entity for a Student.
- * It contains fields for the student's id, password, and name.
+ * It contains fields for the student's id, password, name, and color.
  *
  * @author Your Name
  */
@@ -36,4 +36,10 @@ public class Student {
      * This represents the student's name.
      */
     private String name;
+    
+    /**
+     * This represents the student's color preference.
+     * Default value is black (#000000).
+     */
+    private String color = "#000000";
 }
