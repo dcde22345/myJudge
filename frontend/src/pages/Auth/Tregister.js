@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import '../../styles/pages/Auth_AuthPage.css';
+import { RoleContext } from '../../components/Auth/RoleContext';
 
 const Tregister = () => {
     const navigate = useNavigate();
+    const { setRole } = useContext(RoleContext);
     const [id, setId] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
@@ -27,6 +29,8 @@ const Tregister = () => {
         const isAuthenticated = await api.addTeacher(id, password, confirmPassword, name);
         if (isAuthenticated) {
             alert('註冊成功！您現在可以登入了。');
+            // 設置角色為教師，並導航到登入頁面
+            setRole('teacher');
             navigate('/auth');
         } else {
             alert('註冊失敗');

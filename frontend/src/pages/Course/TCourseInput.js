@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../../components/Navbar/Navbar';
-import NavbarLogo from '../../components/Navbar/NavbarLogo';
+import AltNavbar from '../../components/Navbar/AltNavbar';
 import styles from '../../styles/pages/Course_TCourseInput_TCourseInput.module.css';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
@@ -55,7 +54,7 @@ const TCourseInput = () => {
     return (
         <Container className={styles.courseContainer}>
             <Row >
-                <NavbarLogo />
+                <AltNavbar />
             </Row>
             <Row>
                 <Form className={styles.sectionContainer}>

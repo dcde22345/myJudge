@@ -37,12 +37,16 @@ const AuthPage = () => {
         let id, password, confirmPassword;
 
         if (role === 'student') {
-            id = e.target.elements.formBasicId?.value || e.target.elements.formSignUpId?.value;
+            id = e.target.elements.formBasicId?.value || e.target.elements.formSignUpId?.value;         
             password = e.target.elements.formBasicPassword?.value || e.target.elements.formSignUpPassword?.value;
             confirmPassword = e.target.elements.formSignUpConfirmPassword?.value;
             console.log("Student credentials:", { id, password });
             setId(id);
             if (isSignUp) {
+                if (!/^\d{9}$/.test(id)) {
+                    alert('ID 必須是學號');
+                    return;
+                }
                 // Student Sign Up
                 console.log("Attempting to register student:", { id, password, confirmPassword });
                 isAuthenticated = await api.addStudent(id, password, confirmPassword);
