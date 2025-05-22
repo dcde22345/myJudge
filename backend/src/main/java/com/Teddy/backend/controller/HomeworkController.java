@@ -125,7 +125,11 @@ public class HomeworkController {
         } else {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("attachment", "homework.pdf");
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + homeworkName + ".pdf\"");
+            headers.add("Access-Control-Allow-Origin", "*");
+            headers.add("Access-Control-Allow-Methods", "GET, OPTIONS");
+            headers.add("Access-Control-Allow-Headers", "Content-Type");
+            
             return new ResponseEntity<>(pdfBytes, headers, HttpStatus.OK);
         }
     }
@@ -175,7 +179,7 @@ public class HomeworkController {
             } else {
                 return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
             }
-        } catch (IOException e) {x
+        } catch (IOException e) {
             e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -263,6 +267,36 @@ public class HomeworkController {
         if (success) {
             return new ResponseEntity<>(HttpStatus.OK);
         } else {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("/material/all")
+    public ResponseEntity<List<HomeworkBO>> getAllMaterials() {
+        return new ResponseEntity<>(homeworkService.getAllMaterials(), HttpStatus.OK);
+    }
+
+    @PostMapping(value = "/material/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> addMaterial(
+            @RequestPart("material") String materialJson,
+            @RequestPart("pdfFile") MultipartFile pdfFile) {
+        
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            HomeworkBO materialBO = mapper.readValue(materialJson, HomeworkBO.class);
+            
+            // Set PDF bytes
+            materialBO.setPDF(pdfFile.getBytes());
+            
+            boolean success = homeworkService.addMaterial(materialBO);
+            
+            if (success) {
+                return new ResponseEntity<>(HttpStatus.CREATED);
+            } else {
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }

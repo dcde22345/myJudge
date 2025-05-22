@@ -680,4 +680,68 @@ api.deleteTestCasesByType = async function (homeworkName, isPublic) {
     }
 };
 
+api.getMaterialData = async function () {
+    try {
+        const response = await this.get('/homework/material/all', {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (response.status === 200) {
+            // Map response data to expected format if necessary
+            return response.data.map(item => ({
+                title: item.homeworkName || item.title, // Map homeworkName to title
+                startDate: item.startTime || item.startDate,
+                dueDate: item.endTime || item.dueDate,
+                // Preserve other properties
+                ...item
+            }));
+        } else {
+            console.error('Error fetching material data: ', response);
+            return null;
+        }
+    } catch (error) {
+        console.error('Error fetching material data: ', error);
+        return null;
+    }
+};
+
+api.uploadMaterial = async function (materialData, pdfFile) {
+    try {
+        const formData = new FormData();
+        
+        // Create material JSON data
+        const materialObj = {
+            homeworkName: materialData.title || materialData.homeworkName,
+            startTime: materialData.startDate || materialData.startTime,
+            endTime: materialData.dueDate || materialData.endTime,
+            average: materialData.average || 0
+        };
+        
+        formData.append('material', JSON.stringify(materialObj));
+        formData.append('pdfFile', pdfFile);
+        
+        console.log('Uploading material:', materialObj);
+        
+        const response = await this.post('/homework/material/add', formData, {
+            headers: {
+                'Content-Type': 'multipart/form-data'
+            },
+            timeout: 30000
+        });
+        
+        if (response.status === 201) {
+            console.log('Material upload successful');
+            return true;
+        } else {
+            console.error('Error uploading material:', response);
+            return false;
+        }
+    } catch (error) {
+        console.error('Error uploading material:', error);
+        return false;
+    }
+};
+
 export default api;

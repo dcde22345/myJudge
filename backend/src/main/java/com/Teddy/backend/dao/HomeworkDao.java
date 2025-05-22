@@ -43,4 +43,10 @@ public interface HomeworkDao extends CrudRepository<Homework, String>{
      * @return true if the homework exists, false otherwise
      */
     boolean existsByHomeworkName(String homeworkName);
+
+    // Find all records where isHomework is false (materials)
+    List<Homework> findByIsHomeworkFalse();
+    
+    // Find all records where isHomework is true (actual homeworks)
+    List<Homework> findByIsHomeworkTrue();
 }

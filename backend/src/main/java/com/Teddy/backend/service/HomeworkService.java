@@ -147,7 +147,7 @@ public class HomeworkService {
     }
 
     public List<HomeworkBO> getAll() {
-        List<Homework> homeworks = homeworkDao.findAll();
+        List<Homework> homeworks = homeworkDao.findByIsHomeworkTrue();
         List<HomeworkBO> homeworkBOs = new ArrayList<>();
 
         for (Homework homework : homeworks) {
@@ -485,6 +485,53 @@ public class HomeworkService {
             return true; // Return true even if no test cases found (nothing to delete)
         }
         return false; // Homework not found
+    }
+
+    /**
+     * Get all materials (records with isHomework=false)
+     * @return List of HomeworkBO representing materials
+     */
+    public List<HomeworkBO> getAllMaterials() {
+        List<Homework> materials = homeworkDao.findByIsHomeworkFalse();
+        List<HomeworkBO> materialBOs = new ArrayList<>();
+
+        for (Homework material : materials) {
+            HomeworkBO bo = new HomeworkBO();
+            bo.setHomeworkName(material.getHomeworkName());
+            bo.setStartTime(material.getStartTime());
+            bo.setEndTime(material.getEndTime());
+            bo.setAverage(material.getAverage());
+
+            // Add the URL for the PDF file
+            bo.setPdfUrl("/homework/" + material.getHomeworkName() + "/pdf");
+            materialBOs.add(bo);
+        }
+        return materialBOs;
+    }
+
+    /**
+     * Add a new material
+     * @param bo The material business object
+     * @return true if addition succeeded, false otherwise
+     */
+    public boolean addMaterial(HomeworkBO bo) {
+        // Check if the material already exists in the database
+        if (homeworkDao.existsByHomeworkName(bo.getHomeworkName())) {
+            return false;
+        }
+
+        Homework entity = new Homework();
+        entity.setHomeworkName(bo.getHomeworkName());
+        entity.setPDF(bo.getPDF());
+        entity.setStartTime(bo.getStartTime());
+        entity.setEndTime(bo.getEndTime());
+        entity.setAverage(bo.getAverage());
+        entity.setHomework(false); // This is a material, not a homework
+
+        // Save the entity
+        homeworkDao.save(entity);
+
+        return true;
     }
 }
 

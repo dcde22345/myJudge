@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Form, Button } from 'react-bootstrap';
+import { Container, Row, Col, Form, Button, Card } from 'react-bootstrap';
 import Navbar from '../../components/Navbar/Navbar';
 import NavbarLogo from '../../components/Navbar/NavbarLogo';
 import styles from '../../styles/pages/Course_TCourseModify_TCourseModify.module.css';
@@ -16,9 +16,7 @@ const TCourseModify = () => {
     const [testCases, setTestCases] = useState([]);
     const [testCaseAnswers, setTestCaseAnswers] = useState([]);
     const [isContext, setIsContext] = useState(true);
-
-
-
+    const [pdfUrl, setPdfUrl] = useState("");
 
     const handlePdfFileChange = async (e) => {
         const file = e.target.files[0];
@@ -88,17 +86,24 @@ const TCourseModify = () => {
             .catch(error => alert('Error updating end time: ' + error));
     };
 
-    const handlePDFUpdate = () => {
-        api.updateHomeworkPDF(homeWork, pdfFile)
-            .then(success => alert(success ? 'PDF update successful' : 'PDF update failed'))
-            .catch(error => alert('Error updating PDF: ' + error));
-    }
-
-
-
     const navigate = useNavigate();
     const location = useLocation();
-    const homeWork = location.state?.fileTitle;
+    // Check for both property names that might be used when navigating to this page
+    const homeWork = location.state?.fileTitle || location.state?.homeworkTitle;
+    
+    // Add debug logging to help identify what's in location.state
+    useEffect(() => {
+        console.log("Location state received:", location.state);
+        console.log("Using homework/material title:", homeWork);
+        
+        // If still undefined, show error message
+        if (!homeWork) {
+            console.error("No title found in navigation state - cannot update material");
+        } else {
+            // Set PDF URL when homework title is available
+            setPdfUrl(`http://localhost:8080/homework/${homeWork}/pdf`);
+        }
+    }, [location.state, homeWork]);
 
     useEffect(() => {
         if (homeWork) {
@@ -130,9 +135,14 @@ const TCourseModify = () => {
                         // Then in your api call
                         setStartTime(formatDate(data.startTime));
                         setEndTime(formatDate(data.endTime));
-                        setTestCases(Array.isArray(data.testCase) ? data.testCase : []);
-                        setTestCaseAnswers(Array.isArray(data.testCaseAnswer) ? data.testCaseAnswer : []);
-                        setIsContext(data.contestOrNot);
+                        setTestCases(data.testCase || []);
+                        setTestCaseAnswers(data.testCaseAnswer || []);
+                        setIsContext(data.contestOrNot || false);
+                        
+                        // Update PDF URL if available from API
+                        if (data.pdfUrl) {
+                            setPdfUrl(`http://localhost:8080${data.pdfUrl}`);
+                        }
 
                         console.log("Hi" + data.contestOrNot)
                         console.log("Hiii" + isContext)
@@ -148,6 +158,44 @@ const TCourseModify = () => {
         }
     }, [homeWork, isContext]);
 
+    // Function to refresh PDF view after upload
+    const refreshPdfView = () => {
+        if (homeWork) {
+            // Add a timestamp to force reload the PDF
+            setPdfUrl(`http://localhost:8080/homework/${homeWork}/pdf?t=${new Date().getTime()}`);
+        }
+    }
+
+    // Updated PDF update handler that also refreshes the preview
+    const handlePDFUpdate = () => {
+        // Validate required data before making the API call
+        if (!homeWork) {
+            alert("錯誤：無法更新PDF，講義或作業標題未定義。");
+            return;
+        }
+
+        if (!pdfFile) {
+            alert("請先選擇要上傳的PDF文件。");
+            return;
+        }
+
+        console.log(`Updating PDF for: ${homeWork}`);
+        
+        api.updateHomeworkPDF(homeWork, pdfFile)
+            .then(success => {
+                if (success) {
+                    alert('PDF更新成功！');
+                    // Refresh PDF preview after successful update
+                    refreshPdfView();
+                } else {
+                    alert('PDF更新失敗，請重試。');
+                }
+            })
+            .catch(error => {
+                console.error("PDF update error:", error);
+                alert(`PDF更新錯誤: ${error.message || error}`);
+            });
+    }
 
     return (
         <Container className={styles.courseContainer}>
@@ -206,8 +254,8 @@ const TCourseModify = () => {
                             <Button variant="primary" type="button" onClick={handlePDFUpdate}>更改</Button>
                         </Col>
                     </Form.Group>
-                    {(testCases || []).map((testCase, index) => (
-                        <React.Fragment key={index}>
+                    {testCases && Array.isArray(testCases) && testCases.map((testCase, index) => (
+                        <React.Fragment key={`testcase-${index}`}>
                             <Form.Group className="mb-3" controlId={`formTestDataUpload${index}`} as={Row}>
                                 <Form.Label column sm={5}>
                                     隱藏測資 {index + 1}
@@ -221,6 +269,7 @@ const TCourseModify = () => {
                             </Form.Group>
 
                             <Form.Group className="mb-3" controlId={`formTestAnswerUpload${index}`} as={Row}>
+                            <Form.Group className="mb-3" controlId={`formTestAnswerUpload${index}`} as={Row}>
                                 <Form.Label column sm={5}>
                                     隱藏測資答案 {index + 1}
                                 </Form.Label>
@@ -232,10 +281,59 @@ const TCourseModify = () => {
                                 </Col>
                             </Form.Group>
                         </React.Fragment>
+                        </React.Fragment>
                     ))}
 
-
                 </Form>
+            </Row>
+
+            {/* PDF Preview Section */}
+            <Row className="mt-4 mb-4">
+                <Col className={styles.sectionContainer}>
+                    <h3 className="mb-3">PDF 預覽</h3>
+                    <Card className="pdf-preview-card">
+                        <Card.Body>
+                            {pdfUrl ? (
+                                <>
+                                    <div className="text-end mb-2">
+                                        <a 
+                                            href={pdfUrl} 
+                                            target="_blank" 
+                                            rel="noreferrer" 
+                                            className="btn btn-sm btn-outline-primary"
+                                        >
+                                            在新視窗中開啟PDF
+                                        </a>
+                                    </div>
+                                    <div className="pdf-container" style={{ height: '600px', border: '1px solid #dee2e6', borderRadius: '4px' }}>
+                                        <object
+                                            data={pdfUrl}
+                                            type="application/pdf"
+                                            width="100%"
+                                            height="100%"
+                                        >
+                                            <div className="p-5 text-center">
+                                                <p>您的瀏覽器無法直接顯示PDF。</p>
+                                                <a 
+                                                    href={pdfUrl} 
+                                                    target="_blank" 
+                                                    rel="noreferrer"
+                                                    className="btn btn-primary"
+                                                >
+                                                    下載PDF
+                                                </a>
+                                            </div>
+                                        </object>
+                                    </div>
+                                </>
+                            ) : (
+                                <div className="text-center p-5">
+                                    <p>無法顯示PDF預覽</p>
+                                </div>
+                            )}
+                        </Card.Body>
+                    </Card>
+                </Col>
             </Row>
 
             <Row>

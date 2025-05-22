@@ -28,25 +28,17 @@ const TCourseInput = () => {
             return;
         }
 
-        // 使用FormData來準備上傳數據
-        let formData = new FormData();
-        formData.append("pdfFile", pdfFile);
-        
-        // 現在使用與作業上傳相同的API，但設置isHomework=false
-        formData.append("homework", JSON.stringify({
-            homeworkName: courseName, 
-            startTime: new Date().toISOString(), 
-            endTime: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(), // 默認一年有效期
-            publicTestCaseFile: null,
-            hiddenTestCaseFile: null,
-            average: 0.0,
-            pdfUrl: "", 
-            pdf: null,
-            isHomework: false // 這表示這是講義材料，不是作業
-        }));
+        // Create material data object
+        const materialData = {
+            title: courseName,
+            startDate: new Date(),
+            dueDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)), // Default to 1 year validity
+            average: 0.0
+        };
 
         try {
-            const success = await api.uploadHomework(formData);
+            // Use the new material upload API
+            const success = await api.uploadMaterial(materialData, pdfFile);
             if (success) {
                 alert("講義上傳成功。");
                 navigate('/tcourse');

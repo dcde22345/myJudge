@@ -30,7 +30,7 @@ const TCoursePage = () => {
     }, []);
 
     return (
-        <Container className={styles.courseContainer}>
+        <Container>
             <AltNavbar />
             <Row className="position-relative mb-4">
                 <Col className="text-center">
@@ -54,11 +54,12 @@ const TCoursePage = () => {
                                 const dateB = b.dueDate instanceof Date ? b.dueDate : new Date(b.dueDate);
                                 return dateB - dateA; // 由新到舊排序
                             })
-                            .map((material, index) => (
-                                <div key={index} className={styles.courseWrapper}>
+                            .map((hw, index) => (
+                                <div key={index} className={styles.homeworkWrapper}>
                                     <TCourseListContainer
-                                        fileTitle={material.title}
-                                        nextRouter={`/tcourse/modify`} 
+                                        fileTitle={hw.title}
+                                        startDate={hw.startDate instanceof Date ? hw.startDate : new Date(hw.startDate)}
+                                        dueDate={hw.dueDate instanceof Date ? hw.dueDate : new Date(hw.dueDate)}
                                     />
                                 </div>
                             ))
