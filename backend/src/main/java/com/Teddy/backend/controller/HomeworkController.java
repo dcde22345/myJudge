@@ -125,10 +125,11 @@ public class HomeworkController {
         } else {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + homeworkName + ".pdf\"");
-            headers.add("Access-Control-Allow-Origin", "*");
-            headers.add("Access-Control-Allow-Methods", "GET, OPTIONS");
-            headers.add("Access-Control-Allow-Headers", "Content-Type");
+            headers.setContentDispositionFormData("attachment", "homework.pdf");
+            // headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + homeworkName + ".pdf\"");
+            // headers.add("Access-Control-Allow-Origin", "*");
+            // headers.add("Access-Control-Allow-Methods", "GET, OPTIONS");
+            // headers.add("Access-Control-Allow-Headers", "Content-Type");
             
             return new ResponseEntity<>(pdfBytes, headers, HttpStatus.OK);
         }
