@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../../components/Navbar/Navbar';
-import NavbarLogo from '../../components/Navbar/NavbarLogo';
+import AltNavbar from '../../components/Navbar/AltNavbar';
 import styles from '../../styles/pages/Course_TCourseCourseList_TCourseCourseList.module.css';
 import DownloadFileContainer from '../../components/Download/DownloadFileContainer';
 import api from '../../services/api';
@@ -21,9 +20,7 @@ const TCourseCourseList = () => {
 
     return (
         <Container className={styles.courseContainer}>
-            <Row >
-                <NavbarLogo />
-            </Row>
+            <AltNavbar />
             <Row className={`${styles.rowWidth70em} `}>
                 <Col lg={4} className="text-center">
                     <h2>講義</h2>

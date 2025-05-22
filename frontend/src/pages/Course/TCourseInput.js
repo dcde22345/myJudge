@@ -53,9 +53,7 @@ const TCourseInput = () => {
 
     return (
         <Container className={styles.courseContainer}>
-            <Row >
-                <AltNavbar />
-            </Row>
+            <AltNavbar />
             <Row>
                 <Form className={styles.sectionContainer}>
                     <Form.Group className="mb-3" controlId="formLectureName" as={Row}>

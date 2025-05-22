@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button } from 'react-bootstrap';
-import Navbar from '../../components/Navbar/Navbar';
-import NavbarLogo from '../../components/Navbar/NavbarLogo';
+import AltNavbar from '../../components/Navbar/AltNavbar';
 import styles from '../../styles/pages/Course_TCourseModify_TCourseModify.module.css';
 import { useNavigate, useLocation } from 'react-router-dom';
 import api from '../../services/api';
@@ -180,9 +179,7 @@ const TCourseModify = () => {
 
     return (
         <Container className={styles.courseContainer}>
-            <Row >
-                <NavbarLogo />
-            </Row>
+            <AltNavbar />
             <Row>
                 <Col className={styles.sectionContainer}>
                     <h2>{homeWork}</h2>
