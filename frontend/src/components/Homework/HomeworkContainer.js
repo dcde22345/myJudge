@@ -32,7 +32,7 @@ const HomeworkContainer = ({ homeworkTitle, startDate, dueDate, score, showScore
 
 
     return (
-        <Container className={`p-4 my-3 border rounded shadow-sm bg-white ${styles.customContainer}`}>
+        <Container className={`p-4 my-3 border rounded shadow-sm bg-white`}>
             <Row className="align-items-center">
                 {/* 左側資訊區：起始日、截止日、狀態 */}
                 <Col md={3} className="d-flex flex-column justify-content-end">

@@ -24,14 +24,14 @@ const FunctionPage = () => {
                 </Col>
             </Row>
             <Row>
-                <Col className="function-content">
+                <Col md={5}>
                     <div className="function-section" onClick={handleHomeworkClick}>
                         <h3>作業系統 (HW)</h3>
                         <p>查看並提交您的作業，管理各科目的作業進度。</p>
                         <Button variant="primary" className="function-button">前往作業管理</Button>
                     </div>
                 </Col>
-                <Col className="function-content">
+                <Col md={5}>
                     <div className="function-section" onClick={handleCourseClick}>
                         <h3>課程管理 (Course)</h3>
                         <p>查看您註冊的課程，瀏覽課程資料和教材。</p>

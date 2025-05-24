@@ -6,12 +6,17 @@ import DownloadFileContainer from '../../components/Download/DownloadFileContain
 import api from '../../services/api';
 
 const CoursePage = () => {
-    const [courses, setCourses] = useState([]);
+    const [materials, setMaterials] = useState([]);
 
     useEffect(() => {
         async function fetchData() {
-            const data = await api.getAllCourses();
-            setCourses(data);
+            try {
+                const data = await api.getMaterialData();
+                setMaterials(data || []);
+            } catch (error) {
+                console.error('Error fetching material data:', error);
+                setMaterials([]);
+            }
         }
 
         fetchData();
@@ -28,13 +33,18 @@ const CoursePage = () => {
 
             <Row className={`${styles.rowWidth70em} `}>
                 <Col>
-                    {courses.map((course, index) => (
-                        <DownloadFileContainer
-                            key={index}
-                            fileTitle={course.coursename + ".pdf"}
-
-                        />
-                    ))}
+                    {materials.length > 0 ? (
+                        materials.map((material, index) => (
+                            <DownloadFileContainer
+                                key={index}
+                                fileTitle={material.title || material.homeworkName + ".pdf"}
+                            />
+                        ))
+                    ) : (
+                        <div className="text-center p-4">
+                            <p>暫無講義資料</p>
+                        </div>
+                    )}
                 </Col>
             </Row>
         </Container>
