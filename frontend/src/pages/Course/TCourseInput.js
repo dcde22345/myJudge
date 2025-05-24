@@ -30,8 +30,8 @@ const TCourseInput = () => {
         // Create material data object
         const materialData = {
             title: courseName,
-            startDate: new Date(),
-            dueDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)), // Default to 1 year validity
+            startDate: null,
+            dueDate: null,
             average: 0.0
         };
 
@@ -57,18 +57,18 @@ const TCourseInput = () => {
             <Row>
                 <Form className={styles.sectionContainer}>
                     <Form.Group className="mb-3" controlId="formLectureName" as={Row}>
-                        <Form.Label column sm={7}>
+                        <Form.Label column md={4}>
                             講義名稱
                         </Form.Label>
-                        <Col sm={3}>
+                        <Col md={8}>
                             <Form.Control type="text" onChange={(e) => setCourseName(e.target.value)} />
                         </Col>
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="formPDFUpload" as={Row}>
-                        <Form.Label column sm={7}>
+                        <Form.Label column md={4}>
                             PDF匯入處
                         </Form.Label>
-                        <Col sm={3}>
+                        <Col md={8}>
                             <Form.Control type="file" accept=".pdf" onChange={handlePdfFileChange} />
                         </Col>
                     </Form.Group>

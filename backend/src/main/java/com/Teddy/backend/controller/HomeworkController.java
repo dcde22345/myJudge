@@ -170,6 +170,17 @@ public class HomeworkController {
         }
     }
 
+    @PutMapping("/{homeworkName}/update/name")
+    public ResponseEntity<Void> updateHomeworkName(@RequestParam("newName") String newName, @PathVariable String homeworkName) {
+        Boolean success = homeworkService.updateHomeworkName(newName, homeworkName);
+        if (success == false) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        else {
+            return new ResponseEntity<>(HttpStatus.OK);
+        }
+    }
+
     @PutMapping(value = "/{homeworkName}/update/pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> updateHomeworkPdf(@RequestPart("pdfFile") MultipartFile newPdfFile, @PathVariable String homeworkName) {
         try {

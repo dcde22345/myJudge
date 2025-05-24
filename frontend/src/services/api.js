@@ -236,6 +236,24 @@ api.updateHomeworkPDF = async function (homeworkName, pdfFile) {
     }
 };
 
+api.updateHomeworkName = async function (homeworkName, newName) {
+    try {
+        const response = await this.put(`/homework/${homeworkName}/update/name`, null, {
+            params: {
+                newName: newName
+            },
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        return response.status === 200;
+    } catch (error) {
+        console.error("Error updating homework name:", error);
+        return false;
+    }
+};
+
 api.updateTeacher = async function (id, oldPassword, newPassword, name) {
     try {
         const response = await this.put('/teacher/update', { id, oldPassword, newPassword, name }, {

@@ -5,13 +5,7 @@ import { Container, Row, Col, Button } from 'react-bootstrap';
 import api from '../../services/api';
 import styles from '../../styles/components/Homework_THomeworkContainer.module.css';
 
-const formatDate = (date) => {
-    return date instanceof Date && !isNaN(date.getTime())
-        ? date.toLocaleDateString()
-        : '-';
-};
-
-const TCourseListContainer = ({ fileTitle, startDate, dueDate }) => {
+const TCourseListContainer = ({ fileTitle, startDate, dueDate, onDelete }) => {
     const navigate = useNavigate();
 
     // 日期保護與狀態邏輯
@@ -32,6 +26,24 @@ const TCourseListContainer = ({ fileTitle, startDate, dueDate }) => {
         }
     }
 
+    // PDF下載功能
+    const downloadPDF = async (title) => {
+        try {
+            const response = await api.get(`/homework/${title}/pdf`, { responseType: 'blob' });
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `${title}.pdf`);
+            document.body.appendChild(link);
+            link.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(link);
+        } catch (error) {
+            console.error("PDF下載失敗:", error);
+            alert("PDF下載失敗，請稍後再試。");
+        }
+    };
+
     // Handle delete material
     const handleDelete = async () => {
         const confirmed = window.confirm(`確定要刪除「${fileTitle}」嗎？刪除後將無法恢復。`);
@@ -40,7 +52,10 @@ const TCourseListContainer = ({ fileTitle, startDate, dueDate }) => {
                 const success = await api.deleteHomeworkByTitle(fileTitle);
                 if (success) {
                     alert("刪除成功！");
-                    window.location.reload(); // Refresh the page to update the list
+                    // 調用父組件提供的 onDelete 回調函數來觸發 re-render
+                    if (onDelete) {
+                        onDelete(fileTitle);
+                    }
                 } else {
                     alert("刪除失敗，請稍後再試。");
                 }
@@ -75,6 +90,12 @@ const TCourseListContainer = ({ fileTitle, startDate, dueDate }) => {
                         <div className="d-flex gap-2">
                             <Button
                                 variant="primary"
+                                onClick={() => downloadPDF(fileTitle)}
+                            >
+                                下載 PDF
+                            </Button>
+                            <Button
+                                variant="primary"
                                 onClick={handleModify}
                             >
                                 Modify
@@ -98,6 +119,7 @@ TCourseListContainer.propTypes = {
     fileTitle: PropTypes.string.isRequired,
     startDate: PropTypes.instanceOf(Date),
     dueDate: PropTypes.instanceOf(Date),
+    onDelete: PropTypes.func, // 新增的 callback function
 };
 
 export default TCourseListContainer;

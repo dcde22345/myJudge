@@ -29,6 +29,16 @@ const TCoursePage = () => {
         fetchData();
     }, []);
 
+    // 處理刪除項目的函數
+    const handleItemDelete = (deletedTitle) => {
+        console.log('Deleting item with title:', deletedTitle);
+        setMaterialData(prevMaterials => {
+            const updatedMaterials = prevMaterials.filter(material => material.title !== deletedTitle);
+            console.log('Updated material data after deletion:', updatedMaterials);
+            return updatedMaterials;
+        });
+    };
+
     return (
         <Container>
             <AltNavbar />
@@ -60,6 +70,7 @@ const TCoursePage = () => {
                                         fileTitle={hw.title}
                                         startDate={hw.startDate instanceof Date ? hw.startDate : new Date(hw.startDate)}
                                         dueDate={hw.dueDate instanceof Date ? hw.dueDate : new Date(hw.dueDate)}
+                                        onDelete={handleItemDelete}
                                     />
                                 </div>
                             ))
