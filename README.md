@@ -186,7 +186,7 @@ sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-
 sudo chmod +x /usr/local/bin/docker-compose
 ```
 
-### ✅ 驗證安裝
+### 驗證安裝
 
 ```bash
 # 檢查 Docker 版本
@@ -199,7 +199,7 @@ docker compose version
 docker run hello-world
 ```
 
-## 🚀 快速啟動步驟
+## 快速啟動步驟
 
 ### 1. 確保 Docker 服務正在運行
 確保 Docker Desktop 已經啟動並正在運行（macOS/Windows），或 Docker 服務已啟動（Linux）。
