@@ -75,8 +75,9 @@ const Dashboard = () => {
             // UNFINISHED: 未過期且分數小於60 或 沒有分數
             const isExpired = now > endTime;
             const hasHighScore = hasValidScore && homework.totalScore >= 60;
+            const hasStarted = now >= startTime;  // 檢查是否已經開始
             
-            if (!isExpired && !hasHighScore) {
+            if (!isExpired && !hasHighScore && hasStarted) {  // 只有已經開始的作業才添加
                 // 添加到未完成作業
                 ongoingHomeworks.push(homework);
                 console.log(`Added to Dashboard (UNFINISHED): ${homework.homeworkName}`);

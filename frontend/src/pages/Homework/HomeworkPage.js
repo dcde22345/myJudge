@@ -95,14 +95,14 @@ const HomeworkPage = () => {
                 // FINISHED: 作業已過期 或 作業未過期但分數大於等於60
                 const isExpired = now > endTime;
                 const hasHighScore = hasValidScore && homework.totalScore >= 60;
+                const hasStarted = now >= startTime;  // 檢查是否已經開始
                 
                 if (isExpired || hasHighScore) {
                     // 添加到已完成作業
                     scoredHomeworks.push(homework);
                     console.log(`Added to FINISHED: ${homework.homeworkName}, isExpired: ${isExpired}, hasHighScore: ${hasHighScore}`);
-                } else {
-                    // 添加到未完成作業
-                    if (startTime <= now && now <= endTime) {
+                } else if (hasStarted) {  // 只有已經開始的作業才添加到未完成
+                    if (startTime >= now && now <= endTime) {
                         // 進行中的作業
                         ongoingHomeworks.push(homework);
                         console.log(`Added to UNFINISHED (ongoing): ${homework.homeworkName}`);
@@ -111,6 +111,8 @@ const HomeworkPage = () => {
                         overdueHomeworks.push(homework);
                         console.log(`Added to UNFINISHED (other): ${homework.homeworkName}`);
                     }
+                } else {
+                    console.log(`Skipped not started homework: ${homework.homeworkName}`);
                 }
             }
 
