@@ -60,25 +60,56 @@ const HomeworkPage = () => {
                 homework.startDate = startTime;
                 homework.dueDate = endTime;
                 
+                // 獲取學生結果
                 const result = await api.getStudentResultById(homework.homeworkName, id);
-
-                if (startTime <= now && now <= endTime) {
-                    // This homework is ongoing
-                    ongoingHomeworks.push(homework);
-                } else if (now > endTime) {
-                    // This homework is overdue
-
-                    // This homework has result content, so it is in the "scoredHomeworks" category
-                    const score = await api.getStudentScoreById(homework.homeworkName, id);
+                console.log(`Student result for ${homework.homeworkName}:`, result);
+                
+                // 獲取分數數據
+                const score = await api.getStudentScoreById(homework.homeworkName, id);
+                console.log(`Score data for ${homework.homeworkName}:`, score);
+                
+                // 檢查是否有有效的分數數據
+                let hasValidScore = false;
+                
+                if (Array.isArray(score) && score.length > 0) {
+                    // 如果是數組且有內容
                     homework.totalScore = score.reduce((a, b) => a + b, 0);
                     if (homework.totalScore == 99 || homework.totalScore > 100) {
-                        homework.totalScore = 100
+                        homework.totalScore = 100;
                     }
+                    hasValidScore = true;
+                    console.log(`Valid score found for ${homework.homeworkName}: ${homework.totalScore}`);
+                } else if (score && typeof score === 'number') {
+                    // 如果是數字
+                    homework.totalScore = score;
+                    hasValidScore = true;
+                    console.log(`Valid score (number) found for ${homework.homeworkName}: ${homework.totalScore}`);
+                }
+                
+                // 設置顯示分數的標誌
+                if (hasValidScore) {
+                    homework.showScore = true;
+                }
+                
+                // 分類邏輯
+                // FINISHED: 作業已過期 或 作業未過期但分數大於等於60
+                const isExpired = now > endTime;
+                const hasHighScore = hasValidScore && homework.totalScore >= 60;
+                
+                if (isExpired || hasHighScore) {
+                    // 添加到已完成作業
                     scoredHomeworks.push(homework);
-
-                    if (homework.totalScore !== 100) {
-                        // This homework has no result content, so it is in the "overdueHomeworks" category
+                    console.log(`Added to FINISHED: ${homework.homeworkName}, isExpired: ${isExpired}, hasHighScore: ${hasHighScore}`);
+                } else {
+                    // 添加到未完成作業
+                    if (startTime <= now && now <= endTime) {
+                        // 進行中的作業
+                        ongoingHomeworks.push(homework);
+                        console.log(`Added to UNFINISHED (ongoing): ${homework.homeworkName}`);
+                    } else {
+                        // 其他未完成作業
                         overdueHomeworks.push(homework);
+                        console.log(`Added to UNFINISHED (other): ${homework.homeworkName}`);
                     }
                 }
             }
@@ -86,6 +117,7 @@ const HomeworkPage = () => {
             setCurrentHomeworks(ongoingHomeworks);
             setLateHomeworks(overdueHomeworks);
             setScores(scoredHomeworks); // This is now the list of homeworks with result content
+            console.log("Final scores array:", scoredHomeworks);
         };
         fetchData();
 
@@ -115,6 +147,8 @@ const HomeworkPage = () => {
                                         homeworkTitle={hw.homeworkName}
                                         startDate={hw.startDate}
                                         dueDate={hw.dueDate}
+                                        score={hw.totalScore}
+                                        showScore={hw.showScore}
                                     />
                                 </div>
                             ))
@@ -134,6 +168,8 @@ const HomeworkPage = () => {
                                     homeworkTitle={hw.homeworkName}
                                     startDate={hw.startDate}
                                     dueDate={hw.dueDate}
+                                    score={hw.totalScore}
+                                    showScore={hw.showScore}
                                 />
                             </div>
                         ))
@@ -160,7 +196,7 @@ const HomeworkPage = () => {
                                 startDate={hw.startDate}
                                 dueDate={hw.dueDate}
                                 score={hw.totalScore}
-                                showScore={true}
+                                showScore={hw.showScore}
                             />
                         </div>
                     ))

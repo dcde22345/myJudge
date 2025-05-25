@@ -13,6 +13,8 @@ const formatDate = (date) => {
 // A reusable homework container component with a title, due date, and navigation button
 const HomeworkContainer = ({ homeworkTitle, startDate, dueDate, score, showScore = false }) => {
     const navigate = useNavigate();
+    
+    console.log(`HomeworkContainer rendered: ${homeworkTitle}, score: ${score}, showScore: ${showScore}, score type: ${typeof score}`);
 
     // 日期保護與狀態邏輯
     const now = new Date();
@@ -46,12 +48,12 @@ const HomeworkContainer = ({ homeworkTitle, startDate, dueDate, score, showScore
                     </div>
                     <div className="d-flex gap-3">
                         <span className="fw-bold">狀態:</span>
-                        <span className={statusClass}>{status}</span>
+                        <span className={`${statusClass} fw-bold`}>{status}</span>
                     </div>
-                    {showScore && (
+                    {showScore && score !== undefined && (
                         <div className="d-flex gap-2 mt-1">
                             <span className="fw-bold">分數:</span>
-                            <span className={score >= 60 ? styles.scoreHigh : styles.scoreLow}>
+                            <span className={`${score >= 60 ? styles.scoreHigh : styles.scoreLow} fw-bold`}>
                                 {score}
                             </span>
                         </div>

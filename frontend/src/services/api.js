@@ -391,7 +391,7 @@ api.updateStudent = async function (id, oldPassword, newPassword, name) {    try
 };
 
 api.getStudentScoreById = async function (homeworkName, id) {
-    console.log(homeworkName, id);
+    console.log(`Requesting score for homework: ${homeworkName}, student ID: ${id}`);
     try {
         const response = await this.post('/student_homework/get_score_by_Id', {
             homeworkName: homeworkName,
@@ -404,13 +404,14 @@ api.getStudentScoreById = async function (homeworkName, id) {
         });
 
         if (response.status === 200) {
+            console.log(`Score API response for ${homeworkName}:`, response.data);
             return response.data;
         } else {
-            console.error('Error fetching student score: ', response);
+            console.error(`Error fetching student score for ${homeworkName}:`, response);
             return null;
         }
     } catch (error) {
-        console.error('Error fetching student score: ', error);
+        console.error(`Error fetching student score for ${homeworkName}:`, error);
         return null;
     }
 };

@@ -30,12 +30,56 @@ const Dashboard = () => {
             const startTime = new Date(homework.startTime);
             const endTime = new Date(homework.endTime);
 
+            // 檢查日期有效性
+            if (isNaN(startTime.getTime()) || isNaN(endTime.getTime())) {
+                console.log("作業日期無效:", homework.homeworkName);
+                continue;
+            }
+            
+            // 保存開始和結束時間到作業對象中
+            homework.startDate = startTime;
+            homework.dueDate = endTime;
+            
+            // 獲取學生結果
             const result = await api.getStudentResultById(homework.homeworkName, id);
-
-            if (result === "") {
-                if (startTime <= now && now <= endTime) {
-                    ongoingHomeworks.push(homework);
+            console.log(`Student result for ${homework.homeworkName}:`, result);
+            
+            // 獲取分數數據
+            const score = await api.getStudentScoreById(homework.homeworkName, id);
+            console.log(`Score data for ${homework.homeworkName}:`, score);
+            
+            // 檢查是否有有效的分數數據
+            let hasValidScore = false;
+            
+            if (Array.isArray(score) && score.length > 0) {
+                // 如果是數組且有內容
+                homework.totalScore = score.reduce((a, b) => a + b, 0);
+                if (homework.totalScore == 99 || homework.totalScore > 100) {
+                    homework.totalScore = 100;
                 }
+                hasValidScore = true;
+                console.log(`Valid score found for ${homework.homeworkName}: ${homework.totalScore}`);
+            } else if (score && typeof score === 'number') {
+                // 如果是數字
+                homework.totalScore = score;
+                hasValidScore = true;
+                console.log(`Valid score (number) found for ${homework.homeworkName}: ${homework.totalScore}`);
+            }
+            
+            // 設置顯示分數的標誌
+            if (hasValidScore) {
+                homework.showScore = true;
+            }
+            
+            // 分類邏輯
+            // UNFINISHED: 未過期且分數小於60 或 沒有分數
+            const isExpired = now > endTime;
+            const hasHighScore = hasValidScore && homework.totalScore >= 60;
+            
+            if (!isExpired && !hasHighScore) {
+                // 添加到未完成作業
+                ongoingHomeworks.push(homework);
+                console.log(`Added to Dashboard (UNFINISHED): ${homework.homeworkName}`);
             }
         }
 
@@ -75,8 +119,10 @@ const Dashboard = () => {
                                 <div className="mt-3 mb-3 homework-wrapper" key={homework.homeworkName}>
                                     <HomeworkContainer
                                         homeworkTitle={homework.homeworkName}
-                                        startDate={new Date(homework.startTime)}
-                                        dueDate={new Date(homework.endTime)}
+                                        startDate={homework.startDate || new Date(homework.startTime)}
+                                        dueDate={homework.dueDate || new Date(homework.endTime)}
+                                        score={homework.totalScore}
+                                        showScore={homework.showScore}
                                     />
                                 </div>
                             )

@@ -34,38 +34,38 @@
 .statusUnknown {
     color: black;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 1rem;
 }
 
 .statusNotStarted {
     color: gray;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 1rem;
 }
 
 .statusInProgress {
     color: green;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 1rem;
 }
 
 .statusExpired {
     color: red;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 1rem;
 }
 
 /* Score styles */
 .scoreHigh {
     color: #198754;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 1rem;
 }
 
 .scoreLow {
     color: #dc3545;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 1rem;
 }
 
 /* Homework title styles */
