@@ -1,3 +1,57 @@
+# myJudge
+
+> **This is a team project.**
+
+myJudge 是一個類似 LeetCode 的線上程式評測平台，專為課堂情境設計。學生可以在平台上瀏覽作業題目、提交程式碼並即時取得執行結果與分數；教師則能管理課程、出作業、上傳測試資料，以及查看每位學生的繳交狀況與排行榜。
+
+## 核心功能
+
+- **程式碼提交與評測**：支援 Java / Python，後端自動編譯執行並對照 Test Case 計分
+- **課程管理**：教師可建立課程、管理學生名單（支援 CSV 匯入）
+- **作業系統**：建立作業、設定截止時間、上傳 PDF 題目說明與 Test Case
+- **排行榜**：即時顯示各作業的學生成績排名
+- **行事曆**：整合作業截止時間的行事曆視圖
+
+## 技術架構
+
+### 後端（Spring Boot 生態）
+
+| 技術 | 版本 | 用途 |
+|------|------|------|
+| **Spring Boot** | 3.0.5 | 核心框架，快速建立 RESTful API |
+| **Spring Web (MVC)** | — | REST Controller、HTTP 請求處理 |
+| **Spring Data JPA** | — | ORM 資料存取層，搭配 Hibernate 操作 MySQL |
+| **Spring Data REST** | — | 自動將 Repository 暴露為 REST 端點 |
+| **Spring Security** | — | API 認證與授權（HTTP Basic Auth） |
+| **Spring Boot Actuator** | — | 健康檢查端點（`/actuator/health`），用於 Docker health check |
+| **Lombok** | 1.18.26 | 減少樣板程式碼（`@Getter`、`@Builder` 等） |
+| **MySQL Connector** | 8.0.27 | JDBC 驅動連接 MySQL 8.0 資料庫 |
+| **JUnit 5** | — | 單元測試框架 |
+| **Java** | 17 | 語言版本（LTS） |
+| **Gradle** | — | 建置工具 |
+
+### 前端
+
+| 技術 | 用途 |
+|------|------|
+| **React 18** | SPA 框架 |
+| **React Router DOM v6** | 前端路由 |
+| **Axios** | HTTP 請求 |
+| **Bootstrap 5 + React Bootstrap** | UI 元件與排版 |
+| **MUI X Data Grid** | 表格元件 |
+| **FullCalendar** | 行事曆元件 |
+| **Framer Motion** | 動畫效果 |
+
+### 基礎設施
+
+| 技術 | 用途 |
+|------|------|
+| **MySQL 8.0** | 關聯式資料庫 |
+| **Docker + Docker Compose** | 容器化部署（資料庫 → 後端 → 前端依序啟動） |
+| **Nginx** | 前端靜態檔案服務 + API Proxy |
+
+---
+
 ## 資料庫設定
 1. 先安裝MySQL
 2. 設定MySqL與後端的連接，找到 backend\src\main\resources\application.properties 這個檔案
